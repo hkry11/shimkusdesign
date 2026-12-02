@@ -1,11 +1,11 @@
-/* Mobile home: 15% more space between projects. Cargo's gaps are 3.3rem (37.8px at
-   390 wide) and 2.69rem before the second project; each grows by 15%. */
+/* Mobile home: 23% more space between projects (15%, then 7% more). Cargo's gaps are 3.3rem (37.8px at
+   390 wide) and 2.69rem before the second project; each grows by 23%. */
 .mobile body.home .page.stacked-page[id="Y3798080885"] .page-layout {
-  padding-top: calc(2rem * var(--mobile-padding-offset) + 0.404rem);
+  padding-top: calc(2rem * var(--mobile-padding-offset) + 0.620rem);
 }
 
 .mobile body.home .page.stacked-page[id="E3196307876"] .page-layout,
 .mobile body.home .page.stacked-page[id="Y3809881556"] .page-layout,
 .mobile body.home .page.stacked-page[id="N3566748667"] .page-layout {
-  padding-top: calc(2rem * var(--mobile-padding-offset) + 0.495rem);
+  padding-top: calc(2rem * var(--mobile-padding-offset) + 0.761rem);
 }
