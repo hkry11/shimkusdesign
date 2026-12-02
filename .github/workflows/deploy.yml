@@ -3,7 +3,7 @@ name: Deploy site
 on:
   push:
     branches: [main]
-    paths: ['site/**']
+    paths: ['site/**', '.github/workflows/deploy.yml']
   workflow_dispatch:
 
 permissions:
@@ -28,17 +28,24 @@ jobs:
       - name: Offline audit (links, assets, scripts, CNAME)
         run: npm run check
 
-  deploy:
+  # Upload and deploy run as separate jobs (GitHub's standard Pages layout), so the
+  # artifact is fully registered before the deploy job looks it up.
+  build:
     needs: check
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v4
