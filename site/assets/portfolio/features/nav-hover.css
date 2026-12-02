@@ -1,0 +1,11 @@
+/* Replaces Cargo's nav hover (text grows to 19.5px) with a fade to 50% opacity. */
+.page.pinned-top a,
+.page.pinned-top a.fancy2 {
+  transition: opacity 0.25s ease;
+}
+
+.page.pinned-top a:hover,
+.page.pinned-top a.fancy2:hover {
+  font-size: inherit;
+  opacity: 0.5;
+}

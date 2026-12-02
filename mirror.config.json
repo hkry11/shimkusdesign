@@ -83,17 +83,131 @@
   "features": [
     {
       "id": "theme-toggle",
-      "enabled": false,
+      "enabled": true,
       "css": "/assets/portfolio/features/theme-toggle.css",
       "js": "/assets/portfolio/features/theme-toggle.js",
-      "status": "queued (see STATUS.md F-1)"
+      "head": true,
+      "status": "F-1: light/dark mode, follows prefers-color-scheme, sun/moon button top right, remembers the choice"
     },
     {
       "id": "scroll-motion",
-      "enabled": false,
+      "enabled": true,
       "css": "/assets/portfolio/features/scroll-motion.css",
-      "js": "/assets/portfolio/features/scroll-motion.js",
-      "status": "queued (see STATUS.md F-2)"
+      "status": "F-2: smooth scrolling"
+    },
+    {
+      "id": "nav-hover",
+      "enabled": true,
+      "css": "/assets/portfolio/features/nav-hover.css",
+      "status": "F-3: nav items fade to 50% opacity on hover"
+    },
+    {
+      "id": "project-hover",
+      "enabled": true,
+      "css": "/assets/portfolio/features/project-hover.css",
+      "js": "/assets/portfolio/features/project-hover.js",
+      "status": "F-4: home project media show a blurred, darkened overlay with \"See Project Details\" on hover"
+    },
+    {
+      "id": "project-layout",
+      "enabled": true,
+      "css": "/assets/portfolio/features/project-layout.css",
+      "js": "/assets/portfolio/features/project-layout.js",
+      "status": "F-5: consistent title, info and section spacing and type on project pages (reference: Your First Bottle of Wine)"
+    },
+    {
+      "id": "intro-motion",
+      "enabled": true,
+      "css": "/assets/portfolio/features/intro-motion.css",
+      "js": "/assets/portfolio/features/intro-motion.js",
+      "status": "F-6: load fade-ins (project pages: title, info, then content; home: portrait, intro text, then the rest)"
+    }
+  ],
+  "copyFixes": [
+    {
+      "route": "/ugg-details/",
+      "from": "brand pereption",
+      "to": "brand perception"
+    },
+    {
+      "route": "/ugg-details/",
+      "from": "suprisingly",
+      "to": "surprisingly"
+    },
+    {
+      "route": "/ugg-details/",
+      "from": "since it’s inception",
+      "to": "since its inception"
+    },
+    {
+      "route": "/ugg-details/",
+      "from": "whether its through",
+      "to": "whether it’s through"
+    },
+    {
+      "route": "/ugg-details/",
+      "from": "representating",
+      "to": "representing"
+    },
+    {
+      "route": "/apple-festival-details/",
+      "from": "Team — ",
+      "to": "Team—"
+    },
+    {
+      "route": "/moment-details/",
+      "from": "Team— ",
+      "to": "Team—"
+    },
+    {
+      "route": "/moment-details/",
+      "from": "esstential",
+      "to": "essential"
+    },
+    {
+      "route": "/moment-details/",
+      "from": "useability",
+      "to": "usability"
+    },
+    {
+      "route": "/moment-details/",
+      "from": "“Question of the Day\"",
+      "to": "“Question of the Day”"
+    },
+    {
+      "route": "/moment-details/",
+      "from": "keep coming back to it. ",
+      "to": "keep coming back to it.” "
+    },
+    {
+      "route": "/your-first-bottle-of-wine-details/",
+      "from": "barage",
+      "to": "barrage"
+    },
+    {
+      "route": "/your-first-bottle-of-wine-details/",
+      "from": "is a a print",
+      "to": "is a print"
+    },
+    {
+      "route": "/your-first-bottle-of-wine-details/",
+      "from": "wine consumption, lead them",
+      "to": "wine consumption and lead them"
+    },
+    {
+      "route": "/download-now-details/",
+      "from": "piracy's origins consequences",
+      "to": "piracy's origins, consequences"
+    },
+    {
+      "route": "/download-now-details/",
+      "from": " flip through the entire book",
+      "to": " Flip through the entire book"
+    },
+    {
+      "route": "/about/",
+      "from": "80’s music",
+      "to": "’80s music"
     }
   ]
 }

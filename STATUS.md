@@ -5,7 +5,7 @@ Update this file in the same commit as any change to the site or tooling.
 
 **Legend:** `[x]` done, `[~]` in progress, `[ ]` not started, `[!]` blocked
 
-**Current phase:** 3. Hosting and domain (site deployed to GitHub Pages; custom domain next)
+**Current phase:** 3. Hosting and domain (site live on shimkusdesign.com over HTTPS and verified). The owner asked for the first features before confirming Phase 3 (D-4); they are built locally and not yet deployed
 
 ---
 
@@ -16,18 +16,16 @@ what "done" means. Move an item to the change log when it is done.
 
 | # | Item | Gate | Done when |
 |---|---|---|---|
-| N-1 | Domain (registered with Cargo, Cargo nameservers): add the GitHub records from `docs/DNS.md` in Cargo's domain DNS settings. Since the Cargo site will be cancelled, first confirm DNS stays active without a site plan, or move DNS off Cargo (nameservers to another DNS host, or transfer the domain) and add the records there. Check: the domain's HTTP response no longer says `Server: Cargo`. Then set the custom domain in Settings > Pages, verify it in account settings, enforce HTTPS | Owner makes the DNS change (2026-12-02: not done yet, owner could not log in to Cargo) | The domain in `mirror.config.json` serves the site over HTTPS |
-| N-2 | Run the `Verify live site` workflow and report its result | N-1 | Live compare matches the local results (24/32, rest is D-3) |
-| N-3 | Owner confirms the live site works | N-2 | Owner says so in chat; tick Phase 3's last box |
-| N-4 | F-3 Nav bar changes | N-3. Ask the owner exactly what to change first | Changes live in their own feature files; compare shows no other differences |
-| N-5 | F-2 Scroll animations and smooth scrolling | N-3. Agree on the approach with the owner first | Feature files; respects `prefers-reduced-motion` |
-| N-6 | F-1 Light / dark mode | N-3. Agree on the design with the owner first | Feature files; respects `prefers-color-scheme`, remembers the choice |
+| N-3 | Owner reviews the new features locally (`npm run serve`): home hover, light/dark mode, smooth scrolling, typo fixes, project page consistency, load fade-ins, nav hover | None | Owner approves or asks for changes in chat |
+| N-4 | Owner decides on the open design questions in D-4 (MOMENT pillars and the two pull quotes) | N-3 | Decisions recorded in D-4 |
+| N-5 | Push to `main` (deploys), run `Verify live site`, owner confirms the live site; tick Phase 3's last box | N-3 | Live site shows the features; compare differs from Cargo only where D-4 says |
 
 ### Notes for new sessions
 
 - Read `CLAUDE.md` first. Features go in `site/assets/portfolio/features/`, registered in `mirror.config.json` > `features`, applied with `npm run features`. Never hand-edit `site/**/index.html`.
 - Cloud sessions need this repo's cloud environment, which allows the Cargo site host (`mirror.config.json` > `source`), `freight.cargo.site`, `build.cargo.site`, `type.cargo.site`, `static.cargo.site`, `cdn.jsdelivr.net` and the site's domain. In that container run localize as `NODE_USE_ENV_PROXY=1 npm run localize` (Node's fetch ignores the proxy otherwise). A local Mac needs neither.
 - After a tool change, rebuild without Cargo: `node tools/capture.mjs --from-snapshots && npm run localize` (snapshots are local only, not in git; a fresh clone needs `npm run capture`).
+- Since D-4 the copy intentionally differs from Cargo: compare shows differences on project pages (layout and text), small icon-only differences elsewhere, and text differences where `copyFixes` apply. Judge a compare against those, not against 0%.
 - `npm run compare` takes about 40 minutes for all pages; use `--route /x` while iterating. It shows Cargo with the same Marist fonts (D-1); `--original-fonts` turns that off.
 - Commits: plain messages, under the owner's git identity, no attribution lines of any kind.
 
@@ -111,8 +109,8 @@ These are kept in the markup but inactive, so the copy behaves exactly like Carg
 - [x] Add custom domain `shimkusdesign.com` in repo Settings > Pages
 - [x] DNS records at registrar (see `docs/DNS.md`): set in Cargo's DNS settings, domain now answers from GitHub (2026-12-02)
 - [x] Verify domain in GitHub account settings: skipped by owner's choice (Cargo DNS offers no TXT records)
-- [ ] HTTPS certificate issued; "Enforce HTTPS" turned on
-- [ ] `Verify live site` workflow passes: shimkusdesign.com matches Cargo
+- [x] HTTPS certificate issued; "Enforce HTTPS" turned on (certificate covers the domain and `www`, expires 2027-03-02, renewed by GitHub)
+- [x] `Verify live site` workflow passes: shimkusdesign.com matches Cargo (2026-12-02: 25/32, the rest is image resampling, D-3)
 - [ ] **Confirmed by Madison:** site working and hosted on the domain
 
 ## Phase 4: Cutover
@@ -129,9 +127,13 @@ Each feature is built in its own files under `site/assets/portfolio/features/`, 
 
 | ID | Feature | Status | Notes |
 |---|---|---|---|
-| F-1 | Dark / light mode toggle | Queued | Cargo had a commented-out toggle button and light-mode CSS stub; design to be agreed with Madison before building. Respect `prefers-color-scheme`, remember choice |
-| F-2 | Scrolling animations and smooth scrolling | Queued | Earlier attempts on Cargo (AOS, Locomotive Scroll) never ran. Choose approach, respect `prefers-reduced-motion` |
-| F-3 | Nav bar changes | Queued | Requested by the owner; details to be agreed before building. The nav lives in the pinned header pages (`U2953754916` desktop, `R2465521769` mobile) |
+| F-1 | Dark / light mode toggle | Built (local) | `theme-toggle`: follows `prefers-color-scheme`, sun/moon button top right, choice kept in `localStorage`. Runs in `<head>` (new `head: true` option in `apply-features`) so there is no flash. Overrides a leftover Cargo `button { left: 1540px }` rule |
+| F-2 | Smooth scrolling | Built (local) | `scroll-motion`: `scroll-behavior: smooth`, off with `prefers-reduced-motion` |
+| F-3 | Nav hover | Built (local) | `nav-hover`: links fade to 50% opacity; Cargo's grow-on-hover (19.5px) removed |
+| F-4 | Home project hover | Built (local) | `project-hover`: blur 14px plus 10% darken over the media, "See Project Details↗" in white Marist 400 at 20px (15pt). Overlay sits inside the media link, so image and text both open the project. Hover-capable devices only |
+| F-5 | Project page consistency | Built (local) | `project-layout`: reference is Your First Bottle of Wine. Same title size and spacing (title at 161px, info at 247px on 1440x900; 131 / 200 or 241 on 390), info block as categories + team / year, section labels and body in Wine's text style (18px at 1440) |
+| F-6 | Load fade-ins | Built (local) | `intro-motion`: project pages title (0.1s), info (0.6s), rest (1.1s); home portrait, intro text, rest. Home rows keep their fade-up after the intro. Off with `prefers-reduced-motion`; content shows after 2.5s if the script fails |
+| F-7 | Typo fixes | Built (local) | `mirror.config.json` > `copyFixes`, applied by `npm run features`. UGG: perception, surprisingly, its inception, it's through, representing. MOMENT: essential, usability, two closing quotes. Wine: barrage, "is a print", "and lead them". Download Now: "origins, consequences", "Flip". About: '80s. Team lines unified to "Team—Name". Names untouched |
 
 Add new ideas here with the next ID.
 
@@ -141,6 +143,7 @@ Add new ideas here with the next ID.
 |---|---|---|
 | D-1 | **Fonts.** Every font (Marist, Diatype, Favorit, Infini, and the system fonts the site names: Georgia, Times, Times New Roman, Inter) is replaced with Marist, using the owner's font files in `site/assets/fonts/`. Configured in `mirror.config.json` > `assets.fonts` (mode `replace`). This is a deliberate visible difference from Cargo (Diatype and Georgia text). The supplied files are named "Trial"; to swap in other licensed files, replace the two woff2 files under the same names | Decided by owner, 2026-12-02 |
 | D-2 | Copy uses normal page loads instead of Cargo's in-place page switching | Accepted (static hosting) |
+| D-4 | **First features before Phase 3 sign-off.** The owner asked for F-1 to F-7 on 2026-12-02, so the copy no longer has to match Cargo on those points (CLAUDE.md rule 1 is lifted for them). Open questions for the owner: MOMENT's four pillar headings now share one size (were 32.5 and 25.5px); the pull quotes on Apple Festival and MOMENT were left as they are (no equivalent on Wine) | Requested by owner 2026-12-02; pull quotes open |
 | D-3 | **Image sizes.** Cargo picks an image variant per screen width and pixel ratio (rendered width rounded up to 50/250 px, doubled with `q/75` on retina). The copy keeps the variants captured at 1440 and 390 for pages, and for quick-view keeps one variant per image (the largest Cargo loads at 1x on the tested screens). Same pictures, but retina screens get softer zoomed images than on Cargo, and resampling can differ slightly. Matching retina too adds several hundred MB (`quickView.devicePixelRatios: [1, 2]`); total would approach the 1 GB Pages limit | Decided by owner: keep as is (2026-12-02) |
 
 ## Change log
@@ -154,3 +157,5 @@ Add new ideas here with the next ID.
 | 2026-12-02 | Merged to `main` (Pages deploy). Added the work queue ("Next up"), session notes, and `/status` and `/next` commands (later moved to the owner's machine as `/site-status` and `/next`, out of git). Queued F-3 nav bar changes |
 | 2026-12-02 | First deploy failed (deploy step could not find the upload in the same job); split upload and deploy into separate jobs, redeployed successfully. Domain is registered with Cargo |
 | 2026-12-02 | DNS switched to GitHub in Cargo's DNS settings, custom domain set in Pages. Waiting for GitHub's HTTPS certificate. Domain verification skipped by owner |
+| 2026-12-02 | N-1 done: certificate approved (domain and `www`, expires 2027-03-02), HTTPS enforced, domain served by GitHub. N-2 done: `Verify live site` on shimkusdesign.com 25/32 (laptop and tablet image resampling, D-3); `/apple-festival-details/` at 1024 passes live (0.32%) |
+| 2026-12-02 | Built owner-requested features F-1 to F-7 locally (D-4): light/dark mode, smooth scrolling, nav hover, home project hover, project page consistency, load fade-ins, typo fixes. `apply-features` gained `head` scripts and `copyFixes`. Check: 0 problems. Compare: `/` 4/4 pass (0.03 / 0.01 / 0.14 / 0.01 %); `/about/` 0.02 to 0.03 % (toggle icon) plus the '80s text fix; `/ugg-details/` 10 to 17 % from the intended header spacing (page 20 to 46px taller) and the typo fixes. No missing fonts or console errors |

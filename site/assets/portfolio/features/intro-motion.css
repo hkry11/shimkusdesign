@@ -1,0 +1,36 @@
+/* Load fade-ins (intro-motion.js). Content pages stay hidden until the script
+   has tagged them; if it never runs they appear after 2.5s. */
+html:not(.intro-ready) .page.stacked-page,
+html:not(.intro-ready) .page.pinned-bottom {
+  animation: intro-failsafe 0s linear 2.5s both;
+}
+
+@keyframes intro-failsafe {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.intro-step {
+  opacity: 0;
+  animation: intro-fade var(--intro-duration, 0.8s) ease forwards;
+  animation-delay: var(--intro-delay, 0s);
+}
+
+@keyframes intro-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Home project rows keep their fade-up, after the intro. */
+html.intro-ready .reveal {
+  animation-delay: calc(var(--intro-rest, 0s) + var(--order, 0) * var(--reveal-stagger, 0.25s)) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:not(.intro-ready) .page.stacked-page,
+  html:not(.intro-ready) .page.pinned-bottom,
+  .intro-step {
+    animation: none;
+    opacity: 1;
+  }
+}

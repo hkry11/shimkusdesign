@@ -1,0 +1,50 @@
+/* Header spacing on project pages, matching "Your First Bottle of Wine":
+   two title lines of space above the title, two text lines between title and
+   info, six text lines after the info. See project-layout.js. */
+.project-page h1.project-title {
+  margin-top: 1.8em;
+}
+
+.project-page h1.project-title .japanese {
+  display: inline;
+  color: inherit;
+  font-family: inherit;
+  font-weight: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.project-page column-set.project-meta {
+  margin-top: 2.4em;
+  margin-bottom: 7.2em;
+}
+
+/* Wine's section label and body style (Cargo's "sssss" text style). */
+.project-page .project-text,
+.project-page .project-text span,
+.project-page .project-text h1 {
+  font-family: "Marist Variable";
+  font-size: 1.4rem;
+  font-weight: 350;
+  font-style: normal;
+  line-height: 1.2;
+  letter-spacing: 0;
+  color: inherit;
+}
+
+.project-page .project-text h1 {
+  display: inline;
+}
+
+.project-page .project-text a {
+  font-size: inherit;
+}
+
+.project-page h1.project-text {
+  display: block;
+}
+
+.project-page .project-text h1,
+.project-page h1.project-text .project-text {
+  display: inline;
+}

@@ -1,0 +1,5 @@
+/* Tunables for the home project hover overlay (project-hover.js). */
+:root {
+  --project-hover-blur: 14px;
+  --project-hover-size: 20px;
+}
