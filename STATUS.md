@@ -16,7 +16,7 @@ what "done" means. Move an item to the change log when it is done.
 
 | # | Item | Gate | Done when |
 |---|---|---|---|
-| N-1 | Domain (registered with Cargo): add the GitHub records from `docs/DNS.md` in Cargo's domain DNS settings (or move the domain out of Cargo if Cargo has no DNS editing), set the custom domain in Settings > Pages, verify it in account settings, enforce HTTPS | Owner makes the DNS change at Cargo | The domain in `mirror.config.json` serves the site over HTTPS |
+| N-1 | Domain (registered with Cargo, Cargo nameservers): add the GitHub records from `docs/DNS.md` in Cargo's domain DNS settings. Since the Cargo site will be cancelled, first confirm DNS stays active without a site plan, or move DNS off Cargo (nameservers to another DNS host, or transfer the domain) and add the records there. Check: the domain's HTTP response no longer says `Server: Cargo`. Then set the custom domain in Settings > Pages, verify it in account settings, enforce HTTPS | Owner makes the DNS change (2026-12-02: not done yet, owner could not log in to Cargo) | The domain in `mirror.config.json` serves the site over HTTPS |
 | N-2 | Run the `Verify live site` workflow and report its result | N-1 | Live compare matches the local results (24/32, rest is D-3) |
 | N-3 | Owner confirms the live site works | N-2 | Owner says so in chat; tick Phase 3's last box |
 | N-4 | F-3 Nav bar changes | N-3. Ask the owner exactly what to change first | Changes live in their own feature files; compare shows no other differences |
