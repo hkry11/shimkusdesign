@@ -67,7 +67,7 @@ The page list is auto-discovered by following links; add any page Cargo has that
 | B-9 | `.reveal-heading` animation | Site CSS | [x] | Confirmed static on Cargo: it needs `.reveal-line` children, which Cargo never creates. `.reveal` (fade up on load) is CSS and runs the same in the copy |
 | B-10 | Page-to-page navigation | Cargo router | [ ] | Copy uses normal page loads. Visible difference: no in-place transition |
 | B-11 | Favicon, page titles, social preview (og/twitter tags) | Cargo head | [ ] | |
-| B-12 | Fonts (Marist, Diatype, Favorit) | type.cargo.site | [!] | See decision D-1 |
+| B-12 | Fonts | Owner's files | [x] | Decision D-1: all text uses Marist from `site/assets/fonts/` (variable upright and italic, weights 350 to 900). Covers every character the site uses. Compare applies the same fonts to Cargo so the rest stays checked |
 | B-13 | `f-f` body class (Cargo adds it when the visitor is not on macOS or iOS) | Cargo runtime | [x] | Stripped by merge, applied per visitor by `portfolio.js` with Cargo's user-agent test |
 | B-14 | Live layout: `column-set`, `gallery-columnized`, `gallery-justify`, `gallery-grid`, `marquee-set`, `bodycopy` (`--fit-height`, `--resize-parent-width`) and pinned-page padding | Cargo runtime | [x] | Ported from Cargo's bundle. Probe runs the port on Cargo's own DOM on all 8 pages at 5 sizes: every value matches. Element positions match Cargo on all 8 pages at 1440/1024/768/390 |
 
@@ -112,9 +112,9 @@ Add new ideas here with the next ID.
 
 | ID | Decision | Status |
 |---|---|---|
-| D-1 | **Fonts.** The site uses Cargo-licensed builds of Marist, Diatype and Favorit served from `type.cargo.site`. Default (`fonts.mode: "remote"`) keeps loading them from Cargo, which keeps the look identical but depends on Cargo and on Cargo's license terms covering use off Cargo. Options: keep remote, buy licenses and self-host, or pick replacements (changes the look) | Open, Madison to decide |
+| D-1 | **Fonts.** Every font (Marist, Diatype, Favorit, Infini, and the system fonts the site names: Georgia, Times, Times New Roman, Inter) is replaced with Marist, using the owner's font files in `site/assets/fonts/`. Configured in `mirror.config.json` > `assets.fonts` (mode `replace`). This is a deliberate visible difference from Cargo (Diatype and Georgia text). The supplied files are named "Trial"; to swap in other licensed files, replace the two woff2 files under the same names | Decided by owner, 2026-12-02 |
 | D-2 | Copy uses normal page loads instead of Cargo's in-place page switching | Accepted (static hosting) |
-| D-3 | **Image sizes.** Cargo picks an image variant per screen width and pixel ratio (rendered width rounded up to 50/250 px, doubled with `q/75` on retina). The copy keeps the variants captured at 1440 and 390 for pages, and for quick-view keeps one variant per image (the largest Cargo loads at 1x on the tested screens). Same pictures, but retina screens get softer zoomed images than on Cargo, and resampling can differ slightly. Matching retina too adds several hundred MB (`quickView.devicePixelRatios: [1, 2]`); total would approach the 1 GB Pages limit | Open, owner to decide |
+| D-3 | **Image sizes.** Cargo picks an image variant per screen width and pixel ratio (rendered width rounded up to 50/250 px, doubled with `q/75` on retina). The copy keeps the variants captured at 1440 and 390 for pages, and for quick-view keeps one variant per image (the largest Cargo loads at 1x on the tested screens). Same pictures, but retina screens get softer zoomed images than on Cargo, and resampling can differ slightly. Matching retina too adds several hundred MB (`quickView.devicePixelRatios: [1, 2]`); total would approach the 1 GB Pages limit | Decided by owner: keep as is (2026-12-02) |
 
 ## Change log
 

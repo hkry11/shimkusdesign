@@ -6,6 +6,7 @@
 //   node tools/compare.mjs --target https://user.github.io
 //   node tools/compare.mjs --route /about      one route only
 //   node tools/compare.mjs --source <url>      compare against a different original
+//   node tools/compare.mjs --original-fonts    show Cargo with its own fonts (ignore fonts.mode "replace")
 // Output: reports/compare/index.html (open in a browser) and summary.json.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -129,7 +130,20 @@ async function tiledScreenshot(page, file) {
   fs.writeFileSync(file, PNG.sync.write(out));
 }
 
-async function shoot(browser, url, vp, file) {
+// With fonts.mode "replace" (decision D-1) the copy intentionally uses different fonts,
+// so Cargo is shown with the same replacement. Everything else is still compared as is.
+const fontsCfg = config.assets.fonts;
+const replaceFonts = fontsCfg.mode === 'replace' && !args.includes('--original-fonts');
+async function applyFontReplacement(page) {
+  const fontFile = (u) => path.join(SITE, /italic/i.test(u) ? fontsCfg.replace.italic : fontsCfg.replace.normal);
+  await page.route('https://type.cargo.site/files/**', (r) => r.fulfill({ path: fontFile(r.request().url()), contentType: 'font/woff2' }));
+  await page.route(`**${path.posix.dirname(fontsCfg.replace.normal)}/**`, (r) => {
+    const local = path.join(SITE, new URL(r.request().url()).pathname);
+    return fs.existsSync(local) ? r.fulfill({ path: local }) : r.continue();
+  });
+}
+
+async function shoot(browser, url, vp, file, isSource = false) {
   const ctx = await newContext(browser, vp);
   const page = await ctx.newPage();
   const errors = [];
@@ -138,7 +152,12 @@ async function shoot(browser, url, vp, file) {
   page.on('pageerror', (e) => errors.push(String(e)));
   page.on('requestfailed', (r) => failed.push(`${r.url()} (${r.failure()?.errorText})`));
   page.on('response', (r) => { if (r.status() >= 400) failed.push(`${r.url()} (HTTP ${r.status()})`); });
+  if (isSource && replaceFonts) await applyFontReplacement(page);
   await page.goto(url, { waitUntil: 'networkidle', timeout: 90_000 });
+  if (isSource && replaceFonts && fontsCfg.stylesheet) {
+    await page.addStyleTag({ url: fontsCfg.stylesheet });
+    await page.evaluate(() => document.fonts.ready);
+  }
   await page.waitForTimeout(config.settleMs);
   const info = await prepare(page);
   await tiledScreenshot(page, file);
@@ -185,7 +204,7 @@ for (const route of routes) {
       const srcFile = path.join(OUT, `${id}.source.png`);
       const tgtFile = path.join(OUT, `${id}.target.png`);
       const srcUrl = sourceBase + (route === '/' ? '/' : route.replace(/\/$/, ''));
-      const src = await shoot(browser, srcUrl, vp, srcFile);
+      const src = await shoot(browser, srcUrl, vp, srcFile, true);
       const tgt = await shoot(browser, target + encodeURI(route), vp, tgtFile);
 
       const a = PNG.sync.read(fs.readFileSync(srcFile));

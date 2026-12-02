@@ -66,8 +66,38 @@ async function download(u) {
   return job;
 }
 
+// fonts.mode "replace": every Cargo font file is served by the site's own font files
+// (fonts.replace.normal / fonts.replace.italic). Font family names stay as Cargo wrote them.
+function replaceFonts(text) {
+  const fonts = config.assets.fonts;
+  if (fonts.mode !== 'replace') return text;
+  const re = new RegExp(`url\\(\\s*["']?https?://${fontsHost.replace(/\./g, '\\.')}/files/([^"')]+)["']?\\s*\\)(\\s*format\\([^)]*\\))?`, 'g');
+  return text.replace(re, (m, file) => {
+    const local = /italic/i.test(file) ? fonts.replace.italic : fonts.replace.normal;
+    return `url("${local}") format("woff2")`;
+  });
+}
+
+// System fonts the site names directly (e.g. Georgia) are mapped to the same files by
+// @font-face rules, which take precedence over installed fonts of the same name.
+function writeFontStylesheet() {
+  const fonts = config.assets.fonts;
+  if (fonts.mode !== 'replace' || !fonts.stylesheet) return;
+  const rules = [];
+  for (const family of fonts.replaceFamilies || []) {
+    for (const [style, file] of [['normal', fonts.replace.normal], ['italic', fonts.replace.italic]]) {
+      rules.push(`@font-face {\n  font-display: block;\n  font-family: "${family}";\n  src: url("${file}") format("woff2");\n  font-style: ${style};\n  font-weight: 1 1000;\n}`);
+    }
+  }
+  const out = path.join(SITE, fonts.stylesheet);
+  ensureDir(path.dirname(out));
+  fs.writeFileSync(out, rules.join('\n\n') + '\n');
+}
+writeFontStylesheet();
+
 // Rewrites absolute URLs in text, plus relative url(...) references inside CSS.
 async function rewriteText(text, baseUrl = null) {
+  text = replaceFonts(text);
   const found = new Set();
   for (const m of text.matchAll(URL_RE)) {
     const host = m[1].toLowerCase();

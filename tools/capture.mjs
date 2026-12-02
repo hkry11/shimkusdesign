@@ -63,9 +63,12 @@ while (queue.length) {
     const merged = mergeCaptures(desktop, mobile, portfolioConfig, config.features || []);
     const { stats } = merged;
     // Social previews should link to the site's own domain, as Cargo does for custom domains.
-    const html = config.domain
+    let html = config.domain
       ? merged.html.replace(/(<meta property="og:url" content=")[^"]*/, `$1https://${config.domain}${route}`)
       : merged.html;
+    // Font replacement (mirror.config.json > assets.fonts, decision D-1).
+    const fontCss = config.assets.fonts.mode === 'replace' && config.assets.fonts.stylesheet;
+    if (fontCss) html = html.replace('</head>', `<link rel="stylesheet" href="${fontCss}"></head>`);
     const outDir = routeToDir(route);
     ensureDir(outDir);
     fs.writeFileSync(path.join(outDir, 'index.html'), html);

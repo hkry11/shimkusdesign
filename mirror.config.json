@@ -70,8 +70,14 @@
       "cdn.jsdelivr.net"
     ],
     "fonts": {
-      "mode": "remote",
-      "note": "Cargo fonts (Marist, Diatype, Favorit, etc.) are served from type.cargo.site under Cargo's license. 'remote' keeps them loading from Cargo. Switch to 'self-host' only after licensing the fonts, and put the licensed files in site/assets/fonts/."
+      "mode": "replace",
+      "replace": {
+        "normal": "/assets/fonts/Marist-Variable.woff2",
+        "italic": "/assets/fonts/Marist-Variable-Italic.woff2"
+      },
+      "replaceFamilies": ["Georgia", "Times", "Times New Roman", "Inter"],
+      "stylesheet": "/assets/fonts/fonts.css",
+      "note": "Owner's decision (D-1): every Cargo font (Marist, Diatype, Favorit, Infini) is served as the owner's Marist files in site/assets/fonts/. Other modes: 'remote' loads Cargo's fonts from type.cargo.site, 'self-host' downloads them."
     }
   },
   "features": [

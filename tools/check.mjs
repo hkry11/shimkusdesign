@@ -53,7 +53,15 @@ for (const f of files.filter((f) => f.endsWith('.html'))) {
     if (n) problems.push(`${rel}: ${n} reference(s) to ${h} not localized`);
   }
   const fontRefs = raw.split('//type.cargo.site').length - 1;
-  if (fontRefs) notes.push(`${rel}: ${fontRefs} font reference(s) to type.cargo.site (fonts mode: ${config.assets.fonts.mode})`);
+  if (fontRefs) {
+    const msg = `${rel}: ${fontRefs} font reference(s) to type.cargo.site (fonts mode: ${config.assets.fonts.mode})`;
+    (config.assets.fonts.mode === 'remote' ? notes : problems).push(msg);
+  }
+  if (config.assets.fonts.mode === 'replace') {
+    for (const f of Object.values(config.assets.fonts.replace || {})) {
+      if (!fs.existsSync(path.join(SITE, f))) problems.push(`replacement font missing: ${f}`);
+    }
+  }
   if (!raw.includes('/assets/portfolio/portfolio.js')) problems.push(`${rel}: portfolio runtime not included`);
 }
 
