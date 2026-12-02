@@ -6,7 +6,7 @@ Feature files live here. See STATUS.md "Feature queue" and CLAUDE.md rule 3.
 | scroll-motion | `scroll-motion.css`, `scroll-motion.js` | Eased wheel and trackpad scrolling plus `scroll-behavior: smooth` for jumps (off with `prefers-reduced-motion`; touch stays native) |
 | nav | `nav.css`, `nav.js` | Nav links fade to 50% opacity on hover; Work before About on mobile; Playground link and a linked name on mobile; links centered in a slimmer bar; mobile bar see-through like desktop |
 | project-hover | `project-hover.css`, `project-hover.js` | Home: blurred, darkened overlay with "See Project Details ↗" on project media. Blur and text size are CSS variables in `project-hover.css` |
-| home-layout | `home-layout.css` | Mobile home: 23% more space between projects; the intro illustration wiggles on hover |
+| home-layout | `home-layout.css` | Mobile home: 23% more space between projects; the intro illustration wiggles on hover and is centered with the intro text |
 | project-layout | `project-layout.css`, `project-layout.js` | Project pages: same title, info block, spacing and text styles on every page, using "Your First Bottle of Wine" as the reference |
 | project-media | `project-media.css`, `project-media.js` | Project pages: single images fill the content width, two adjacent images become an even-height pair, all galleries use a 1rem gap, so every image row shares the same left and right edges |
 | moment-layout | `moment-layout.css`, `moment-layout.js` | MOMENT only: grey section titles and pillar names, equal persona images, pillars in two columns, text under its image; taskflow text under each video on mobile |

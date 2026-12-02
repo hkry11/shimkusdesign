@@ -24,3 +24,20 @@
     animation: home-wiggle 0.6s ease-in-out;
   }
 }
+
+/* Desktop intro: the illustration and the intro text share one center line.
+   The typed line breaks above the text are dropped so it is not pushed down. */
+html:not(.mobile) body.home .page[id="J3249115785"] column-set {
+  align-items: center;
+}
+
+html:not(.mobile) body.home .page[id="J3249115785"] column-unit[slot="1"] > br,
+html:not(.mobile) body.home .page[id="J3249115785"] column-unit[slot="1"] > h1 > br:first-child {
+  display: none;
+}
+
+/* Mobile intro: the illustration is centered over the text. */
+html.mobile body.home .page[id="J3249115785"] column-unit[slot="0"] > div {
+  display: flex;
+  justify-content: center;
+}
