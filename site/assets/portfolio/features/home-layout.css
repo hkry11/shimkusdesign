@@ -9,3 +9,18 @@
 .mobile body.home .page.stacked-page[id="N3566748667"] .page-layout {
   padding-top: calc(2rem * var(--mobile-padding-offset) + 0.761rem);
 }
+
+/* Home: the intro illustration wiggles on hover. */
+@keyframes home-wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  20% { transform: rotate(-4deg); }
+  40% { transform: rotate(3.5deg); }
+  60% { transform: rotate(-2.5deg); }
+  80% { transform: rotate(1.5deg); }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  body.home media-item.zoomable:hover {
+    animation: home-wiggle 0.6s ease-in-out;
+  }
+}

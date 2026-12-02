@@ -134,6 +134,26 @@
   "copyFixes": [
     {
       "route": "/ugg-details/",
+      "from": "Visual Identity, Logo Design",
+      "to": "Visual Identity, Motion Design"
+    },
+    {
+      "route": "/apple-festival-details/",
+      "from": "Visual Identity, Event Design, Social Media Marketing",
+      "to": "Event Design + Management"
+    },
+    {
+      "route": "/moment-details/",
+      "from": "UI/UX, Visual Identity, Experience Design",
+      "to": "UI/UX Design"
+    },
+    {
+      "route": "/your-first-bottle-of-wine-details/",
+      "from": "Information Design, UX/UI Design",
+      "to": "Information Design, UI/UX Design"
+    },
+    {
+      "route": "/ugg-details/",
       "from": "brand pereption",
       "to": "brand perception"
     },

@@ -1,5 +1,5 @@
 // Nav bar: Work before About on mobile (as on desktop), a Playground link on mobile
-// (Cargo's mobile nav has none), and no empty lines after the desktop Work link,
+// (Cargo's mobile nav has none), "Madison Shimkus" linking home on mobile, and no empty lines after the desktop Work link,
 // which pushed the links off center.
 (function () {
   function units(page) {
@@ -33,6 +33,18 @@
     }
   }
 
+  // "Madison Shimkus" links home on mobile too, like Work (it already does on desktop).
+  function linkName(page) {
+    var unit = units(page).filter(function (x) { return /Madison Shimkus/.test(x.textContent) && !x.querySelector('a'); })[0];
+    if (!unit) return;
+    var a = document.createElement('a');
+    a.href = '/';
+    a.setAttribute('rel', 'home-page');
+    a.style.color = 'inherit';
+    while (unit.firstChild) a.appendChild(unit.firstChild);
+    unit.appendChild(a);
+  }
+
   function run() {
     Array.prototype.forEach.call(document.querySelectorAll('[id="R2465521769"]'), function (page) {
       var u = units(page);
@@ -45,6 +57,7 @@
       aboutNodes.forEach(function (n) { work.appendChild(n); });
     });
     Array.prototype.forEach.call(document.querySelectorAll('[id="R2465521769"]'), addPlayground);
+    Array.prototype.forEach.call(document.querySelectorAll('[id="R2465521769"]'), linkName);
     Array.prototype.forEach.call(document.querySelectorAll('[id="U2953754916"] column-unit'), function (unit) {
       while (unit.lastChild && (unit.lastChild.nodeName === 'BR' ||
         (unit.lastChild.nodeType === 3 && !unit.lastChild.textContent.trim()))) {
