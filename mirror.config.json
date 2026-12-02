@@ -124,6 +124,13 @@
       "status": "F-5: consistent title, info and section spacing and type on project pages (reference: Your First Bottle of Wine)"
     },
     {
+      "id": "moment-layout",
+      "enabled": true,
+      "css": "/assets/portfolio/features/moment-layout.css",
+      "js": "/assets/portfolio/features/moment-layout.js",
+      "status": "F-11: MOMENT: grey section titles, equal persona images, two-column pillars, text under images (taskflows on mobile)"
+    },
+    {
       "id": "intro-motion",
       "enabled": true,
       "css": "/assets/portfolio/features/intro-motion.css",

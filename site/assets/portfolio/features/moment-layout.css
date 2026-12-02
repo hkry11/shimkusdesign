@@ -1,0 +1,51 @@
+/* MOMENT project page. See moment-layout.js. */
+html.moment-page {
+  --moment-title-color: rgb(136, 136, 136);
+  --moment-caption-gap: 1rem;
+  --moment-persona-gap: 3.5rem;
+  --moment-pillar-row-gap: 3rem;
+}
+
+/* Section titles and pillar names use the home page's grey, in both themes. */
+html.moment-page .moment-title,
+html.moment-page .moment-title * {
+  color: var(--moment-title-color) !important;
+}
+
+/* Text sits just under the image it describes. */
+html.moment-page column-set.moment-caption {
+  margin-top: var(--moment-caption-gap);
+}
+
+/* Pillars: image with its text underneath, two to a row. */
+html.moment-page .moment-pillar-media {
+  display: flex;
+  align-items: flex-end;
+  min-height: var(--moment-pillar-media-h, 0);
+}
+
+html.moment-page column-set.moment-pillars-next {
+  margin-top: var(--moment-pillar-row-gap);
+}
+
+html.moment-page .moment-pillar-text {
+  display: block;
+  margin-top: var(--moment-caption-gap);
+}
+
+/* Mobile: video first, its description right under it. */
+html.moment-page body.mobile column-set.moment-flow column-unit.moment-flow-media {
+  order: -1;
+}
+
+html.moment-page body.mobile column-set.moment-flow column-unit.moment-flow-text {
+  margin-top: var(--moment-caption-gap);
+}
+
+html.moment-page body.mobile .moment-mobile-hide {
+  display: none !important;
+}
+
+html.moment-page body.mobile column-unit.moment-persona-first {
+  margin-bottom: var(--moment-persona-gap) !important;
+}
