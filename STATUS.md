@@ -108,9 +108,9 @@ These are kept in the markup but inactive, so the copy behaves exactly like Carg
 ## Phase 3: Hosting and domain
 
 - [ ] Site live at `https://<username>.github.io/shimkusdesign/` preview (assets use root paths, so the preview only looks right on the custom domain or a user site; use `npm run serve` locally instead)
-- [ ] Add custom domain `shimkusdesign.com` in repo Settings > Pages
-- [ ] DNS records at registrar (see `docs/DNS.md`)
-- [ ] Verify domain in GitHub account settings (prevents takeover)
+- [x] Add custom domain `shimkusdesign.com` in repo Settings > Pages
+- [x] DNS records at registrar (see `docs/DNS.md`): set in Cargo's DNS settings, domain now answers from GitHub (2026-12-02)
+- [x] Verify domain in GitHub account settings: skipped by owner's choice (Cargo DNS offers no TXT records)
 - [ ] HTTPS certificate issued; "Enforce HTTPS" turned on
 - [ ] `Verify live site` workflow passes: shimkusdesign.com matches Cargo
 - [ ] **Confirmed by Madison:** site working and hosted on the domain
@@ -153,3 +153,4 @@ Add new ideas here with the next ID.
 | 2026-12-02 | Fonts replaced with self-hosted Marist (D-1); D-3 kept as is. Fresh capture with Cargo's 404. Compare: 24/32 pass, remaining 8 are image resampling at 1024/768 (accepted) |
 | 2026-12-02 | Merged to `main` (Pages deploy). Added the work queue ("Next up"), session notes, and `/status` and `/next` commands in `.claude/commands/`. Queued F-3 nav bar changes |
 | 2026-12-02 | First deploy failed (deploy step could not find the upload in the same job); split upload and deploy into separate jobs, redeployed successfully. Domain is registered with Cargo |
+| 2026-12-02 | DNS switched to GitHub in Cargo's DNS settings, custom domain set in Pages. Waiting for GitHub's HTTPS certificate. Domain verification skipped by owner |
