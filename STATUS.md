@@ -5,7 +5,31 @@ Update this file in the same commit as any change to the site or tooling.
 
 **Legend:** `[x]` done, `[~]` in progress, `[ ]` not started, `[!]` blocked
 
-**Current phase:** 1. Create repo and run first mirror
+**Current phase:** 3. Hosting and domain (site deployed to GitHub Pages; custom domain next)
+
+---
+
+## Next up (work queue)
+
+Run `/status` for a summary or `/next` to start the first open item. Work top to bottom; each item says
+what "done" means. Move an item to the change log when it is done.
+
+| # | Item | Gate | Done when |
+|---|---|---|---|
+| N-1 | Domain: owner names their registrar, then follow `docs/DNS.md` (DNS records, custom domain in Settings > Pages, verify domain in account settings, enforce HTTPS) | Owner must say which registrar | The domain in `mirror.config.json` serves the site over HTTPS |
+| N-2 | Run the `Verify live site` workflow and report its result | N-1 | Live compare matches the local results (24/32, rest is D-3) |
+| N-3 | Owner confirms the live site works | N-2 | Owner says so in chat; tick Phase 3's last box |
+| N-4 | F-3 Nav bar changes | N-3. Ask the owner exactly what to change first | Changes live in their own feature files; compare shows no other differences |
+| N-5 | F-2 Scroll animations and smooth scrolling | N-3. Agree on the approach with the owner first | Feature files; respects `prefers-reduced-motion` |
+| N-6 | F-1 Light / dark mode | N-3. Agree on the design with the owner first | Feature files; respects `prefers-color-scheme`, remembers the choice |
+
+### Notes for new sessions
+
+- Read `CLAUDE.md` first. Features go in `site/assets/portfolio/features/`, registered in `mirror.config.json` > `features`, applied with `npm run features`. Never hand-edit `site/**/index.html`.
+- Cloud sessions need this repo's cloud environment, which allows the Cargo site host (`mirror.config.json` > `source`), `freight.cargo.site`, `build.cargo.site`, `type.cargo.site`, `static.cargo.site`, `cdn.jsdelivr.net` and the site's domain. In that container run localize as `NODE_USE_ENV_PROXY=1 npm run localize` (Node's fetch ignores the proxy otherwise). A local Mac needs neither.
+- After a tool change, rebuild without Cargo: `node tools/capture.mjs --from-snapshots && npm run localize` (snapshots are local only, not in git; a fresh clone needs `npm run capture`).
+- `npm run compare` takes about 40 minutes for all pages; use `--route /x` while iterating. It shows Cargo with the same Marist fonts (D-1); `--original-fonts` turns that off.
+- Commits: plain messages, under the owner's git identity, no attribution lines of any kind.
 
 ---
 
@@ -28,9 +52,9 @@ Update this file in the same commit as any change to the site or tooling.
 - [x] Create GitHub repo `shimkusdesign` and push (see `docs/SETUP.md`, step 1)
 - [x] Enable Pages with source "GitHub Actions"; allow Actions to create pull requests (SETUP step 2)
 - [x] First capture (run locally): 8 routes. `freight.cargo.site` rejects the headless user agent (403), so the capture browser presents as regular Chrome (`browser.standardUserAgent`, approved). Cargo also unloads off-screen images, so the capture records real sources while scrolling and restores them
-- [ ] Run **Mirror from Cargo** workflow
+- [ ] Run **Mirror from Cargo** workflow (optional: confirms CI can capture too; local capture was used instead)
 - [x] Review probe results: portfolio runtime matches Cargo at all probed sizes (base size and mobile class at 1440x900, 1024x768, 768x1024, 390x844, 844x390; marquee 6.0 px/s per speed unit, not scaled by base size)
-- [ ] Review compare report; merge the mirror PR when it is right
+- [x] Review compare report; merged to `main` (2026-12-02)
 
 ## Phase 2: Parity (1:1 verification)
 
@@ -107,6 +131,7 @@ Each feature is built in its own files under `site/assets/portfolio/features/`, 
 |---|---|---|---|
 | F-1 | Dark / light mode toggle | Queued | Cargo had a commented-out toggle button and light-mode CSS stub; design to be agreed with Madison before building. Respect `prefers-color-scheme`, remember choice |
 | F-2 | Scrolling animations and smooth scrolling | Queued | Earlier attempts on Cargo (AOS, Locomotive Scroll) never ran. Choose approach, respect `prefers-reduced-motion` |
+| F-3 | Nav bar changes | Queued | Requested by the owner; details to be agreed before building. The nav lives in the pinned header pages (`U2953754916` desktop, `R2465521769` mobile) |
 
 Add new ideas here with the next ID.
 
@@ -126,3 +151,4 @@ Add new ideas here with the next ID.
 | 2026-12-02 | Repo settings applied. Probe passes at all sizes. First capture of all 8 routes committed as work in progress: media missing because freight.cargo.site returns 403 to the headless capture browser. Found frozen layout values (B-13, B-14) to port into `portfolio.js` |
 | 2026-12-02 | Media captured (standard Chrome user agent, lazy media restored). Ported Cargo layout (columns, columnized/justify/grid galleries, marquee, bodycopy, pin padding, `f-f`) and quick-view (B-7); B-9 confirmed static. Probe checks all of it on 8 pages x 5 sizes: all match. Element positions match Cargo on 8 pages x 4 sizes. Merge takes mobile-only document styles; Cargo's static 404 saved verbatim; `og:url` points to the domain. Compare: tiled screenshots (Cargo unloads off-screen media) and animated images masked. Quick-view image variants localized (one per image, see D-3); site is about 330 MB |
 | 2026-12-02 | Fonts replaced with self-hosted Marist (D-1); D-3 kept as is. Fresh capture with Cargo's 404. Compare: 24/32 pass, remaining 8 are image resampling at 1024/768 (accepted) |
+| 2026-12-02 | Merged to `main` (Pages deploy). Added the work queue ("Next up"), session notes, and `/status` and `/next` commands in `.claude/commands/`. Queued F-3 nav bar changes |
