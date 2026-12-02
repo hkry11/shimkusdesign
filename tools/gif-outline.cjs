@@ -8,7 +8,7 @@ const { PNG } = require('pngjs');
 const [,, inp, out, prev, rArg] = process.argv;
 const R = +(rArg || 6);
 const frames = JSON.parse(fs.readFileSync(inp, 'utf8'));
-const W = frames[0].w, H = frames[0].h;
+let W = frames[0].w, H = frames[0].h;
 
 function dilate(mask, r) {
   // Euclidean disk dilation via offsets.
@@ -55,8 +55,28 @@ const processed = frames.map((f) => {
   const ring = dilate(ink, R);
   const idx = new Uint8Array(W * H); // 0 transparent, 1 black, 2 white
   for (let i = 0; i < W * H; i++) idx[i] = ink[i] ? 1 : (outside[i] && !ring[i]) ? 0 : 2;
-  return { idx, delay: Math.round(f.dur / 10000) };
+  return { idx, ink, delay: Math.round(f.dur / 10000) };
 });
+
+// Crop to the drawing: the white band on the top and sides, and the lowest line at the
+// bottom, so the cut-off edge lands exactly on whatever it is placed against.
+{
+  let x0 = W, x1 = -1, y0 = H, y1 = -1, inkBottom = -1;
+  for (const p of processed) for (let i = 0; i < W * H; i++) {
+    const x = i % W, y = (i / W) | 0;
+    if (p.ink[i]) inkBottom = Math.max(inkBottom, y);
+    if (p.idx[i]) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+  }
+  y1 = Math.min(y1, inkBottom);
+  const nw = x1 - x0 + 1, nh = y1 - y0 + 1;
+  for (const p of processed) {
+    const c = new Uint8Array(nw * nh);
+    for (let y = 0; y < nh; y++) for (let x = 0; x < nw; x++) c[y * nw + x] = p.idx[(y + y0) * W + x + x0];
+    p.idx = c;
+  }
+  console.log('crop', x0, y0, nw + 'x' + nh);
+  W = nw; H = nh;
+}
 
 // GIF encoder.
 const bytes = [];

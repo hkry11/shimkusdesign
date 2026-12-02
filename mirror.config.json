@@ -138,6 +138,13 @@
       "status": "F-11: MOMENT: grey section titles, equal persona images, two-column pillars, text under images (taskflows on mobile)"
     },
     {
+      "id": "about-layout",
+      "enabled": true,
+      "css": "/assets/portfolio/features/about-layout.css",
+      "js": "/assets/portfolio/features/about-layout.js",
+      "status": "F-14: About: wider text block (10 to 12 words a line), Email and LinkedIn in their own column to the right"
+    },
+    {
       "id": "about-peek",
       "enabled": true,
       "css": "/assets/portfolio/features/about-peek.css",

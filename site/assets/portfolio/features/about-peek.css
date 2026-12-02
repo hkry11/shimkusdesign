@@ -1,10 +1,10 @@
 /* About photo drawing (about-peek.js). Width and left edge as a share of the photo's width. */
 media-item.about-photo {
-  --about-peek-width: 60%;
-  --about-peek-left: 70%;
+  --about-peek-width: 49%;
+  --about-peek-left: 80%;
 }
 
 html.mobile media-item.about-photo {
-  --about-peek-width: 45%;
-  --about-peek-left: 55%;
+  --about-peek-width: 37%;
+  --about-peek-left: 63%;
 }

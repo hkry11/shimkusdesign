@@ -16,10 +16,10 @@
     img.src = SRC;
     img.alt = '';
     img.setAttribute('aria-hidden', 'true');
-    img.setAttribute('width', '503');
-    img.setAttribute('height', '471');
+    img.setAttribute('width', '409');
+    img.setAttribute('height', '423');
     m.classList.add('about-photo');
-    img.style.cssText = 'position:absolute;bottom:0;left:var(--about-peek-left,70%);width:var(--about-peek-width,60%);' +
+    img.style.cssText = 'position:absolute;bottom:0;left:var(--about-peek-left,80%);width:var(--about-peek-width,49%);' +
       'height:auto;z-index:3;pointer-events:none;display:block;';
     root.appendChild(img);
   }
