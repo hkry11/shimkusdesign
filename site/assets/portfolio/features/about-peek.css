@@ -1,10 +1,12 @@
 /* About photo drawing (about-peek.js). Width and left edge as a share of the photo's width. */
 media-item.about-photo {
   --about-peek-width: 49%;
-  --about-peek-left: 80%;
+  /* The torso line's tip (24.939% across the GIF) on the photo's right edge. */
+  --about-peek-left: calc(100% - var(--about-peek-width) * 0.24939);
 }
 
 html.mobile media-item.about-photo {
   --about-peek-width: 37%;
-  --about-peek-left: 63%;
+  /* No room beside a full-width photo: the GIF's right edge on the photo's. */
+  --about-peek-left: calc(100% - var(--about-peek-width));
 }

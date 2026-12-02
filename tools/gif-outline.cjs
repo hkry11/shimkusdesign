@@ -25,8 +25,36 @@ function dilate(mask, r) {
   return outm;
 }
 
-const processed = frames.map((f) => {
-  const d = Buffer.from(f.rgba, 'base64');
+// Line-ends that should sit still: each frame's lowest ink pixel (rightmost on that row)
+// is its "tip". Frames are shifted so their tips coincide, which pins the tip to one
+// pixel when the drawing is placed against a corner.
+function isInk(d, i) { return 0.299 * d[i * 4] + 0.587 * d[i * 4 + 1] + 0.114 * d[i * 4 + 2] < 160; }
+function tipOf(d) {
+  let ty = -1, tx = -1;
+  for (let i = 0; i < W * H; i++) if (isInk(d, i)) {
+    const x = i % W, y = (i / W) | 0;
+    if (y > ty || (y === ty && x > tx)) { ty = y; tx = x; }
+  }
+  return [tx, ty];
+}
+const decoded = frames.map((f) => Buffer.from(f.rgba, 'base64'));
+const tips = decoded.map(tipOf);
+const ref = tips.reduce((a, t) => (t[1] > a[1] ? t : a));
+const shifted = decoded.map((d, k) => {
+  const dx = ref[0] - tips[k][0], dy = ref[1] - tips[k][1];
+  if (!dx && !dy) return d;
+  const o = Buffer.alloc(d.length, 255);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const sx = x - dx, sy = y - dy;
+    if (sx < 0 || sy < 0 || sx >= W || sy >= H) continue;
+    d.copy(o, (y * W + x) * 4, (sy * W + sx) * 4, (sy * W + sx) * 4 + 4);
+  }
+  return o;
+});
+console.log('tips', tips.map((t) => t.join(',')).join(' '), '-> pinned at', ref.join(','));
+
+const processed = frames.map((f, k) => {
+  const d = shifted[k];
   const ink = new Uint8Array(W * H);
   for (let i = 0; i < W * H; i++) {
     const l = 0.299 * d[i * 4] + 0.587 * d[i * 4 + 1] + 0.114 * d[i * 4 + 2];
@@ -75,6 +103,9 @@ const processed = frames.map((f) => {
     p.idx = c;
   }
   console.log('crop', x0, y0, nw + 'x' + nh);
+  // Right edge of the tip pixel as a share of the width: place the GIF so this point
+  // is on the corner (left = 100% - width * anchor).
+  console.log('anchor', ((ref[0] - x0 + 1) / nw).toFixed(5), 'tip on bottom row:', ref[1] === y1);
   W = nw; H = nh;
 }
 
