@@ -5,10 +5,12 @@
   margin-top: 1.8em;
 }
 
+/* Japanese title words use the body text's font stack (Georgia has no Japanese, so the
+   system mincho/serif draws them), matching the Japanese body text. */
 .project-page h1.project-title .japanese {
   display: inline;
   color: inherit;
-  font-family: inherit;
+  font-family: Georgia, serif;
   font-weight: inherit;
   font-size: inherit;
   line-height: inherit;
