@@ -111,6 +111,12 @@
       "status": "F-4: home project media show a blurred, darkened overlay with \"See Project Details\" on hover"
     },
     {
+      "id": "home-layout",
+      "enabled": true,
+      "css": "/assets/portfolio/features/home-layout.css",
+      "status": "F-8: 15% more space between projects on the mobile home page"
+    },
+    {
       "id": "project-layout",
       "enabled": true,
       "css": "/assets/portfolio/features/project-layout.css",
