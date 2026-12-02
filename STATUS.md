@@ -11,7 +11,7 @@ Update this file in the same commit as any change to the site or tooling.
 
 ## Next up (work queue)
 
-Run `/status` for a summary or `/next` to start the first open item. Work top to bottom; each item says
+Run `/site-status` for a summary or `/next` to start the first open item (user-level commands in the owner's `~/.claude/commands/`, not in this repo). Work top to bottom; each item says
 what "done" means. Move an item to the change log when it is done.
 
 | # | Item | Gate | Done when |
@@ -151,6 +151,6 @@ Add new ideas here with the next ID.
 | 2026-12-02 | Repo settings applied. Probe passes at all sizes. First capture of all 8 routes committed as work in progress: media missing because freight.cargo.site returns 403 to the headless capture browser. Found frozen layout values (B-13, B-14) to port into `portfolio.js` |
 | 2026-12-02 | Media captured (standard Chrome user agent, lazy media restored). Ported Cargo layout (columns, columnized/justify/grid galleries, marquee, bodycopy, pin padding, `f-f`) and quick-view (B-7); B-9 confirmed static. Probe checks all of it on 8 pages x 5 sizes: all match. Element positions match Cargo on 8 pages x 4 sizes. Merge takes mobile-only document styles; Cargo's static 404 saved verbatim; `og:url` points to the domain. Compare: tiled screenshots (Cargo unloads off-screen media) and animated images masked. Quick-view image variants localized (one per image, see D-3); site is about 330 MB |
 | 2026-12-02 | Fonts replaced with self-hosted Marist (D-1); D-3 kept as is. Fresh capture with Cargo's 404. Compare: 24/32 pass, remaining 8 are image resampling at 1024/768 (accepted) |
-| 2026-12-02 | Merged to `main` (Pages deploy). Added the work queue ("Next up"), session notes, and `/status` and `/next` commands in `.claude/commands/`. Queued F-3 nav bar changes |
+| 2026-12-02 | Merged to `main` (Pages deploy). Added the work queue ("Next up"), session notes, and `/status` and `/next` commands (later moved to the owner's machine as `/site-status` and `/next`, out of git). Queued F-3 nav bar changes |
 | 2026-12-02 | First deploy failed (deploy step could not find the upload in the same job); split upload and deploy into separate jobs, redeployed successfully. Domain is registered with Cargo |
 | 2026-12-02 | DNS switched to GitHub in Cargo's DNS settings, custom domain set in Pages. Waiting for GitHub's HTTPS certificate. Domain verification skipped by owner |
