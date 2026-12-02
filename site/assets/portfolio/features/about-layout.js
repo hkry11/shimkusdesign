@@ -6,7 +6,7 @@
 (function () {
   if (!/^\/about\/?$/.test(location.pathname)) return;
 
-  // [role, company]; company names are set in italics.
+  // [role, company]
   var EXPERIENCE = [
     ['Currently', [['Co-Founder and Creative Director', 'Studio Mana']]],
     ['Previously', [
@@ -28,10 +28,7 @@
       sec.appendChild(head);
       group[1].forEach(function (line) {
         sec.appendChild(document.createElement('br'));
-        sec.appendChild(document.createTextNode(line[0] + ', '));
-        var company = document.createElement('i');
-        company.textContent = line[1];
-        sec.appendChild(company);
+        sec.appendChild(document.createTextNode(line[0] + ', ' + line[1]));
       });
       box.appendChild(sec);
     });

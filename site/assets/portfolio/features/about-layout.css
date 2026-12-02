@@ -12,15 +12,12 @@ html:not(.mobile) column-unit.about-text {
   }
 }
 
-/* Links under the text: two blank lines above, as in Cargo. */
-.about-text .about-links-block {
-  display: block;
-  margin-top: 2.6em;
-}
-
+/* Links: one blank line above (Cargo had two; the owner asked for one line less).
+   Lines are 1.2em tall. */
+.about-text .about-links-block,
 .about-links .about-links-block {
   display: block;
-  margin-top: 2.6em;
+  margin-top: 1.4em;
 }
 
 /* Currently / Previously: same text style as the blurb, headings in the home grey. */
