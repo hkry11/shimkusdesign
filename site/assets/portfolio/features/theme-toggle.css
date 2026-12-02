@@ -11,8 +11,10 @@ html[data-theme="dark"] {
   --theme-strong: #fafafa;
 }
 
+/* "html body" beats the site's custom CSS, which sets body to #121214 (dark) and
+   shows wherever the content is shorter than the screen. */
 html,
-body,
+html body,
 html[data-theme="dark"] .page:not(.pinned) {
   background-color: var(--theme-bg);
 }
