@@ -47,11 +47,26 @@
     }
   ],
   "settleMs": 2500,
+  "quickView": {
+    "padRem": 3,
+    "mobilePadPx": 10,
+    "extraViewports": [
+      { "width": 1280, "height": 800 },
+      { "width": 1920, "height": 1080 }
+    ],
+    "devicePixelRatios": [1],
+    "note": "Quick-view padding measured on Cargo (3rem desktop, 10px mobile). localize fetches, per zoomable image, the largest variant Cargo loads at these screens and pixel ratios. Adding 2 (retina) matches Cargo's sharper retina zoom but adds several hundred MB."
+  },
+  "browser": {
+    "standardUserAgent": true,
+    "note": "freight.cargo.site rejects the HeadlessChrome user agent, so media would be missing from captures. true presents the browser as regular Chrome."
+  },
   "compareThresholdPercent": 0.5,
   "assets": {
     "localizeHosts": [
       "freight.cargo.site",
       "build.cargo.site",
+      "static.cargo.site",
       "cdn.jsdelivr.net"
     ],
     "fonts": {

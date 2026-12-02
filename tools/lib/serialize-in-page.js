@@ -5,14 +5,33 @@
 async ({ sourceOrigin, settleMs }) => {
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-  // Scroll the full page so lazy media renders, then return to the top.
-  const step = Math.max(200, Math.floor(window.innerHeight * 0.6));
+  // Cargo loads media near the viewport and swaps it back to a placeholder once it is
+  // far away, so the real sources are recorded per element while scrolling and
+  // restored right before serializing.
+  const isPlaceholder = (v) => !v || v.startsWith('data:');
+  const mediaSeen = new Map();
+  const recordMedia = (root) => {
+    root.querySelectorAll('*').forEach((el) => {
+      if (el.tagName === 'IMG' || el.tagName === 'VIDEO' || el.tagName === 'SOURCE') {
+        const rec = mediaSeen.get(el) || {};
+        for (const a of ['src', 'srcset', 'poster']) {
+          const v = el.getAttribute(a);
+          if (!isPlaceholder(v)) rec[a] = v;
+        }
+        mediaSeen.set(el, rec);
+      }
+      if (el.shadowRoot) recordMedia(el.shadowRoot);
+    });
+  };
+  const step = Math.max(200, Math.floor(window.innerHeight * 0.5));
   for (let y = 0; y < document.documentElement.scrollHeight; y += step) {
     window.scrollTo(0, y);
-    await sleep(120);
+    await sleep(350);
+    recordMedia(document);
   }
   window.scrollTo(0, 0);
   await sleep(settleMs);
+  recordMedia(document);
 
   const walk = (root, els, roots) => {
     root.querySelectorAll('*').forEach((el) => {
@@ -86,6 +105,24 @@ async ({ sourceOrigin, settleMs }) => {
     if (f.status === 'loaded') report.fonts.push(`${f.family}|${f.style}|${f.weight}`);
   }
   report.fonts = [...new Set(report.fonts)];
+
+  // Restore recorded media sources synchronously, so Cargo cannot swap them back
+  // before the DOM is serialized below.
+  let restored = 0;
+  for (const [el, rec] of mediaSeen) {
+    for (const [a, v] of Object.entries(rec)) {
+      if (isPlaceholder(el.getAttribute(a))) {
+        el.setAttribute(a, v);
+        restored++;
+      }
+    }
+  }
+  report.mediaRestored = restored;
+  for (const [el] of mediaSeen) {
+    if (el.tagName === 'IMG' && isPlaceholder(el.getAttribute('src'))) {
+      report.warnings.push(`image never loaded: ${el.getAttribute('width')}x${el.getAttribute('height')}`);
+    }
+  }
 
   // Per-page fragments, used to merge desktop and mobile captures.
   const pages = [...document.querySelectorAll('.page[id]')].map((p) => ({

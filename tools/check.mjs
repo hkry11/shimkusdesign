@@ -23,7 +23,7 @@ const exists = (urlPath) => {
   return fs.existsSync(p) && (fs.statSync(p).isFile() || fs.existsSync(path.join(p, 'index.html')));
 };
 
-const ALLOWED_SCRIPTS = ['/assets/portfolio/portfolio.js', ...(config.features || []).filter((f) => f.js).map((f) => f.js)];
+const ALLOWED_SCRIPTS = ['/assets/portfolio/portfolio.js', '/assets/portfolio/quick-view.js', ...(config.features || []).filter((f) => f.js).map((f) => f.js)];
 const cargoHosts = config.assets.localizeHosts.filter((h) => h.endsWith('cargo.site'));
 
 for (const f of files.filter((f) => f.endsWith('.html'))) {

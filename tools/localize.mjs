@@ -131,6 +131,91 @@ for (const f of files) {
   console.log('done');
 }
 
+// Quick-view sources. Cargo loads a size-specific variant when an image is zoomed
+// (see cargoWidth() in site/assets/portfolio/quick-view.js). Download the variants it
+// requests at the compare viewports and common screens, at 1x and 2x, and index all
+// local variants per image hash for the quick-view to choose from.
+const FREIGHT_RE = /\/assets\/remote\/freight\.cargo\.site\/(?:w\/(\d+)\/)?(?:q\/(\d+)\/)?i\/([^/"]+)\/([^/"?#]+)/;
+const qvConfig = config.quickView || { padRem: 3, mobilePadPx: 10, extraViewports: [] };
+
+function baseSize(w, h, mobile, portrait) {
+  let l = h > w ? h / w - 1 : 0;
+  l = Math.min(1, l / 0.777777778);
+  const unit = Math.max(20, Math.min(w, h) / (100 / ((mobile && !portrait ? 18 : 9) + 5 * l)));
+  return unit * 0.16;
+}
+
+function cargoWidth(renderWidth, natural, dpr) {
+  const step = renderWidth < 500 ? 50 : 250;
+  let w = Math.ceil(renderWidth / step) * step;
+  if (dpr >= 1.2) w = Math.min(w * 2, natural);
+  return Math.min(w, natural);
+}
+
+const zoomImages = new Map();
+for (const f of files) {
+  const html = fs.readFileSync(f, 'utf8');
+  for (const m of html.matchAll(/<media-item\b[^>]*class="[^"]*\bzoomable\b[^"]*"[^>]*>([\s\S]*?)<\/template>/g)) {
+    if (/\shref="/.test(m[0].slice(0, m[0].indexOf('>')))) continue;
+    if (/<video\b/.test(m[1])) continue;
+    const img = /<img\b[^>]*>/.exec(m[1]);
+    if (!img) continue;
+    const src = /\ssrc="([^"]+)"/.exec(img[0]);
+    const w = /\swidth="(\d+)"/.exec(img[0]);
+    const h = /\sheight="(\d+)"/.exec(img[0]);
+    const fm = src && FREIGHT_RE.exec(src[1]);
+    if (!fm || !w || !h) continue;
+    zoomImages.set(fm[3], { name: fm[4], width: +w[1], height: +h[1] });
+  }
+}
+const qvViewports = [...config.compareViewports, ...(qvConfig.extraViewports || [])];
+const qvUrls = new Set();
+const qvDprs = qvConfig.devicePixelRatios || [1];
+for (const [hash, im] of zoomImages) {
+  const widths = new Map();
+  for (const vp of qvViewports) {
+    const portrait = vp.width / vp.height <= 4 / 5;
+    const mobile = portrait || (vp.width / vp.height >= 2 / 3 && vp.height <= 500);
+    const pad = mobile ? qvConfig.mobilePadPx : qvConfig.padRem * baseSize(vp.width, vp.height, mobile, portrait);
+    const availW = vp.width - 2 * pad;
+    const availH = vp.height - 2 * pad;
+    const renderWidth = Math.round(im.width * Math.min(availW / im.width, availH / im.height));
+    for (const dpr of qvDprs) {
+      const w = cargoWidth(renderWidth, im.width, dpr);
+      const q = dpr >= 1.2 ? 75 : 0;
+      if (!widths.has(q) || widths.get(q) < w) widths.set(q, w);
+    }
+  }
+  // One variant per image and quality: the largest Cargo asks for across the screens
+  // above. Smaller screens downscale it (see config.quickView.note).
+  for (const [q, w] of widths) qvUrls.add(`https://freight.cargo.site/w/${w}/${q ? 'q/75/' : ''}i/${hash}/${im.name}`);
+}
+{
+  const pool = [...qvUrls];
+  await Promise.all(Array.from({ length: 6 }, async () => {
+    while (pool.length) {
+      const u = pool.shift();
+      try {
+        await download(u);
+      } catch (err) {
+        failures.push({ url: u, error: err.message });
+      }
+    }
+  }));
+}
+const mediaIndex = {};
+for (const [u, job] of downloaded) {
+  let local;
+  try { local = await job; } catch { continue; }
+  const fm = FREIGHT_RE.exec(local);
+  if (!fm || !fm[1]) continue;
+  const entry = mediaIndex[fm[3]] || (mediaIndex[fm[3]] = { variants: [] });
+  if (!entry.variants.some((v) => v.url === local)) entry.variants.push({ w: +fm[1], q: fm[2] ? +fm[2] : null, url: local });
+}
+for (const e of Object.values(mediaIndex)) e.variants.sort((a, b) => a.w - b.w || (a.q || 0) - (b.q || 0));
+writeJSON(path.join(SITE, 'assets', 'portfolio', 'media.json'), mediaIndex);
+console.log(`quick-view: ${zoomImages.size} zoomable images, ${qvUrls.size} variant URLs`);
+
 const assets = {};
 for (const [u, job] of downloaded) {
   try {

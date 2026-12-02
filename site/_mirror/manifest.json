@@ -1,6 +1,6 @@
 {
   "source": "https://madisonshimkus.cargo.site",
-  "capturedAt": "2026-12-02T01:57:58.391Z",
+  "capturedAt": "2026-12-02T02:06:20.479Z",
   "routes": [
     {
       "route": "/",
@@ -10,7 +10,8 @@
         "shared": 0,
         "variants": 7,
         "desktopOnly": 1,
-        "mobileOnly": 1
+        "mobileOnly": 1,
+        "mobileStyles": 1
       },
       "scripts": [
         {
@@ -51,7 +52,8 @@
         "shared": 0,
         "variants": 2,
         "desktopOnly": 1,
-        "mobileOnly": 1
+        "mobileOnly": 1,
+        "mobileStyles": 1
       },
       "scripts": [
         {
@@ -88,7 +90,8 @@
         "shared": 0,
         "variants": 2,
         "desktopOnly": 1,
-        "mobileOnly": 1
+        "mobileOnly": 1,
+        "mobileStyles": 1
       },
       "scripts": [
         {
@@ -129,7 +132,8 @@
         "shared": 0,
         "variants": 2,
         "desktopOnly": 1,
-        "mobileOnly": 1
+        "mobileOnly": 1,
+        "mobileStyles": 1
       },
       "scripts": [
         {
@@ -172,7 +176,8 @@
         "shared": 0,
         "variants": 2,
         "desktopOnly": 1,
-        "mobileOnly": 1
+        "mobileOnly": 1,
+        "mobileStyles": 1
       },
       "scripts": [
         {
@@ -211,7 +216,8 @@
         "shared": 0,
         "variants": 2,
         "desktopOnly": 1,
-        "mobileOnly": 1
+        "mobileOnly": 1,
+        "mobileStyles": 1
       },
       "scripts": [
         {
@@ -255,7 +261,8 @@
         "shared": 0,
         "variants": 2,
         "desktopOnly": 1,
-        "mobileOnly": 1
+        "mobileOnly": 1,
+        "mobileStyles": 1
       },
       "scripts": [
         {
@@ -294,7 +301,8 @@
         "shared": 0,
         "variants": 2,
         "desktopOnly": 1,
-        "mobileOnly": 1
+        "mobileOnly": 1,
+        "mobileStyles": 1
       },
       "scripts": [
         {

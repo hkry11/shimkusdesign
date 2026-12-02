@@ -23,13 +23,29 @@ export async function launch() {
   }
 }
 
+// freight.cargo.site answers 403 to "HeadlessChrome", so desktop contexts can present
+// the browser's normal identity (mirror.config.json > browser.standardUserAgent).
+let desktopUA;
+async function desktopUserAgent(browser) {
+  if (desktopUA !== undefined) return desktopUA;
+  desktopUA = null;
+  if (config.browser && config.browser.standardUserAgent) {
+    const ctx = await browser.newContext();
+    const page = await ctx.newPage();
+    desktopUA = (await page.evaluate(() => navigator.userAgent)).replace('HeadlessChrome', 'Chrome');
+    await ctx.close();
+  }
+  return desktopUA;
+}
+
 export async function newContext(browser, vp) {
+  const ua = vp.isMobile ? MOBILE_UA : await desktopUserAgent(browser);
   return browser.newContext({
     viewport: { width: vp.width, height: vp.height },
     deviceScaleFactor: 1,
     isMobile: !!vp.isMobile,
     hasTouch: !!vp.isMobile,
-    userAgent: vp.isMobile ? MOBILE_UA : undefined,
+    userAgent: ua || undefined,
     reducedMotion: 'no-preference',
   });
 }

@@ -27,7 +27,7 @@ Update this file in the same commit as any change to the site or tooling.
 
 - [x] Create GitHub repo `shimkusdesign` and push (see `docs/SETUP.md`, step 1)
 - [x] Enable Pages with source "GitHub Actions"; allow Actions to create pull requests (SETUP step 2)
-- [!] First capture (run locally): 8 routes captured, but `freight.cargo.site` answers the headless capture browser with 403, so images and videos were saved as Cargo's 1x1 placeholder. Needs a decision on how to capture media (see change log)
+- [x] First capture (run locally): 8 routes. `freight.cargo.site` rejects the headless user agent (403), so the capture browser presents as regular Chrome (`browser.standardUserAgent`, approved). Cargo also unloads off-screen images, so the capture records real sources while scrolling and restores them
 - [ ] Run **Mirror from Cargo** workflow
 - [x] Review probe results: portfolio runtime matches Cargo at all probed sizes (base size and mobile class at 1440x900, 1024x768, 768x1024, 390x844, 844x390; marquee 6.0 px/s per speed unit, not scaled by base size)
 - [ ] Review compare report; merge the mirror PR when it is right
@@ -56,20 +56,20 @@ The page list is auto-discovered by following links; add any page Cargo has that
 
 | ID | Behavior | Source | Status | Notes |
 |---|---|---|---|---|
-| B-1 | Mobile/desktop switch (aspect ratio based, not width) | Cargo runtime | [~] | Formula ported, verified locally; confirm with probe |
-| B-2 | `--base-size` type scaling on resize | Cargo runtime | [~] | Matched Cargo at 375x812 and 689x1048 by hand |
-| B-3 | Separate mobile header | Cargo page pins | [~] | Handled by merge + `data-cargo-screen` |
-| B-4 | Component widths follow container on resize | Cargo runtime | [~] | `--resize-parent-width` kept live |
-| B-5 | About page marquee (speed 10, ~60 px/s) | Cargo runtime | [~] | Measured 60.2 px/s on Cargo; probe checks scaling |
+| B-1 | Mobile/desktop switch (aspect ratio based, not width) | Cargo runtime | [x] | Probe: matches at 1440x900, 1024x768, 768x1024, 390x844, 844x390 |
+| B-2 | `--base-size` type scaling on resize | Cargo runtime | [x] | Probe: identical values at all 5 probe sizes |
+| B-3 | Separate mobile header | Cargo page pins | [x] | Merge + `data-cargo-screen`. Document-level styles Cargo fills only on mobile (`#mobile-offset-styles`) are taken from the mobile capture |
+| B-4 | Component widths follow container on resize | Cargo runtime | [x] | Covered by B-14 |
+| B-5 | About page marquee (speed 10, ~60 px/s) | Cargo runtime | [x] | Ported Cargo's scroll-mode animation: speed x 0.1 px per 16.67 ms (60.0 px/s), wraps at max(content, width) + gutter, quarter-pixel steps. Height, width and clone offset recomputed live; probe matches |
 | B-6 | Autoplaying muted looping videos on Home | Cargo media | [ ] | Cargo pauses off-screen videos; copy plays all (looks identical) |
-| B-7 | Click-to-zoom on `zoomable` images | Cargo runtime | [ ] | **Not yet reproduced.** Check behavior on Cargo, then port |
+| B-7 | Click-to-zoom on `zoomable` images | Cargo runtime | [x] | `quick-view.js`. Measured on Cargo: 222 ms zoom from the item's page rectangle (ease-in-out), backdrop fade 222 ms cubic-bezier(.4,0,.22,1), controls fade in after; padding 3rem desktop / 10px mobile; instant slide changes; arrows and keys wrap; Escape and backdrop click close; clicking the image does nothing; wheel does not scroll. Items in a gallery cycle within that gallery. Open and close states pixel-identical to Cargo at 1440 and 390. Touch swipe is approximate (not measured on a real phone) |
 | B-8 | Image hover scale (`.image-hover`) | Site CSS | [ ] | Pure CSS, expected to work |
-| B-9 | `.reveal-heading` animation | Site CSS | [ ] | Confirm whether it animates on Cargo |
+| B-9 | `.reveal-heading` animation | Site CSS | [x] | Confirmed static on Cargo: it needs `.reveal-line` children, which Cargo never creates. `.reveal` (fade up on load) is CSS and runs the same in the copy |
 | B-10 | Page-to-page navigation | Cargo router | [ ] | Copy uses normal page loads. Visible difference: no in-place transition |
 | B-11 | Favicon, page titles, social preview (og/twitter tags) | Cargo head | [ ] | |
 | B-12 | Fonts (Marist, Diatype, Favorit) | type.cargo.site | [!] | See decision D-1 |
-| B-13 | `f-f` body class (Cargo adds it when the visitor is not on macOS or iOS) | Cargo runtime | [ ] | Capture bakes it in; must be applied per visitor |
-| B-14 | Live layout for `column-set`, `gallery-columnized`, `marquee-set` and `bodycopy` (`--fit-height`, `--resize-parent-width`) | Cargo runtime | [ ] | Captures freeze pixel values from 1440 and 390; formulas extracted from Cargo's bundle, `--fit-height` verified on Cargo |
+| B-13 | `f-f` body class (Cargo adds it when the visitor is not on macOS or iOS) | Cargo runtime | [x] | Stripped by merge, applied per visitor by `portfolio.js` with Cargo's user-agent test |
+| B-14 | Live layout: `column-set`, `gallery-columnized`, `gallery-justify`, `gallery-grid`, `marquee-set`, `bodycopy` (`--fit-height`, `--resize-parent-width`) and pinned-page padding | Cargo runtime | [x] | Ported from Cargo's bundle. Probe runs the port on Cargo's own DOM on all 8 pages at 5 sizes: every value matches. Element positions match Cargo on all 8 pages at 1440/1024/768/390 |
 
 ### Intentionally preserved (inactive on Cargo, kept inactive here)
 
@@ -114,6 +114,7 @@ Add new ideas here with the next ID.
 |---|---|---|
 | D-1 | **Fonts.** The site uses Cargo-licensed builds of Marist, Diatype and Favorit served from `type.cargo.site`. Default (`fonts.mode: "remote"`) keeps loading them from Cargo, which keeps the look identical but depends on Cargo and on Cargo's license terms covering use off Cargo. Options: keep remote, buy licenses and self-host, or pick replacements (changes the look) | Open, Madison to decide |
 | D-2 | Copy uses normal page loads instead of Cargo's in-place page switching | Accepted (static hosting) |
+| D-3 | **Image sizes.** Cargo picks an image variant per screen width and pixel ratio (rendered width rounded up to 50/250 px, doubled with `q/75` on retina). The copy keeps the variants captured at 1440 and 390 for pages, and for quick-view keeps one variant per image (the largest Cargo loads at 1x on the tested screens). Same pictures, but retina screens get softer zoomed images than on Cargo, and resampling can differ slightly. Matching retina too adds several hundred MB (`quickView.devicePixelRatios: [1, 2]`); total would approach the 1 GB Pages limit | Open, owner to decide |
 
 ## Change log
 
@@ -121,3 +122,4 @@ Add new ideas here with the next ID.
 |---|---|
 | 2026-12-01 | Tooling built and tested: capture, merge, localize, probe, compare, check, serve, portfolio runtime, workflows |
 | 2026-12-02 | Repo settings applied. Probe passes at all sizes. First capture of all 8 routes committed as work in progress: media missing because freight.cargo.site returns 403 to the headless capture browser. Found frozen layout values (B-13, B-14) to port into `portfolio.js` |
+| 2026-12-02 | Media captured (standard Chrome user agent, lazy media restored). Ported Cargo layout (columns, columnized/justify/grid galleries, marquee, bodycopy, pin padding, `f-f`) and quick-view (B-7); B-9 confirmed static. Probe checks all of it on 8 pages x 5 sizes: all match. Element positions match Cargo on 8 pages x 4 sizes. Merge takes mobile-only document styles; Cargo's static 404 saved verbatim; `og:url` points to the domain. Compare: tiled screenshots (Cargo unloads off-screen media) and animated images masked. Quick-view image variants localized (one per image, see D-3); site is about 330 MB |

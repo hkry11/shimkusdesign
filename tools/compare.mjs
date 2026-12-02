@@ -40,6 +40,30 @@ const OUT = path.join(REPORTS, 'compare');
 fs.rmSync(OUT, { recursive: true, force: true });
 ensureDir(OUT);
 
+// Animated images (multi-frame GIF, animated WebP, APNG) among the localized assets.
+// They are masked like videos, since each screenshot catches a different frame.
+function isAnimated(file) {
+  const buf = fs.readFileSync(file);
+  if (buf.slice(0, 3).toString() === 'GIF') {
+    let frames = 0;
+    for (let i = 0; i < buf.length - 2 && frames < 2; i++) if (buf[i] === 0x21 && buf[i + 1] === 0xf9 && buf[i + 2] === 0x04) frames++;
+    return frames > 1;
+  }
+  if (buf.slice(0, 4).toString() === 'RIFF' && buf.slice(8, 12).toString() === 'WEBP') return buf.indexOf('ANIM') !== -1;
+  if (buf[0] === 0x89 && buf.slice(1, 4).toString() === 'PNG') return buf.indexOf('acTL') !== -1;
+  return false;
+}
+function animatedNames(dir, out = new Set()) {
+  if (!fs.existsSync(dir)) return out;
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) animatedNames(p, out);
+    else if (/\.(gif|webp|png)$/i.test(e.name) && isAnimated(p)) out.add(e.name);
+  }
+  return out;
+}
+const ANIMATED = [...animatedNames(path.join(SITE, 'assets', 'remote'))];
+
 // Freeze motion so screenshots are deterministic, and mask regions that move.
 async function prepare(page) {
   await page.evaluate(async () => {
@@ -50,16 +74,18 @@ async function prepare(page) {
     await document.fonts.ready;
     await sleep(800);
   });
-  return page.evaluate(() => {
+  return page.evaluate((animated) => {
     const walk = (root, out) => {
       root.querySelectorAll('*').forEach((el) => { out.push(el); if (el.shadowRoot) walk(el.shadowRoot, out); });
       return out;
     };
     const els = walk(document, []);
     const masks = [];
+    const isAnimatedImg = (el) => el.tagName === 'IMG' &&
+      animated.includes(decodeURIComponent((el.getAttribute('src') || '').split('?')[0].split('/').pop()));
     for (const el of els) {
       if (el.tagName === 'VIDEO') { try { el.pause(); el.currentTime = 0; } catch {} }
-      if (el.tagName === 'VIDEO' || el.tagName === 'MARQUEE-SET') {
+      if (el.tagName === 'VIDEO' || el.tagName === 'MARQUEE-SET' || isAnimatedImg(el)) {
         const r = el.getBoundingClientRect();
         if (r.width && r.height) masks.push({ x: r.x + scrollX, y: r.y + scrollY, w: r.width, h: r.height, tag: el.tagName });
       }
@@ -67,7 +93,40 @@ async function prepare(page) {
     const fonts = [...document.fonts].filter((f) => f.status === 'loaded').map((f) => `${f.family}|${f.weight}`);
     const text = document.body.innerText.replace(/\s+/g, ' ').trim();
     return { masks, fonts: [...new Set(fonts)], text, height: document.documentElement.scrollHeight };
-  });
+  }, ANIMATED);
+}
+
+// Cargo unloads images far from the viewport, so a single full-page screenshot shows
+// placeholders there. Shoot viewport-sized tiles while scrolling (each region is on
+// screen, with its media loaded, when it is captured) and stitch them. Both sides are
+// captured the same way.
+async function tiledScreenshot(page, file) {
+  const total = await page.evaluate(() => document.documentElement.scrollHeight);
+  const vh = await page.evaluate(() => innerHeight);
+  const vw = await page.evaluate(() => document.documentElement.clientWidth);
+  const out = new PNG({ width: vw, height: total });
+  out.data.fill(255);
+  for (let y = 0; y < total; y += vh) {
+    const actual = await page.evaluate(async (y) => {
+      scrollTo(0, y);
+      await new Promise((r) => setTimeout(r, 900));
+      const imgs = [];
+      const walk = (root) => root.querySelectorAll('*').forEach((el) => {
+        if (el.tagName === 'IMG') imgs.push(el);
+        if (el.shadowRoot) walk(el.shadowRoot);
+      });
+      walk(document);
+      await Promise.all(imgs.filter((i) => {
+        const r = i.getBoundingClientRect();
+        return r.bottom > 0 && r.top < innerHeight && !i.complete;
+      }).map((i) => new Promise((r) => { i.addEventListener('load', r, { once: true }); i.addEventListener('error', r, { once: true }); setTimeout(r, 4000); })));
+      document.querySelectorAll('video').forEach((v) => { try { v.pause(); } catch {} });
+      return scrollY;
+    }, y);
+    const tile = PNG.sync.read(await page.screenshot({ animations: 'disabled' }));
+    PNG.bitblt(tile, out, 0, 0, Math.min(tile.width, vw), Math.min(tile.height, total - actual), 0, actual);
+  }
+  fs.writeFileSync(file, PNG.sync.write(out));
 }
 
 async function shoot(browser, url, vp, file) {
@@ -82,7 +141,7 @@ async function shoot(browser, url, vp, file) {
   await page.goto(url, { waitUntil: 'networkidle', timeout: 90_000 });
   await page.waitForTimeout(config.settleMs);
   const info = await prepare(page);
-  await page.screenshot({ path: file, fullPage: true, animations: 'disabled' });
+  await tiledScreenshot(page, file);
   await ctx.close();
   return { ...info, errors, failed };
 }
@@ -170,7 +229,7 @@ const rows = results.map((r) => `
 <section class="${r.pass ? 'pass' : 'fail'}">
   <h2>${esc(r.route)} <small>${esc(r.viewport)}</small> <b>${r.pass ? 'PASS' : 'FAIL'}</b></h2>
   ${r.error ? `<p>Error: ${esc(r.error)}</p>` : `
-  <p>${r.diffPercent}% pixels differ (masked: video, marquee). Height ${r.heights.source} vs ${r.heights.target}.
+  <p>${r.diffPercent}% pixels differ (masked: video, marquee, animated images). Height ${r.heights.source} vs ${r.heights.target}.
   ${r.text.identical ? 'Text identical.' : `Text differs. Missing: ${esc(r.text.missing.join(' '))} | Extra: ${esc(r.text.extra.join(' '))}`}
   ${r.fontsMissing.length ? `Fonts not loaded on copy: ${esc(r.fontsMissing.join(', '))}` : ''}</p>
   ${r.targetFailedRequests.length ? `<details><summary>${r.targetFailedRequests.length} failed requests on copy</summary><pre>${esc(r.targetFailedRequests.join('\n'))}</pre></details>` : ''}

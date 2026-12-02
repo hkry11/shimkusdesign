@@ -21,16 +21,24 @@ Cargo site ──probe──▶ measure Cargo runtime (sizing, mobile switch, ma
 site/ ──check──▶ offline audit      site/ ──compare──▶ screenshots vs Cargo at 4 sizes
 ```
 
-`site/assets/portfolio/portfolio.js` reproduces the small parts of Cargo's runtime the static
-pages still need: the mobile/desktop switch, type scaling, container widths and the marquee.
-Cargo's own JavaScript is not shipped.
+`site/assets/portfolio/portfolio.js` reproduces the parts of Cargo's runtime the static
+pages still need: the mobile/desktop switch, type scaling, the `f-f` class, live layout for
+columns, galleries (columnized, justify, grid), pinned-page spacing and the marquee.
+`site/assets/portfolio/quick-view.js` reproduces Cargo's click-to-zoom view. Both are ports
+written from measurements and Cargo's formulas; Cargo's own JavaScript is not shipped.
+`npm run probe` runs them against the live Cargo site and fails if any value differs.
+
+The capture browser presents itself as regular Chrome (`browser.standardUserAgent` in
+`mirror.config.json`), because Cargo's image server rejects the headless user agent.
+Cargo swaps off-screen images back to placeholders, so the capture records each image's
+real source while scrolling and restores it before saving.
 
 ## Layout
 
 | Path | What |
 |---|---|
 | `site/` | The website exactly as deployed |
-| `site/assets/portfolio/` | Portfolio runtime and (later) feature files |
+| `site/assets/portfolio/` | Portfolio runtime, quick-view, `media.json` (image sizes for quick-view) and (later) feature files |
 | `site/_mirror/` | Manifests from the last mirror run |
 | `tools/` | Mirror, audit and comparison tools |
 | `mirror.config.json` | Source URL, domain, viewports, thresholds, features |
@@ -41,6 +49,7 @@ Cargo's own JavaScript is not shipped.
 | Command | Does |
 |---|---|
 | `npm run mirror` | Probe + capture + download assets from Cargo |
+| `node tools/capture.mjs --from-snapshots` | Rebuild pages from the last capture after a tool change (no Cargo access), then run `npm run localize` |
 | `npm run check` | Offline audit of `site/` |
 | `npm run serve` | Preview at http://localhost:4173 |
 | `npm run compare` | Cargo vs local copy, report at `reports/compare/index.html` |

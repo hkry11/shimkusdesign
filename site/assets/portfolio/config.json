@@ -2,7 +2,7 @@
   "marquee": {
     "enabled": true,
     "trackSelector": ".marquee-contents",
-    "pxPerSecPerSpeed": 5.9997,
+    "pxPerSecPerSpeed": 5.9994,
     "scalesWithBaseSize": false,
     "referenceBaseSize": 12.96
   }

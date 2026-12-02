@@ -8,8 +8,9 @@ const VIEWPORT_VARS = [
   '--base-size', '--viewport-height', '--min-viewport-height',
   '--visible-viewport-height', '--visible-viewport-offset',
 ];
-// Classes Cargo's runtime toggles per screen; the portfolio runtime re-applies them live.
-const RUNTIME_CLASSES = ['mobile'];
+// Classes Cargo's runtime sets per screen or per visitor (f-f: not macOS or iOS); the
+// portfolio runtime re-applies them live.
+const RUNTIME_CLASSES = ['mobile', 'f-f'];
 
 const escAttr = (v) => String(v).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 const outer = (p) =>
@@ -75,6 +76,19 @@ export function mergeCaptures(desktop, mobile, portfolioConfig = {}, features = 
     stats.mobileOnly++;
   }
 
+  // Cargo fills some document-level styles only on mobile (e.g. #mobile-offset-styles,
+  // whose rules are all scoped to .mobile). Take them from the mobile capture.
+  const $mobile = cheerio.load(mobile.html);
+  $('style[id]').each((i, el) => {
+    const $el = $(el);
+    if ($el.closest('.page').length || $el.html().trim()) return;
+    const $src = $mobile(`style[id="${$el.attr('id')}"]`).filter((j, m) => !$mobile(m).closest('.page').length).first();
+    if ($src.length && $src.html().trim()) {
+      $el.html($src.html());
+      stats.mobileStyles = (stats.mobileStyles || 0) + 1;
+    }
+  });
+
   const $html = $('html');
   const htmlStyle = cleanStyle($html.attr('style'));
   htmlStyle ? $html.attr('style', htmlStyle) : $html.removeAttr('style');
@@ -86,6 +100,7 @@ export function mergeCaptures(desktop, mobile, portfolioConfig = {}, features = 
   $('head').prepend(
     `<script>window.PORTFOLIO_CONFIG=${JSON.stringify(portfolioConfig)};</script>` +
     '<script src="/assets/portfolio/portfolio.js"></script>' +
+    '<script src="/assets/portfolio/quick-view.js" defer></script>' +
     '<link rel="stylesheet" href="/assets/portfolio/portfolio.css">'
   );
   $('body').prepend('<script>window.Portfolio&&Portfolio.onBody();</script>');

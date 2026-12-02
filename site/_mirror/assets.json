@@ -1,0 +1,1156 @@
+{
+  "localizedAt": "2026-12-02T02:40:55.062Z",
+  "totalBytes": 330149250,
+  "assets": {
+    "https://static.cargo.site/assets/C3/images/noise.png": {
+      "local": "/assets/remote/static.cargo.site/assets/C3/images/noise.png",
+      "bytes": 508749
+    },
+    "https://build.cargo.site/frontend/6904c8/index.css": {
+      "local": "/assets/remote/build.cargo.site/frontend/6904c8/index.css",
+      "bytes": 56086
+    },
+    "https://freight.cargo.site/t/original/i/J3234936014304014950783663703619/favicon-ms.ico": {
+      "local": "/assets/remote/freight.cargo.site/t/original/i/J3234936014304014950783663703619/favicon-ms.ico",
+      "bytes": 53158
+    },
+    "https://freight.cargo.site/w/1200/i/H1611002372570289830219553873587/horizontal_dark.svg": {
+      "local": "/assets/remote/freight.cargo.site/w/1200/i/H1611002372570289830219553873587/horizontal_dark.svg",
+      "bytes": 217
+    },
+    "https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css": {
+      "local": "/assets/remote/cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css",
+      "bytes": 26053
+    },
+    "https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js": {
+      "local": "/assets/remote/cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js",
+      "bytes": 14690
+    },
+    "https://static.cargo.site/assets/images/select-line-arrows-light.svg": {
+      "local": "/assets/remote/static.cargo.site/assets/images/select-line-arrows-light.svg",
+      "bytes": 659
+    },
+    "https://cdn.jsdelivr.net/npm/locomotive-scroll@4.1.4/dist/locomotive-scroll.min.css": {
+      "local": "/assets/remote/cdn.jsdelivr.net/npm/locomotive-scroll@4.1.4/dist/locomotive-scroll.min.css",
+      "bytes": 1367
+    },
+    "https://freight.cargo.site/w/350/i/F2571078205893634741301579843139/ezgif.com-animated-gif-maker-1.gif": {
+      "local": "/assets/remote/freight.cargo.site/w/350/i/F2571078205893634741301579843139/ezgif.com-animated-gif-maker-1.gif",
+      "bytes": 517530
+    },
+    "https://freight.cargo.site/w/400/i/F2571078205893634741301579843139/ezgif.com-animated-gif-maker-1.gif": {
+      "local": "/assets/remote/freight.cargo.site/w/400/i/F2571078205893634741301579843139/ezgif.com-animated-gif-maker-1.gif",
+      "bytes": 517530
+    },
+    "https://build.cargo.site/frontend/6904c8/index.js": {
+      "local": "/assets/remote/build.cargo.site/frontend/6904c8/index.js",
+      "bytes": 1194385
+    },
+    "https://freight.cargo.site/w/1200/i/B2008637821751946543655767213635/USETHUS.mp4": {
+      "local": "/assets/remote/freight.cargo.site/w/1200/i/B2008637821751946543655767213635/USETHUS.mp4",
+      "bytes": 168292
+    },
+    "https://freight.cargo.site/w/1500/i/H3252882184984889637835093804611/Ringo-Matsuri-Logo-Animation.avif": {
+      "local": "/assets/remote/freight.cargo.site/w/1500/i/H3252882184984889637835093804611/Ringo-Matsuri-Logo-Animation.avif",
+      "bytes": 3207335
+    },
+    "https://freight.cargo.site/m/Z3252882179948928505712386213443/Ringo-Matsuri-Logo-Animation.mp4": {
+      "local": "/assets/remote/freight.cargo.site/m/Z3252882179948928505712386213443/Ringo-Matsuri-Logo-Animation.mp4",
+      "bytes": 6292054
+    },
+    "https://freight.cargo.site/w/750/i/K2848086087598479218570609002051/Frame-294.png": {
+      "local": "/assets/remote/freight.cargo.site/w/750/i/K2848086087598479218570609002051/Frame-294.png",
+      "bytes": 821823
+    },
+    "https://freight.cargo.site/w/750/i/G2848086919435956478429129573955/LINE_ALBUM_SATO-Photo-shop-_251115_6.png": {
+      "local": "/assets/remote/freight.cargo.site/w/750/i/G2848086919435956478429129573955/LINE_ALBUM_SATO-Photo-shop-_251115_6.png",
+      "bytes": 1091985
+    },
+    "https://freight.cargo.site/w/1500/i/Z2848092526471391635037019670083/RM-Stickers.png": {
+      "local": "/assets/remote/freight.cargo.site/w/1500/i/Z2848092526471391635037019670083/RM-Stickers.png",
+      "bytes": 562159
+    },
+    "https://freight.cargo.site/w/750/i/F2849218473781754842452139935299/sticker-truck.png": {
+      "local": "/assets/remote/freight.cargo.site/w/750/i/F2849218473781754842452139935299/sticker-truck.png",
+      "bytes": 605440
+    },
+    "https://freight.cargo.site/w/750/i/W2849223051470423941993340307011/Slide-16_9---41.png": {
+      "local": "/assets/remote/freight.cargo.site/w/750/i/W2849223051470423941993340307011/Slide-16_9---41.png",
+      "bytes": 872675
+    },
+    "https://freight.cargo.site/w/1500/i/G2849228755111457812618152216131/instagram-posts.png": {
+      "local": "/assets/remote/freight.cargo.site/w/1500/i/G2849228755111457812618152216131/instagram-posts.png",
+      "bytes": 818792
+    },
+    "https://freight.cargo.site/w/1500/i/R2849231743705358682450028627523/LINE_ALBUM_SATO-Photo-shop-_251115_24.png": {
+      "local": "/assets/remote/freight.cargo.site/w/1500/i/R2849231743705358682450028627523/LINE_ALBUM_SATO-Photo-shop-_251115_24.png",
+      "bytes": 3711312
+    },
+    "https://freight.cargo.site/w/750/i/P2849231639167660016737999619651/LINE_ALBUM_SATO-Photo-shop-_251115_51.png": {
+      "local": "/assets/remote/freight.cargo.site/w/750/i/P2849231639167660016737999619651/LINE_ALBUM_SATO-Photo-shop-_251115_51.png",
+      "bytes": 966907
+    },
+    "https://freight.cargo.site/w/750/i/O2849231697274903848923087210051/LINE_ALBUM_SATO-Photo-shop-_251115_37.png": {
+      "local": "/assets/remote/freight.cargo.site/w/750/i/O2849231697274903848923087210051/LINE_ALBUM_SATO-Photo-shop-_251115_37.png",
+      "bytes": 566355
+    },
+    "https://freight.cargo.site/w/750/i/P2849231812954435935155685393987/LINE_ALBUM_SATO-Photo-shop-_251115_40.png": {
+      "local": "/assets/remote/freight.cargo.site/w/750/i/P2849231812954435935155685393987/LINE_ALBUM_SATO-Photo-shop-_251115_40.png",
+      "bytes": 948462
+    },
+    "https://freight.cargo.site/w/750/i/D2849231849884817570722207729219/image-1.png": {
+      "local": "/assets/remote/freight.cargo.site/w/750/i/D2849231849884817570722207729219/image-1.png",
+      "bytes": 702781
+    },
+    "https://freight.cargo.site/w/750/i/U2849233893396679312192626198083/20251115-LINE_ALBUM_SATO-Photo-shop-_251115_22.png": {
+      "local": "/assets/remote/freight.cargo.site/w/750/i/U2849233893396679312192626198083/20251115-LINE_ALBUM_SATO-Photo-shop-_251115_22.png",
+      "bytes": 1000944
+    },
+    "https://freight.cargo.site/w/750/i/U2849233972422530923964345321027/20251115-LINE_ALBUM_SATO-Photo-shop-_251115_7.png": {
+      "local": "/assets/remote/freight.cargo.site/w/750/i/U2849233972422530923964345321027/20251115-LINE_ALBUM_SATO-Photo-shop-_251115_7.png",
+      "bytes": 962511
+    },
+    "https://freight.cargo.site/w/1500/i/T2849234473214739037031252592195/LINE_ALBUM_SATO-Photo-shop-_251115_20.png": {
+      "local": "/assets/remote/freight.cargo.site/w/1500/i/T2849234473214739037031252592195/LINE_ALBUM_SATO-Photo-shop-_251115_20.png",
+      "bytes": 3612274
+    },
+    "https://freight.cargo.site/w/400/i/H3252882184984889637835093804611/Ringo-Matsuri-Logo-Animation.avif": {
+      "local": "/assets/remote/freight.cargo.site/w/400/i/H3252882184984889637835093804611/Ringo-Matsuri-Logo-Animation.avif",
+      "bytes": 251852
+    },
+    "https://freight.cargo.site/w/200/i/K2848086087598479218570609002051/Frame-294.png": {
+      "local": "/assets/remote/freight.cargo.site/w/200/i/K2848086087598479218570609002051/Frame-294.png",
+      "bytes": 64577
+    },
+    "https://freight.cargo.site/w/200/i/G2848086919435956478429129573955/LINE_ALBUM_SATO-Photo-shop-_251115_6.png": {
+      "local": "/assets/remote/freight.cargo.site/w/200/i/G2848086919435956478429129573955/LINE_ALBUM_SATO-Photo-shop-_251115_6.png",
+      "bytes": 84716
+    },
+    "https://freight.cargo.site/w/400/i/Z2848092526471391635037019670083/RM-Stickers.png": {
+      "local": "/assets/remote/freight.cargo.site/w/400/i/Z2848092526471391635037019670083/RM-Stickers.png",
+      "bytes": 50349
+    },
+    "https://freight.cargo.site/w/200/i/F2849218473781754842452139935299/sticker-truck.png": {
+      "local": "/assets/remote/freight.cargo.site/w/200/i/F2849218473781754842452139935299/sticker-truck.png",
+      "bytes": 52218
+    },
+    "https://freight.cargo.site/w/200/i/W2849223051470423941993340307011/Slide-16_9---41.png": {
+      "local": "/assets/remote/freight.cargo.site/w/200/i/W2849223051470423941993340307011/Slide-16_9---41.png",
+      "bytes": 68820
+    },
+    "https://freight.cargo.site/w/400/i/G2849228755111457812618152216131/instagram-posts.png": {
+      "local": "/assets/remote/freight.cargo.site/w/400/i/G2849228755111457812618152216131/instagram-posts.png",
+      "bytes": 75528
+    },
+    "https://freight.cargo.site/w/400/i/R2849231743705358682450028627523/LINE_ALBUM_SATO-Photo-shop-_251115_24.png": {
+      "local": "/assets/remote/freight.cargo.site/w/400/i/R2849231743705358682450028627523/LINE_ALBUM_SATO-Photo-shop-_251115_24.png",
+      "bytes": 284459
+    },
+    "https://freight.cargo.site/w/200/i/P2849231639167660016737999619651/LINE_ALBUM_SATO-Photo-shop-_251115_51.png": {
+      "local": "/assets/remote/freight.cargo.site/w/200/i/P2849231639167660016737999619651/LINE_ALBUM_SATO-Photo-shop-_251115_51.png",
+      "bytes": 78884
+    },
+    "https://freight.cargo.site/w/200/i/O2849231697274903848923087210051/LINE_ALBUM_SATO-Photo-shop-_251115_37.png": {
+      "local": "/assets/remote/freight.cargo.site/w/200/i/O2849231697274903848923087210051/LINE_ALBUM_SATO-Photo-shop-_251115_37.png",
+      "bytes": 57294
+    },
+    "https://freight.cargo.site/w/200/i/P2849231812954435935155685393987/LINE_ALBUM_SATO-Photo-shop-_251115_40.png": {
+      "local": "/assets/remote/freight.cargo.site/w/200/i/P2849231812954435935155685393987/LINE_ALBUM_SATO-Photo-shop-_251115_40.png",
+      "bytes": 77029
+    },
+    "https://freight.cargo.site/w/200/i/D2849231849884817570722207729219/image-1.png": {
+      "local": "/assets/remote/freight.cargo.site/w/200/i/D2849231849884817570722207729219/image-1.png",
+      "bytes": 65559
+    },
+    "https://freight.cargo.site/w/200/i/U2849233893396679312192626198083/20251115-LINE_ALBUM_SATO-Photo-shop-_251115_22.png": {
+      "local": "/assets/remote/freight.cargo.site/w/200/i/U2849233893396679312192626198083/20251115-LINE_ALBUM_SATO-Photo-shop-_251115_22.png",
+      "bytes": 78229
+    },
+    "https://freight.cargo.site/w/200/i/U2849233972422530923964345321027/20251115-LINE_ALBUM_SATO-Photo-shop-_251115_7.png": {
+      "local": "/assets/remote/freight.cargo.site/w/200/i/U2849233972422530923964345321027/20251115-LINE_ALBUM_SATO-Photo-shop-_251115_7.png",
+      "bytes": 74663
+    },
+    "https://freight.cargo.site/w/400/i/T2849234473214739037031252592195/LINE_ALBUM_SATO-Photo-shop-_251115_20.png": {
+      "local": "/assets/remote/freight.cargo.site/w/400/i/T2849234473214739037031252592195/LINE_ALBUM_SATO-Photo-shop-_251115_20.png",
+      "bytes": 289989
+    },
+    "https://freight.cargo.site/w/1200/i/P2411003243599348822796199495235/684638f6da1fcf9042e2c25f_ezgif.com-animated-gif-maker.gif": {
+      "local": "/assets/remote/freight.cargo.site/w/1200/i/P2411003243599348822796199495235/684638f6da1fcf9042e2c25f_ezgif.com-animated-gif-maker.gif",
+      "bytes": 3434556
+    },
+    "https://freight.cargo.site/w/1500/i/P2411003243599348822796199495235/684638f6da1fcf9042e2c25f_ezgif.com-animated-gif-maker.gif": {
+      "local": "/assets/remote/freight.cargo.site/w/1500/i/P2411003243599348822796199495235/684638f6da1fcf9042e2c25f_ezgif.com-animated-gif-maker.gif",
+      "bytes": 3434556
+    },
+    "https://freight.cargo.site/w/1250/i/G2570930770605220266963351340611/shimkus_madison_final_PDF-34-1.png": {
+      "local": "/assets/remote/freight.cargo.site/w/1250/i/G2570930770605220266963351340611/shimkus_madison_final_PDF-34-1.png",
+      "bytes": 2003686
+    },
+    "https://freight.cargo.site/w/750/i/O2570931056123925039839791253059/figma_rough_draft_tesst-13-1.png": {
+      "local": "/assets/remote/freight.cargo.site/w/750/i/O2570931056123925039839791253059/figma_rough_draft_tesst-13-1.png",
+      "bytes": 566861
+    },
+    "https://freight.cargo.site/w/750/i/M2570928669096795157750102591043/Screenshot-2025-09-26-at-6.53.15PM.png": {
+      "local": "/assets/remote/freight.cargo.site/w/750/i/M2570928669096795157750102591043/Screenshot-2025-09-26-at-6.53.15PM.png",
+      "bytes": 237581
+    },
+    "https://freight.cargo.site/w/750/i/J2570929449228048779000749983299/Screenshot-2025-09-26-at-6.53.42PM.png": {
+      "local": "/assets/remote/freight.cargo.site/w/750/i/J2570929449228048779000749983299/Screenshot-2025-09-26-at-6.53.42PM.png",
+      "bytes": 371411
+    },
+    "https://freight.cargo.site/w/1000/i/I2570932404359555899123499763267/Screenshot-2025-09-26-at-7.01.55PM.png": {
+      "local": "/assets/remote/freight.cargo.site/w/1000/i/I2570932404359555899123499763267/Screenshot-2025-09-26-at-7.01.55PM.png",
+      "bytes": 402149
+    },
+    "https://freight.cargo.site/w/1000/i/T2570932837747361166855705429571/Screenshot-2025-09-26-at-6.54.11PM.png": {
+      "local": "/assets/remote/freight.cargo.site/w/1000/i/T2570932837747361166855705429571/Screenshot-2025-09-26-at-6.54.11PM.png",
+      "bytes": 406683
+    },
+    "https://freight.cargo.site/w/750/i/C2570937483227814737279507990083/Screenshot-2025-09-26-at-7.05.18PM.png": {
+      "local": "/assets/remote/freight.cargo.site/w/750/i/C2570937483227814737279507990083/Screenshot-2025-09-26-at-7.05.18PM.png",
+      "bytes": 124137
+    },
+    "https://freight.cargo.site/w/1250/i/P2570939094569356319882551199299/Screenshot-2025-09-26-at-7.04.52PM.png": {
+      "local": "/assets/remote/freight.cargo.site/w/1250/i/P2570939094569356319882551199299/Screenshot-2025-09-26-at-7.04.52PM.png",
+      "bytes": 219963
+    },
+    "https://freight.cargo.site/w/400/i/P2411003243599348822796199495235/684638f6da1fcf9042e2c25f_ezgif.com-animated-gif-maker.gif": {
+      "local": "/assets/remote/freight.cargo.site/w/400/i/P2411003243599348822796199495235/684638f6da1fcf9042e2c25f_ezgif.com-animated-gif-maker.gif",
+      "bytes": 3434556
+    },
+    "https://freight.cargo.site/w/400/i/G2570930770605220266963351340611/shimkus_madison_final_PDF-34-1.png": {
+      "local": "/assets/remote/freight.cargo.site/w/400/i/G2570930770605220266963351340611/shimkus_madison_final_PDF-34-1.png",
+      "bytes": 226072
+    },
+    "https://freight.cargo.site/w/400/i/O2570931056123925039839791253059/figma_rough_draft_tesst-13-1.png": {
+      "local": "/assets/remote/freight.cargo.site/w/400/i/O2570931056123925039839791253059/figma_rough_draft_tesst-13-1.png",
+      "bytes": 174589
+    },
+    "https://freight.cargo.site/w/200/i/M2570928669096795157750102591043/Screenshot-2025-09-26-at-6.53.15PM.png": {
+      "local": "/assets/remote/freight.cargo.site/w/200/i/M2570928669096795157750102591043/Screenshot-2025-09-26-at-6.53.15PM.png",
+      "bytes": 23308
+    },
+    "https://freight.cargo.site/w/200/i/J2570929449228048779000749983299/Screenshot-2025-09-26-at-6.53.42PM.png": {
+      "local": "/assets/remote/freight.cargo.site/w/200/i/J2570929449228048779000749983299/Screenshot-2025-09-26-at-6.53.42PM.png",
+      "bytes": 35998
+    },
+    "https://freight.cargo.site/w/400/i/I2570932404359555899123499763267/Screenshot-2025-09-26-at-7.01.55PM.png": {
+      "local": "/assets/remote/freight.cargo.site/w/400/i/I2570932404359555899123499763267/Screenshot-2025-09-26-at-7.01.55PM.png",
+      "bytes": 83721
+    },
+    "https://freight.cargo.site/w/250/i/T2570932837747361166855705429571/Screenshot-2025-09-26-at-6.54.11PM.png": {
+      "local": "/assets/remote/freight.cargo.site/w/250/i/T2570932837747361166855705429571/Screenshot-2025-09-26-at-6.54.11PM.png",
+      "bytes": 32485
+    },
+    "https://freight.cargo.site/w/150/i/C2570937483227814737279507990083/Screenshot-2025-09-26-at-7.05.18PM.png": {
+      "local": "/assets/remote/freight.cargo.site/w/150/i/C2570937483227814737279507990083/Screenshot-2025-09-26-at-7.05.18PM.png",
+      "bytes": 14621
+    },
+    "https://freight.cargo.site/w/400/i/P2570939094569356319882551199299/Screenshot-2025-09-26-at-7.04.52PM.png": {
+      "local": "/assets/remote/freight.cargo.site/w/400/i/P2570939094569356319882551199299/Screenshot-2025-09-26-at-7.04.52PM.png",
+      "bytes": 35219
+    },
+    "https://freight.cargo.site/w/1000/i/H3256168900092488855264019318339/screenshot-4284578872.jpg": {
+      "local": "/assets/remote/freight.cargo.site/w/1000/i/H3256168900092488855264019318339/screenshot-4284578872.jpg",
+      "bytes": 125383
+    },
+    "https://freight.cargo.site/w/250/q/85/i/T3253004941887040910208398493251/madison-gif-2.webp": {
+      "local": "/assets/remote/freight.cargo.site/w/250/q/85/i/T3253004941887040910208398493251/madison-gif-2.webp",
+      "bytes": 80430
+    },
+    "https://freight.cargo.site/w/300/q/85/i/T3253004941887040910208398493251/madison-gif-2.webp": {
+      "local": "/assets/remote/freight.cargo.site/w/300/q/85/i/T3253004941887040910208398493251/madison-gif-2.webp",
+      "bytes": 80430
+    },
+    "https://freight.cargo.site/w/1000/i/H3233518723046908062410454828611/Comp-1.avif": {
+      "local": "/assets/remote/freight.cargo.site/w/1000/i/H3233518723046908062410454828611/Comp-1.avif",
+      "bytes": 1399121
+    },
+    "https://freight.cargo.site/m/N3252930028847700836476065646147/UGG-Main-Logo-Video.mp4": {
+      "local": "/assets/remote/freight.cargo.site/m/N3252930028847700836476065646147/UGG-Main-Logo-Video.mp4",
+      "bytes": 12582304
+    },
+    "https://freight.cargo.site/w/400/i/H3233518723046908062410454828611/Comp-1.avif": {
+      "local": "/assets/remote/freight.cargo.site/w/400/i/H3233518723046908062410454828611/Comp-1.avif",
+      "bytes": 256414
+    },
+    "https://freight.cargo.site/w/1000/i/M3252873734383855518899822102083/Ringo-Matsuri-Logo-Animation.avif": {
+      "local": "/assets/remote/freight.cargo.site/w/1000/i/M3252873734383855518899822102083/Ringo-Matsuri-Logo-Animation.avif",
+      "bytes": 1474779
+    },
+    "https://freight.cargo.site/m/Q3252873705422467323175826064963/Ringo-Matsuri-Logo-Animation.mp4": {
+      "local": "/assets/remote/freight.cargo.site/m/Q3252873705422467323175826064963/Ringo-Matsuri-Logo-Animation.mp4",
+      "bytes": 6292054
+    },
+    "https://freight.cargo.site/w/400/i/M3252873734383855518899822102083/Ringo-Matsuri-Logo-Animation.avif": {
+      "local": "/assets/remote/freight.cargo.site/w/400/i/M3252873734383855518899822102083/Ringo-Matsuri-Logo-Animation.avif",
+      "bytes": 251852
+    },
+    "https://freight.cargo.site/w/1000/i/J3255889509617458194021668324931/Moment-MP4.avif": {
+      "local": "/assets/remote/freight.cargo.site/w/1000/i/J3255889509617458194021668324931/Moment-MP4.avif",
+      "bytes": 4344
+    },
+    "https://freight.cargo.site/m/H3255889474402623757310134289987/Moment-MP4.mp4": {
+      "local": "/assets/remote/freight.cargo.site/m/H3255889474402623757310134289987/Moment-MP4.mp4",
+      "bytes": 2581522
+    },
+    "https://freight.cargo.site/w/400/i/J3255889509617458194021668324931/Moment-MP4.avif": {
+      "local": "/assets/remote/freight.cargo.site/w/400/i/J3255889509617458194021668324931/Moment-MP4.avif",
+      "bytes": 1559
+    },
+    "https://freight.cargo.site/w/1000/i/I3254409083382634854727737902659/wine-hero-1980.png": {
+      "local": "/assets/remote/freight.cargo.site/w/1000/i/I3254409083382634854727737902659/wine-hero-1980.png",
+      "bytes": 1040314
+    },
+    "https://freight.cargo.site/w/400/i/I3254409083382634854727737902659/wine-hero-1980.png": {
+      "local": "/assets/remote/freight.cargo.site/w/400/i/I3254409083382634854727737902659/wine-hero-1980.png",
+      "bytes": 188124
+    },
+    "https://freight.cargo.site/w/1000/i/I2567755542066332583877817894467/684638f6da1fcf9042e2c25f_ezgif.com-animated-gif-maker.gif": {
+      "local": "/assets/remote/freight.cargo.site/w/1000/i/I2567755542066332583877817894467/684638f6da1fcf9042e2c25f_ezgif.com-animated-gif-maker.gif",
+      "bytes": 3434556
+    },
+    "https://freight.cargo.site/w/400/i/I2567755542066332583877817894467/684638f6da1fcf9042e2c25f_ezgif.com-animated-gif-maker.gif": {
+      "local": "/assets/remote/freight.cargo.site/w/400/i/I2567755542066332583877817894467/684638f6da1fcf9042e2c25f_ezgif.com-animated-gif-maker.gif",
+      "bytes": 3434556
+    },
+    "https://freight.cargo.site/w/1500/i/U2820511427965153580405613626947/532111.png": {
+      "local": "/assets/remote/freight.cargo.site/w/1500/i/U2820511427965153580405613626947/532111.png",
+      "bytes": 2202733
+    },
+    "https://freight.cargo.site/w/750/i/J2821441270946088465592161109571/ee.png": {
+      "local": "/assets/remote/freight.cargo.site/w/750/i/J2821441270946088465592161109571/ee.png",
+      "bytes": 452270
+    },
+    "https://freight.cargo.site/w/750/i/V2821448358609436698497211663939/s-1.png": {
+      "local": "/assets/remote/freight.cargo.site/w/750/i/V2821448358609436698497211663939/s-1.png",
+      "bytes": 507757
+    },
+    "https://freight.cargo.site/w/1500/i/K2821381202536660084073590654531/Moment-MP4.jpg": {
+      "local": "/assets/remote/freight.cargo.site/w/1500/i/K2821381202536660084073590654531/Moment-MP4.jpg",
+      "bytes": 7911
+    },
+    "https://freight.cargo.site/m/F2821381190859871085415444481603/Moment-MP4.mp4": {
+      "local": "/assets/remote/freight.cargo.site/m/F2821381190859871085415444481603/Moment-MP4.mp4",
+      "bytes": 2581522
+    },
+    "https://freight.cargo.site/w/150/i/K2821369317317900137083194017347/User-04b.png": {
+      "local": "/assets/remote/freight.cargo.site/w/150/i/K2821369317317900137083194017347/User-04b.png",
+      "bytes": 14608
+    },
+    "https://freight.cargo.site/w/150/i/O2821369626928052670224308340291/User-01c.png": {
+      "local": "/assets/remote/freight.cargo.site/w/150/i/O2821369626928052670224308340291/User-01c.png",
+      "bytes": 15839
+    },
+    "https://freight.cargo.site/w/200/i/N2822158424535826725913887999555/jellybean.png": {
+      "local": "/assets/remote/freight.cargo.site/w/200/i/N2822158424535826725913887999555/jellybean.png",
+      "bytes": 18841
+    },
+    "https://freight.cargo.site/w/150/i/W2822160299758042282932067075651/thumbs-up.png": {
+      "local": "/assets/remote/freight.cargo.site/w/150/i/W2822160299758042282932067075651/thumbs-up.png",
+      "bytes": 13510
+    },
+    "https://freight.cargo.site/w/200/i/U2822161074908675004281135531587/woo.png": {
+      "local": "/assets/remote/freight.cargo.site/w/200/i/U2822161074908675004281135531587/woo.png",
+      "bytes": 22641
+    },
+    "https://freight.cargo.site/w/150/i/D2822161143973284816249696781891/book.png": {
+      "local": "/assets/remote/freight.cargo.site/w/150/i/D2822161143973284816249696781891/book.png",
+      "bytes": 15938
+    },
+    "https://freight.cargo.site/w/1500/i/N2823709888093720020342228092483/Positioning-Matrices.png": {
+      "local": "/assets/remote/freight.cargo.site/w/1500/i/N2823709888093720020342228092483/Positioning-Matrices.png",
+      "bytes": 155131
+    },
+    "https://freight.cargo.site/w/750/i/K2821387803261305003267607201347/Screen-Recording-2026-03-02-at-9.jpg": {
+      "local": "/assets/remote/freight.cargo.site/w/750/i/K2821387803261305003267607201347/Screen-Recording-2026-03-02-at-9.jpg",
+      "bytes": 171322
+    },
+    "https://freight.cargo.site/m/M2821387794240847151223636461123/Screen-Recording-2026-03-02-at-9.27.09PM.mov": {
+      "local": "/assets/remote/freight.cargo.site/m/M2821387794240847151223636461123/Screen-Recording-2026-03-02-at-9.27.09PM.mov",
+      "bytes": 22198252
+    },
+    "https://freight.cargo.site/w/750/i/K2821394417175371935163953153603/Screen-Recording-2026-03-02-at-9.jpg": {
+      "local": "/assets/remote/freight.cargo.site/w/750/i/K2821394417175371935163953153603/Screen-Recording-2026-03-02-at-9.jpg",
+      "bytes": 137302
+    },
+    "https://freight.cargo.site/m/O2821394408099573850898853758531/Screen-Recording-2026-03-02-at-9.33.21PM.mov": {
+      "local": "/assets/remote/freight.cargo.site/m/O2821394408099573850898853758531/Screen-Recording-2026-03-02-at-9.33.21PM.mov",
+      "bytes": 9113910
+    },
+    "https://freight.cargo.site/w/750/i/H2821400463317103022354009916995/mp4.jpg": {
+      "local": "/assets/remote/freight.cargo.site/w/750/i/H2821400463317103022354009916995/mp4.jpg",
+      "bytes": 99544
+    },
+    "https://freight.cargo.site/m/O2821400449832533104472327685699/mp4.mempories.mp4": {
+      "local": "/assets/remote/freight.cargo.site/m/O2821400449832533104472327685699/mp4.mempories.mp4",
+      "bytes": 4228056
+    },
+    "https://freight.cargo.site/w/1500/i/F2821403631766758610854014584387/Interaction-Model.png": {
+      "local": "/assets/remote/freight.cargo.site/w/1500/i/F2821403631766758610854014584387/Interaction-Model.png",
+      "bytes": 408391
+    },
+    "https://freight.cargo.site/w/1000/i/D2821421936231095279883858970179/Frame-2087328508.png": {
+      "local": "/assets/remote/freight.cargo.site/w/1000/i/D2821421936231095279883858970179/Frame-2087328508.png",
+      "bytes": 262738
+    },
+    "https://freight.cargo.site/w/1500/i/Y2821413028685763711089284187715/Stickers.png": {
+      "local": "/assets/remote/freight.cargo.site/w/1500/i/Y2821413028685763711089284187715/Stickers.png",
+      "bytes": 252186
+    },
+    "https://freight.cargo.site/w/1500/i/M2821416244248403663843483682371/Frame-2087328491.png": {
+      "local": "/assets/remote/freight.cargo.site/w/1500/i/M2821416244248403663843483682371/Frame-2087328491.png",
+      "bytes": 525284
+    },
+    "https://freight.cargo.site/w/1500/i/N2821427540407285105066768565827/Mood.png": {
+      "local": "/assets/remote/freight.cargo.site/w/1500/i/N2821427540407285105066768565827/Mood.png",
+      "bytes": 109263
+    },
+    "https://freight.cargo.site/w/400/i/U2820511427965153580405613626947/532111.png": {
+      "local": "/assets/remote/freight.cargo.site/w/400/i/U2820511427965153580405613626947/532111.png",
+      "bytes": 155188
+    },
+    "https://freight.cargo.site/w/200/i/J2821441270946088465592161109571/ee.png": {
+      "local": "/assets/remote/freight.cargo.site/w/200/i/J2821441270946088465592161109571/ee.png",
+      "bytes": 41979
+    },
+    "https://freight.cargo.site/w/200/i/V2821448358609436698497211663939/s-1.png": {
+      "local": "/assets/remote/freight.cargo.site/w/200/i/V2821448358609436698497211663939/s-1.png",
+      "bytes": 44786
+    },
+    "https://freight.cargo.site/w/400/i/K2821381202536660084073590654531/Moment-MP4.jpg": {
+      "local": "/assets/remote/freight.cargo.site/w/400/i/K2821381202536660084073590654531/Moment-MP4.jpg",
+      "bytes": 1559
+    },
+    "https://freight.cargo.site/w/200/i/K2821369317317900137083194017347/User-04b.png": {
+      "local": "/assets/remote/freight.cargo.site/w/200/i/K2821369317317900137083194017347/User-04b.png",
+      "bytes": 21965
+    },
+    "https://freight.cargo.site/w/100/i/W2822160299758042282932067075651/thumbs-up.png": {
+      "local": "/assets/remote/freight.cargo.site/w/100/i/W2822160299758042282932067075651/thumbs-up.png",
+      "bytes": 7820
+    },
+    "https://freight.cargo.site/w/150/i/U2822161074908675004281135531587/woo.png": {
+      "local": "/assets/remote/freight.cargo.site/w/150/i/U2822161074908675004281135531587/woo.png",
+      "bytes": 15606
+    },
+    "https://freight.cargo.site/w/100/i/D2822161143973284816249696781891/book.png": {
+      "local": "/assets/remote/freight.cargo.site/w/100/i/D2822161143973284816249696781891/book.png",
+      "bytes": 9169
+    },
+    "https://freight.cargo.site/w/400/i/N2823709888093720020342228092483/Positioning-Matrices.png": {
+      "local": "/assets/remote/freight.cargo.site/w/400/i/N2823709888093720020342228092483/Positioning-Matrices.png",
+      "bytes": 27081
+    },
+    "https://freight.cargo.site/w/400/i/K2821387803261305003267607201347/Screen-Recording-2026-03-02-at-9.jpg": {
+      "local": "/assets/remote/freight.cargo.site/w/400/i/K2821387803261305003267607201347/Screen-Recording-2026-03-02-at-9.jpg",
+      "bytes": 63345
+    },
+    "https://freight.cargo.site/w/400/i/K2821394417175371935163953153603/Screen-Recording-2026-03-02-at-9.jpg": {
+      "local": "/assets/remote/freight.cargo.site/w/400/i/K2821394417175371935163953153603/Screen-Recording-2026-03-02-at-9.jpg",
+      "bytes": 51296
+    },
+    "https://freight.cargo.site/w/400/i/H2821400463317103022354009916995/mp4.jpg": {
+      "local": "/assets/remote/freight.cargo.site/w/400/i/H2821400463317103022354009916995/mp4.jpg",
+      "bytes": 38415
+    },
+    "https://freight.cargo.site/w/400/i/F2821403631766758610854014584387/Interaction-Model.png": {
+      "local": "/assets/remote/freight.cargo.site/w/400/i/F2821403631766758610854014584387/Interaction-Model.png",
+      "bytes": 54998
+    },
+    "https://freight.cargo.site/w/400/i/D2821421936231095279883858970179/Frame-2087328508.png": {
+      "local": "/assets/remote/freight.cargo.site/w/400/i/D2821421936231095279883858970179/Frame-2087328508.png",
+      "bytes": 71602
+    },
+    "https://freight.cargo.site/w/400/i/Y2821413028685763711089284187715/Stickers.png": {
+      "local": "/assets/remote/freight.cargo.site/w/400/i/Y2821413028685763711089284187715/Stickers.png",
+      "bytes": 48079
+    },
+    "https://freight.cargo.site/w/400/i/M2821416244248403663843483682371/Frame-2087328491.png": {
+      "local": "/assets/remote/freight.cargo.site/w/400/i/M2821416244248403663843483682371/Frame-2087328491.png",
+      "bytes": 79341
+    },
+    "https://freight.cargo.site/w/400/i/N2821427540407285105066768565827/Mood.png": {
+      "local": "/assets/remote/freight.cargo.site/w/400/i/N2821427540407285105066768565827/Mood.png",
+      "bytes": 24945
+    },
+    "https://freight.cargo.site/w/1200/i/W1983112750651454905088605390403/space_filler.mp4": {
+      "local": "/assets/remote/freight.cargo.site/w/1200/i/W1983112750651454905088605390403/space_filler.mp4",
+      "bytes": 1277335
+    },
+    "https://freight.cargo.site/w/500/i/K2304817267328821449520241149507/Hello-ezgif.com-webp-to-png-converter.png": {
+      "local": "/assets/remote/freight.cargo.site/w/500/i/K2304817267328821449520241149507/Hello-ezgif.com-webp-to-png-converter.png",
+      "bytes": 251467
+    },
+    "https://freight.cargo.site/w/500/i/S3254398554239371998347609212483/Sheep-Video.avif": {
+      "local": "/assets/remote/freight.cargo.site/w/500/i/S3254398554239371998347609212483/Sheep-Video.avif",
+      "bytes": 2148
+    },
+    "https://freight.cargo.site/m/A3254398541603352307856566355523/Sheep-Video.mp4": {
+      "local": "/assets/remote/freight.cargo.site/m/A3254398541603352307856566355523/Sheep-Video.mp4",
+      "bytes": 6589270
+    },
+    "https://freight.cargo.site/w/500/i/J2572134263434430074979786917443/stickers.png": {
+      "local": "/assets/remote/freight.cargo.site/w/500/i/J2572134263434430074979786917443/stickers.png",
+      "bytes": 73356
+    },
+    "https://freight.cargo.site/w/500/i/I2222057165590324283285960885827/IMG_2287.png": {
+      "local": "/assets/remote/freight.cargo.site/w/500/i/I2222057165590324283285960885827/IMG_2287.png",
+      "bytes": 225238
+    },
+    "https://freight.cargo.site/w/500/i/W3252911785276066354761451144771/HT53AiJbYAA6ae2.jpeg": {
+      "local": "/assets/remote/freight.cargo.site/w/500/i/W3252911785276066354761451144771/HT53AiJbYAA6ae2.jpeg",
+      "bytes": 49190
+    },
+    "https://freight.cargo.site/w/500/i/Y3252914684845980324871031457347/art3.jpeg": {
+      "local": "/assets/remote/freight.cargo.site/w/500/i/Y3252914684845980324871031457347/art3.jpeg",
+      "bytes": 82629
+    },
+    "https://freight.cargo.site/w/500/i/E2572143114237576873043780929091/ffff.png": {
+      "local": "/assets/remote/freight.cargo.site/w/500/i/E2572143114237576873043780929091/ffff.png",
+      "bytes": 73951
+    },
+    "https://freight.cargo.site/w/500/i/U2967290403878087055302948259395/Fruits-Play.png": {
+      "local": "/assets/remote/freight.cargo.site/w/500/i/U2967290403878087055302948259395/Fruits-Play.png",
+      "bytes": 273530
+    },
+    "https://freight.cargo.site/w/500/i/D3252914505801882345446123472451/art2.jpeg": {
+      "local": "/assets/remote/freight.cargo.site/w/500/i/D3252914505801882345446123472451/art2.jpeg",
+      "bytes": 61257
+    },
+    "https://freight.cargo.site/w/500/i/Y3256156688772187173236169213507/art4.jpeg": {
+      "local": "/assets/remote/freight.cargo.site/w/500/i/Y3256156688772187173236169213507/art4.jpeg",
+      "bytes": 184356
+    },
+    "https://freight.cargo.site/w/500/i/F2222057165534984051064832230979/IMG_1447.png": {
+      "local": "/assets/remote/freight.cargo.site/w/500/i/F2222057165534984051064832230979/IMG_1447.png",
+      "bytes": 436009
+    },
+    "https://freight.cargo.site/w/500/i/H3256159671057301569859378972227/Frame-319.png": {
+      "local": "/assets/remote/freight.cargo.site/w/500/i/H3256159671057301569859378972227/Frame-319.png",
+      "bytes": 250530
+    },
+    "https://freight.cargo.site/w/500/i/L2247817771562891096754399446595/shimkus_madison_posteranim.jpg": {
+      "local": "/assets/remote/freight.cargo.site/w/500/i/L2247817771562891096754399446595/shimkus_madison_posteranim.jpg",
+      "bytes": 579141
+    },
+    "https://freight.cargo.site/m/B2247817739004387806657040844355/shimkus_madison_posteranim.mp4": {
+      "local": "/assets/remote/freight.cargo.site/m/B2247817739004387806657040844355/shimkus_madison_posteranim.mp4",
+      "bytes": 13426267
+    },
+    "https://freight.cargo.site/w/500/i/V3256166252136164050552723048003/gradientlamp.avif": {
+      "local": "/assets/remote/freight.cargo.site/w/500/i/V3256166252136164050552723048003/gradientlamp.avif",
+      "bytes": 239802
+    },
+    "https://freight.cargo.site/m/V3256166237932171113796368303683/gradientlamp.mp4": {
+      "local": "/assets/remote/freight.cargo.site/m/V3256166237932171113796368303683/gradientlamp.mp4",
+      "bytes": 21455569
+    },
+    "https://freight.cargo.site/w/500/i/I3252924941659960421077049640515/Poster-UWMLC.png": {
+      "local": "/assets/remote/freight.cargo.site/w/500/i/I3252924941659960421077049640515/Poster-UWMLC.png",
+      "bytes": 182386
+    },
+    "https://freight.cargo.site/w/500/i/A3252917055750655886538572006979/HV07-dJbUAAPxDV.jpeg": {
+      "local": "/assets/remote/freight.cargo.site/w/500/i/A3252917055750655886538572006979/HV07-dJbUAAPxDV.jpeg",
+      "bytes": 83133
+    },
+    "https://freight.cargo.site/w/150/i/K2304817267328821449520241149507/Hello-ezgif.com-webp-to-png-converter.png": {
+      "local": "/assets/remote/freight.cargo.site/w/150/i/K2304817267328821449520241149507/Hello-ezgif.com-webp-to-png-converter.png",
+      "bytes": 27520
+    },
+    "https://freight.cargo.site/w/150/i/S3254398554239371998347609212483/Sheep-Video.avif": {
+      "local": "/assets/remote/freight.cargo.site/w/150/i/S3254398554239371998347609212483/Sheep-Video.avif",
+      "bytes": 906
+    },
+    "https://freight.cargo.site/w/150/i/J2572134263434430074979786917443/stickers.png": {
+      "local": "/assets/remote/freight.cargo.site/w/150/i/J2572134263434430074979786917443/stickers.png",
+      "bytes": 15653
+    },
+    "https://freight.cargo.site/w/150/i/I2222057165590324283285960885827/IMG_2287.png": {
+      "local": "/assets/remote/freight.cargo.site/w/150/i/I2222057165590324283285960885827/IMG_2287.png",
+      "bytes": 31016
+    },
+    "https://freight.cargo.site/w/150/i/W3252911785276066354761451144771/HT53AiJbYAA6ae2.jpeg": {
+      "local": "/assets/remote/freight.cargo.site/w/150/i/W3252911785276066354761451144771/HT53AiJbYAA6ae2.jpeg",
+      "bytes": 10243
+    },
+    "https://freight.cargo.site/w/150/i/Y3252914684845980324871031457347/art3.jpeg": {
+      "local": "/assets/remote/freight.cargo.site/w/150/i/Y3252914684845980324871031457347/art3.jpeg",
+      "bytes": 13319
+    },
+    "https://freight.cargo.site/w/150/i/E2572143114237576873043780929091/ffff.png": {
+      "local": "/assets/remote/freight.cargo.site/w/150/i/E2572143114237576873043780929091/ffff.png",
+      "bytes": 15981
+    },
+    "https://freight.cargo.site/w/150/i/U2967290403878087055302948259395/Fruits-Play.png": {
+      "local": "/assets/remote/freight.cargo.site/w/150/i/U2967290403878087055302948259395/Fruits-Play.png",
+      "bytes": 25943
+    },
+    "https://freight.cargo.site/w/150/i/D3252914505801882345446123472451/art2.jpeg": {
+      "local": "/assets/remote/freight.cargo.site/w/150/i/D3252914505801882345446123472451/art2.jpeg",
+      "bytes": 8765
+    },
+    "https://freight.cargo.site/w/150/i/Y3256156688772187173236169213507/art4.jpeg": {
+      "local": "/assets/remote/freight.cargo.site/w/150/i/Y3256156688772187173236169213507/art4.jpeg",
+      "bytes": 24007
+    },
+    "https://freight.cargo.site/w/150/i/F2222057165534984051064832230979/IMG_1447.png": {
+      "local": "/assets/remote/freight.cargo.site/w/150/i/F2222057165534984051064832230979/IMG_1447.png",
+      "bytes": 48687
+    },
+    "https://freight.cargo.site/w/150/i/H3256159671057301569859378972227/Frame-319.png": {
+      "local": "/assets/remote/freight.cargo.site/w/150/i/H3256159671057301569859378972227/Frame-319.png",
+      "bytes": 29779
+    },
+    "https://freight.cargo.site/w/150/i/L2247817771562891096754399446595/shimkus_madison_posteranim.jpg": {
+      "local": "/assets/remote/freight.cargo.site/w/150/i/L2247817771562891096754399446595/shimkus_madison_posteranim.jpg",
+      "bytes": 64097
+    },
+    "https://freight.cargo.site/w/150/i/V3256166252136164050552723048003/gradientlamp.avif": {
+      "local": "/assets/remote/freight.cargo.site/w/150/i/V3256166252136164050552723048003/gradientlamp.avif",
+      "bytes": 26594
+    },
+    "https://freight.cargo.site/w/150/i/I3252924941659960421077049640515/Poster-UWMLC.png": {
+      "local": "/assets/remote/freight.cargo.site/w/150/i/I3252924941659960421077049640515/Poster-UWMLC.png",
+      "bytes": 38416
+    },
+    "https://freight.cargo.site/w/150/i/A3252917055750655886538572006979/HV07-dJbUAAPxDV.jpeg": {
+      "local": "/assets/remote/freight.cargo.site/w/150/i/A3252917055750655886538572006979/HV07-dJbUAAPxDV.jpeg",
+      "bytes": 16029
+    },
+    "https://freight.cargo.site/w/1200/i/L2002159647350304764244418332227/Slide-16_9---4.png": {
+      "local": "/assets/remote/freight.cargo.site/w/1200/i/L2002159647350304764244418332227/Slide-16_9---4.png",
+      "bytes": 16994
+    },
+    "https://freight.cargo.site/w/1500/i/R3225956417705641445555257443907/Comp-1.avif": {
+      "local": "/assets/remote/freight.cargo.site/w/1500/i/R3225956417705641445555257443907/Comp-1.avif",
+      "bytes": 2911114
+    },
+    "https://freight.cargo.site/m/P3225956408869651034248382219843/Comp-1.mp4": {
+      "local": "/assets/remote/freight.cargo.site/m/P3225956408869651034248382219843/Comp-1.mp4",
+      "bytes": 12582304
+    },
+    "https://freight.cargo.site/w/750/i/K3225948367288273261674998498883/ezgif.com-gif-maker.gif": {
+      "local": "/assets/remote/freight.cargo.site/w/750/i/K3225948367288273261674998498883/ezgif.com-gif-maker.gif",
+      "bytes": 88101
+    },
+    "https://freight.cargo.site/w/750/i/C3225961271007113750390868510275/image-40.png": {
+      "local": "/assets/remote/freight.cargo.site/w/750/i/C3225961271007113750390868510275/image-40.png",
+      "bytes": 1450268
+    },
+    "https://freight.cargo.site/w/1500/i/F3225953937743814920116847740483/Comp-1.avif": {
+      "local": "/assets/remote/freight.cargo.site/w/1500/i/F3225953937743814920116847740483/Comp-1.avif",
+      "bytes": 7842
+    },
+    "https://freight.cargo.site/m/C3225953927708786144018851661379/Comp-1.mp4": {
+      "local": "/assets/remote/freight.cargo.site/m/C3225953927708786144018851661379/Comp-1.mp4",
+      "bytes": 1506212
+    },
+    "https://freight.cargo.site/w/1000/i/L3233528890541753353714824087107/Comp-1_1.avif": {
+      "local": "/assets/remote/freight.cargo.site/w/1000/i/L3233528890541753353714824087107/Comp-1_1.avif",
+      "bytes": 1358510
+    },
+    "https://freight.cargo.site/m/Q3233528858130824016207141897795/Comp-1_1.mp4": {
+      "local": "/assets/remote/freight.cargo.site/m/Q3233528858130824016207141897795/Comp-1_1.mp4",
+      "bytes": 4912887
+    },
+    "https://freight.cargo.site/w/750/i/J3233524228791271510279197001283/Instagram-post---32.png": {
+      "local": "/assets/remote/freight.cargo.site/w/750/i/J3233524228791271510279197001283/Instagram-post---32.png",
+      "bytes": 204337
+    },
+    "https://freight.cargo.site/w/1500/i/Q3233527897258371960750307771971/Comp-1_1.avif": {
+      "local": "/assets/remote/freight.cargo.site/w/1500/i/Q3233527897258371960750307771971/Comp-1_1.avif",
+      "bytes": 34682
+    },
+    "https://freight.cargo.site/m/K3233527869606702594259689899587/Comp-1_1.mp4": {
+      "local": "/assets/remote/freight.cargo.site/m/K3233527869606702594259689899587/Comp-1_1.mp4",
+      "bytes": 3254724
+    },
+    "https://freight.cargo.site/w/1500/i/W3233818146501535331488765281859/Comp-1.avif": {
+      "local": "/assets/remote/freight.cargo.site/w/1500/i/W3233818146501535331488765281859/Comp-1.avif",
+      "bytes": 730832
+    },
+    "https://freight.cargo.site/m/S3233818133035412157680792602179/Comp-1.mp4": {
+      "local": "/assets/remote/freight.cargo.site/m/S3233818133035412157680792602179/Comp-1.mp4",
+      "bytes": 6879545
+    },
+    "https://freight.cargo.site/w/750/i/C3233556486833994135056622519875/shoes_new_logo_v5.png": {
+      "local": "/assets/remote/freight.cargo.site/w/750/i/C3233556486833994135056622519875/shoes_new_logo_v5.png",
+      "bytes": 1550701
+    },
+    "https://freight.cargo.site/w/750/i/Q3233556005908929389374902339139/Frame-103.png": {
+      "local": "/assets/remote/freight.cargo.site/w/750/i/Q3233556005908929389374902339139/Frame-103.png",
+      "bytes": 90845
+    },
+    "https://freight.cargo.site/w/1500/i/D3233556079659012196065689699907/Frame-91.png": {
+      "local": "/assets/remote/freight.cargo.site/w/1500/i/D3233556079659012196065689699907/Frame-91.png",
+      "bytes": 2186874
+    },
+    "https://freight.cargo.site/w/1000/i/B3233592936327458444044656674371/Free-Apple-MacBook-Pro-PSD-Mockup.png": {
+      "local": "/assets/remote/freight.cargo.site/w/1000/i/B3233592936327458444044656674371/Free-Apple-MacBook-Pro-PSD-Mockup.png",
+      "bytes": 1127717
+    },
+    "https://freight.cargo.site/w/500/i/U3233620499710707797888615024195/ugg-boot-no-logo.png": {
+      "local": "/assets/remote/freight.cargo.site/w/500/i/U3233620499710707797888615024195/ugg-boot-no-logo.png",
+      "bytes": 771477
+    },
+    "https://freight.cargo.site/w/400/i/R3225956417705641445555257443907/Comp-1.avif": {
+      "local": "/assets/remote/freight.cargo.site/w/400/i/R3225956417705641445555257443907/Comp-1.avif",
+      "bytes": 256414
+    },
+    "https://freight.cargo.site/w/200/i/K3225948367288273261674998498883/ezgif.com-gif-maker.gif": {
+      "local": "/assets/remote/freight.cargo.site/w/200/i/K3225948367288273261674998498883/ezgif.com-gif-maker.gif",
+      "bytes": 88101
+    },
+    "https://freight.cargo.site/w/200/i/C3225961271007113750390868510275/image-40.png": {
+      "local": "/assets/remote/freight.cargo.site/w/200/i/C3225961271007113750390868510275/image-40.png",
+      "bytes": 112155
+    },
+    "https://freight.cargo.site/w/400/i/F3225953937743814920116847740483/Comp-1.avif": {
+      "local": "/assets/remote/freight.cargo.site/w/400/i/F3225953937743814920116847740483/Comp-1.avif",
+      "bytes": 1588
+    },
+    "https://freight.cargo.site/w/250/i/L3233528890541753353714824087107/Comp-1_1.avif": {
+      "local": "/assets/remote/freight.cargo.site/w/250/i/L3233528890541753353714824087107/Comp-1_1.avif",
+      "bytes": 120334
+    },
+    "https://freight.cargo.site/w/200/i/J3233524228791271510279197001283/Instagram-post---32.png": {
+      "local": "/assets/remote/freight.cargo.site/w/200/i/J3233524228791271510279197001283/Instagram-post---32.png",
+      "bytes": 21173
+    },
+    "https://freight.cargo.site/w/400/i/Q3233527897258371960750307771971/Comp-1_1.avif": {
+      "local": "/assets/remote/freight.cargo.site/w/400/i/Q3233527897258371960750307771971/Comp-1_1.avif",
+      "bytes": 5191
+    },
+    "https://freight.cargo.site/w/400/i/W3233818146501535331488765281859/Comp-1.avif": {
+      "local": "/assets/remote/freight.cargo.site/w/400/i/W3233818146501535331488765281859/Comp-1.avif",
+      "bytes": 63845
+    },
+    "https://freight.cargo.site/w/200/i/C3233556486833994135056622519875/shoes_new_logo_v5.png": {
+      "local": "/assets/remote/freight.cargo.site/w/200/i/C3233556486833994135056622519875/shoes_new_logo_v5.png",
+      "bytes": 121026
+    },
+    "https://freight.cargo.site/w/200/i/Q3233556005908929389374902339139/Frame-103.png": {
+      "local": "/assets/remote/freight.cargo.site/w/200/i/Q3233556005908929389374902339139/Frame-103.png",
+      "bytes": 18835
+    },
+    "https://freight.cargo.site/w/400/i/D3233556079659012196065689699907/Frame-91.png": {
+      "local": "/assets/remote/freight.cargo.site/w/400/i/D3233556079659012196065689699907/Frame-91.png",
+      "bytes": 194842
+    },
+    "https://freight.cargo.site/w/250/i/B3233592936327458444044656674371/Free-Apple-MacBook-Pro-PSD-Mockup.png": {
+      "local": "/assets/remote/freight.cargo.site/w/250/i/B3233592936327458444044656674371/Free-Apple-MacBook-Pro-PSD-Mockup.png",
+      "bytes": 98133
+    },
+    "https://freight.cargo.site/w/150/i/U3233620499710707797888615024195/ugg-boot-no-logo.png": {
+      "local": "/assets/remote/freight.cargo.site/w/150/i/U3233620499710707797888615024195/ugg-boot-no-logo.png",
+      "bytes": 77236
+    },
+    "https://freight.cargo.site/w/1500/i/K3254411482787530010276535699011/wine-hero-1980.png": {
+      "local": "/assets/remote/freight.cargo.site/w/1500/i/K3254411482787530010276535699011/wine-hero-1980.png",
+      "bytes": 2298263
+    },
+    "https://freight.cargo.site/w/1500/i/R3256049492049150212270134101571/19201080-mobile-wine-scrollthrough.avif": {
+      "local": "/assets/remote/freight.cargo.site/w/1500/i/R3256049492049150212270134101571/19201080-mobile-wine-scrollthrough.avif",
+      "bytes": 41118
+    },
+    "https://freight.cargo.site/m/I3256049479025748896231190660675/19201080-mobile-wine-scrollthrough.mp4": {
+      "local": "/assets/remote/freight.cargo.site/m/I3256049479025748896231190660675/19201080-mobile-wine-scrollthrough.mp4",
+      "bytes": 18478262
+    },
+    "https://freight.cargo.site/w/1500/i/K3256083046750407266239361812035/Slide-16_9---26.png": {
+      "local": "/assets/remote/freight.cargo.site/w/1500/i/K3256083046750407266239361812035/Slide-16_9---26.png",
+      "bytes": 177699
+    },
+    "https://freight.cargo.site/w/750/i/P3254513069320738578030347388483/William-Tada.gif": {
+      "local": "/assets/remote/freight.cargo.site/w/750/i/P3254513069320738578030347388483/William-Tada.gif",
+      "bytes": 441642
+    },
+    "https://freight.cargo.site/w/750/i/X3254586252627333604091734754883/-2026-11-29-4.31.10.png": {
+      "local": "/assets/remote/freight.cargo.site/w/750/i/X3254586252627333604091734754883/-2026-11-29-4.31.10.png",
+      "bytes": 77471
+    },
+    "https://freight.cargo.site/w/1500/i/U3254565460176836737559825712707/Slide-16_9---27.png": {
+      "local": "/assets/remote/freight.cargo.site/w/1500/i/U3254565460176836737559825712707/Slide-16_9---27.png",
+      "bytes": 490756
+    },
+    "https://freight.cargo.site/w/1500/i/M3254534227404149729559279011395/522A9858.jpg": {
+      "local": "/assets/remote/freight.cargo.site/w/1500/i/M3254534227404149729559279011395/522A9858.jpg",
+      "bytes": 557501
+    },
+    "https://freight.cargo.site/w/1500/i/G3254570021779945004826297075267/Slide-16_9---28.png": {
+      "local": "/assets/remote/freight.cargo.site/w/1500/i/G3254570021779945004826297075267/Slide-16_9---28.png",
+      "bytes": 350617
+    },
+    "https://freight.cargo.site/w/500/i/M3254598665939482893239175054915/Personal-Portfolio-Redesign--Flow-1512px-10fps.gif": {
+      "local": "/assets/remote/freight.cargo.site/w/500/i/M3254598665939482893239175054915/Personal-Portfolio-Redesign--Flow-1512px-10fps.gif",
+      "bytes": 47266
+    },
+    "https://freight.cargo.site/w/500/i/C3254614552330819404126155408963/art2.png": {
+      "local": "/assets/remote/freight.cargo.site/w/500/i/C3254614552330819404126155408963/art2.png",
+      "bytes": 124613
+    },
+    "https://freight.cargo.site/w/500/q/85/i/K3254623065337188724420840228419/Label.webp": {
+      "local": "/assets/remote/freight.cargo.site/w/500/q/85/i/K3254623065337188724420840228419/Label.webp",
+      "bytes": 14164
+    },
+    "https://freight.cargo.site/w/1500/i/K3256089922921834694064403088963/Slide-16_9---29.png": {
+      "local": "/assets/remote/freight.cargo.site/w/1500/i/K3256089922921834694064403088963/Slide-16_9---29.png",
+      "bytes": 365485
+    },
+    "https://freight.cargo.site/w/1500/i/P3256091095673589180149147076163/522A9823.jpg": {
+      "local": "/assets/remote/freight.cargo.site/w/1500/i/P3256091095673589180149147076163/522A9823.jpg",
+      "bytes": 618710
+    },
+    "https://freight.cargo.site/w/1500/i/Y3256066212583806992229328979523/Slide-16_9---30.png": {
+      "local": "/assets/remote/freight.cargo.site/w/1500/i/Y3256066212583806992229328979523/Slide-16_9---30.png",
+      "bytes": 128234
+    },
+    "https://freight.cargo.site/w/400/i/K3254411482787530010276535699011/wine-hero-1980.png": {
+      "local": "/assets/remote/freight.cargo.site/w/400/i/K3254411482787530010276535699011/wine-hero-1980.png",
+      "bytes": 188124
+    },
+    "https://freight.cargo.site/w/400/i/R3256049492049150212270134101571/19201080-mobile-wine-scrollthrough.avif": {
+      "local": "/assets/remote/freight.cargo.site/w/400/i/R3256049492049150212270134101571/19201080-mobile-wine-scrollthrough.avif",
+      "bytes": 6488
+    },
+    "https://freight.cargo.site/w/400/i/K3256083046750407266239361812035/Slide-16_9---26.png": {
+      "local": "/assets/remote/freight.cargo.site/w/400/i/K3256083046750407266239361812035/Slide-16_9---26.png",
+      "bytes": 19724
+    },
+    "https://freight.cargo.site/w/200/i/P3254513069320738578030347388483/William-Tada.gif": {
+      "local": "/assets/remote/freight.cargo.site/w/200/i/P3254513069320738578030347388483/William-Tada.gif",
+      "bytes": 441642
+    },
+    "https://freight.cargo.site/w/200/i/X3254586252627333604091734754883/-2026-11-29-4.31.10.png": {
+      "local": "/assets/remote/freight.cargo.site/w/200/i/X3254586252627333604091734754883/-2026-11-29-4.31.10.png",
+      "bytes": 12499
+    },
+    "https://freight.cargo.site/w/400/i/U3254565460176836737559825712707/Slide-16_9---27.png": {
+      "local": "/assets/remote/freight.cargo.site/w/400/i/U3254565460176836737559825712707/Slide-16_9---27.png",
+      "bytes": 54033
+    },
+    "https://freight.cargo.site/w/400/i/M3254534227404149729559279011395/522A9858.jpg": {
+      "local": "/assets/remote/freight.cargo.site/w/400/i/M3254534227404149729559279011395/522A9858.jpg",
+      "bytes": 127372
+    },
+    "https://freight.cargo.site/w/400/i/G3254570021779945004826297075267/Slide-16_9---28.png": {
+      "local": "/assets/remote/freight.cargo.site/w/400/i/G3254570021779945004826297075267/Slide-16_9---28.png",
+      "bytes": 45024
+    },
+    "https://freight.cargo.site/w/150/i/M3254598665939482893239175054915/Personal-Portfolio-Redesign--Flow-1512px-10fps.gif": {
+      "local": "/assets/remote/freight.cargo.site/w/150/i/M3254598665939482893239175054915/Personal-Portfolio-Redesign--Flow-1512px-10fps.gif",
+      "bytes": 47266
+    },
+    "https://freight.cargo.site/w/150/i/C3254614552330819404126155408963/art2.png": {
+      "local": "/assets/remote/freight.cargo.site/w/150/i/C3254614552330819404126155408963/art2.png",
+      "bytes": 19602
+    },
+    "https://freight.cargo.site/w/150/q/85/i/K3254623065337188724420840228419/Label.webp": {
+      "local": "/assets/remote/freight.cargo.site/w/150/q/85/i/K3254623065337188724420840228419/Label.webp",
+      "bytes": 2566
+    },
+    "https://freight.cargo.site/w/400/i/K3256089922921834694064403088963/Slide-16_9---29.png": {
+      "local": "/assets/remote/freight.cargo.site/w/400/i/K3256089922921834694064403088963/Slide-16_9---29.png",
+      "bytes": 43592
+    },
+    "https://freight.cargo.site/w/400/i/P3256091095673589180149147076163/522A9823.jpg": {
+      "local": "/assets/remote/freight.cargo.site/w/400/i/P3256091095673589180149147076163/522A9823.jpg",
+      "bytes": 114548
+    },
+    "https://freight.cargo.site/w/400/i/Y3256066212583806992229328979523/Slide-16_9---30.png": {
+      "local": "/assets/remote/freight.cargo.site/w/400/i/Y3256066212583806992229328979523/Slide-16_9---30.png",
+      "bytes": 12387
+    },
+    "https://freight.cargo.site/w/700/i/F2571078205893634741301579843139/ezgif.com-animated-gif-maker-1.gif": {
+      "local": "/assets/remote/freight.cargo.site/w/700/i/F2571078205893634741301579843139/ezgif.com-animated-gif-maker-1.gif",
+      "bytes": 517530
+    },
+    "https://freight.cargo.site/w/1920/i/K2848086087598479218570609002051/Frame-294.png": {
+      "local": "/assets/remote/freight.cargo.site/w/1920/i/K2848086087598479218570609002051/Frame-294.png",
+      "bytes": 4967879
+    },
+    "https://freight.cargo.site/w/1500/i/G2848086919435956478429129573955/LINE_ALBUM_SATO-Photo-shop-_251115_6.png": {
+      "local": "/assets/remote/freight.cargo.site/w/1500/i/G2848086919435956478429129573955/LINE_ALBUM_SATO-Photo-shop-_251115_6.png",
+      "bytes": 4112484
+    },
+    "https://freight.cargo.site/w/1920/i/Z2848092526471391635037019670083/RM-Stickers.png": {
+      "local": "/assets/remote/freight.cargo.site/w/1920/i/Z2848092526471391635037019670083/RM-Stickers.png",
+      "bytes": 773521
+    },
+    "https://freight.cargo.site/w/1920/i/F2849218473781754842452139935299/sticker-truck.png": {
+      "local": "/assets/remote/freight.cargo.site/w/1920/i/F2849218473781754842452139935299/sticker-truck.png",
+      "bytes": 2919482
+    },
+    "https://freight.cargo.site/w/1920/i/W2849223051470423941993340307011/Slide-16_9---41.png": {
+      "local": "/assets/remote/freight.cargo.site/w/1920/i/W2849223051470423941993340307011/Slide-16_9---41.png",
+      "bytes": 4495550
+    },
+    "https://freight.cargo.site/w/1920/i/G2849228755111457812618152216131/instagram-posts.png": {
+      "local": "/assets/remote/freight.cargo.site/w/1920/i/G2849228755111457812618152216131/instagram-posts.png",
+      "bytes": 1184710
+    },
+    "https://freight.cargo.site/w/1500/i/P2849231639167660016737999619651/LINE_ALBUM_SATO-Photo-shop-_251115_51.png": {
+      "local": "/assets/remote/freight.cargo.site/w/1500/i/P2849231639167660016737999619651/LINE_ALBUM_SATO-Photo-shop-_251115_51.png",
+      "bytes": 3565210
+    },
+    "https://freight.cargo.site/w/1500/i/O2849231697274903848923087210051/LINE_ALBUM_SATO-Photo-shop-_251115_37.png": {
+      "local": "/assets/remote/freight.cargo.site/w/1500/i/O2849231697274903848923087210051/LINE_ALBUM_SATO-Photo-shop-_251115_37.png",
+      "bytes": 1889558
+    },
+    "https://freight.cargo.site/w/1500/i/P2849231812954435935155685393987/LINE_ALBUM_SATO-Photo-shop-_251115_40.png": {
+      "local": "/assets/remote/freight.cargo.site/w/1500/i/P2849231812954435935155685393987/LINE_ALBUM_SATO-Photo-shop-_251115_40.png",
+      "bytes": 3497749
+    },
+    "https://freight.cargo.site/w/940/i/D2849231849884817570722207729219/image-1.png": {
+      "local": "/assets/remote/freight.cargo.site/w/940/i/D2849231849884817570722207729219/image-1.png",
+      "bytes": 935045
+    },
+    "https://freight.cargo.site/w/1500/i/U2849233893396679312192626198083/20251115-LINE_ALBUM_SATO-Photo-shop-_251115_22.png": {
+      "local": "/assets/remote/freight.cargo.site/w/1500/i/U2849233893396679312192626198083/20251115-LINE_ALBUM_SATO-Photo-shop-_251115_22.png",
+      "bytes": 3809300
+    },
+    "https://freight.cargo.site/w/1500/i/U2849233972422530923964345321027/20251115-LINE_ALBUM_SATO-Photo-shop-_251115_7.png": {
+      "local": "/assets/remote/freight.cargo.site/w/1500/i/U2849233972422530923964345321027/20251115-LINE_ALBUM_SATO-Photo-shop-_251115_7.png",
+      "bytes": 3635256
+    },
+    "https://freight.cargo.site/w/1920/i/P2411003243599348822796199495235/684638f6da1fcf9042e2c25f_ezgif.com-animated-gif-maker.gif": {
+      "local": "/assets/remote/freight.cargo.site/w/1920/i/P2411003243599348822796199495235/684638f6da1fcf9042e2c25f_ezgif.com-animated-gif-maker.gif",
+      "bytes": 3434556
+    },
+    "https://freight.cargo.site/w/1500/i/G2570930770605220266963351340611/shimkus_madison_final_PDF-34-1.png": {
+      "local": "/assets/remote/freight.cargo.site/w/1500/i/G2570930770605220266963351340611/shimkus_madison_final_PDF-34-1.png",
+      "bytes": 2820024
+    },
+    "https://freight.cargo.site/w/1500/i/O2570931056123925039839791253059/figma_rough_draft_tesst-13-1.png": {
+      "local": "/assets/remote/freight.cargo.site/w/1500/i/O2570931056123925039839791253059/figma_rough_draft_tesst-13-1.png",
+      "bytes": 2143661
+    },
+    "https://freight.cargo.site/w/1500/i/M2570928669096795157750102591043/Screenshot-2025-09-26-at-6.53.15PM.png": {
+      "local": "/assets/remote/freight.cargo.site/w/1500/i/M2570928669096795157750102591043/Screenshot-2025-09-26-at-6.53.15PM.png",
+      "bytes": 849836
+    },
+    "https://freight.cargo.site/w/1500/i/J2570929449228048779000749983299/Screenshot-2025-09-26-at-6.53.42PM.png": {
+      "local": "/assets/remote/freight.cargo.site/w/1500/i/J2570929449228048779000749983299/Screenshot-2025-09-26-at-6.53.42PM.png",
+      "bytes": 1288395
+    },
+    "https://freight.cargo.site/w/1500/i/I2570932404359555899123499763267/Screenshot-2025-09-26-at-7.01.55PM.png": {
+      "local": "/assets/remote/freight.cargo.site/w/1500/i/I2570932404359555899123499763267/Screenshot-2025-09-26-at-7.01.55PM.png",
+      "bytes": 795377
+    },
+    "https://freight.cargo.site/w/1500/i/T2570932837747361166855705429571/Screenshot-2025-09-26-at-6.54.11PM.png": {
+      "local": "/assets/remote/freight.cargo.site/w/1500/i/T2570932837747361166855705429571/Screenshot-2025-09-26-at-6.54.11PM.png",
+      "bytes": 865208
+    },
+    "https://freight.cargo.site/w/1000/i/C2570937483227814737279507990083/Screenshot-2025-09-26-at-7.05.18PM.png": {
+      "local": "/assets/remote/freight.cargo.site/w/1000/i/C2570937483227814737279507990083/Screenshot-2025-09-26-at-7.05.18PM.png",
+      "bytes": 184874
+    },
+    "https://freight.cargo.site/w/1500/i/P2570939094569356319882551199299/Screenshot-2025-09-26-at-7.04.52PM.png": {
+      "local": "/assets/remote/freight.cargo.site/w/1500/i/P2570939094569356319882551199299/Screenshot-2025-09-26-at-7.04.52PM.png",
+      "bytes": 288480
+    },
+    "https://freight.cargo.site/w/520/i/T3253004941887040910208398493251/madison-gif-2.webp": {
+      "local": "/assets/remote/freight.cargo.site/w/520/i/T3253004941887040910208398493251/madison-gif-2.webp",
+      "bytes": 80430
+    },
+    "https://freight.cargo.site/w/2000/i/U2820511427965153580405613626947/532111.png": {
+      "local": "/assets/remote/freight.cargo.site/w/2000/i/U2820511427965153580405613626947/532111.png",
+      "bytes": 3923546
+    },
+    "https://freight.cargo.site/w/1500/i/J2821441270946088465592161109571/ee.png": {
+      "local": "/assets/remote/freight.cargo.site/w/1500/i/J2821441270946088465592161109571/ee.png",
+      "bytes": 1736807
+    },
+    "https://freight.cargo.site/w/1500/i/V2821448358609436698497211663939/s-1.png": {
+      "local": "/assets/remote/freight.cargo.site/w/1500/i/V2821448358609436698497211663939/s-1.png",
+      "bytes": 1990853
+    },
+    "https://freight.cargo.site/w/400/i/K2821369317317900137083194017347/User-04b.png": {
+      "local": "/assets/remote/freight.cargo.site/w/400/i/K2821369317317900137083194017347/User-04b.png",
+      "bytes": 29189
+    },
+    "https://freight.cargo.site/w/400/i/O2821369626928052670224308340291/User-01c.png": {
+      "local": "/assets/remote/freight.cargo.site/w/400/i/O2821369626928052670224308340291/User-01c.png",
+      "bytes": 34016
+    },
+    "https://freight.cargo.site/w/442/i/N2822158424535826725913887999555/jellybean.png": {
+      "local": "/assets/remote/freight.cargo.site/w/442/i/N2822158424535826725913887999555/jellybean.png",
+      "bytes": 17494
+    },
+    "https://freight.cargo.site/w/294/i/W2822160299758042282932067075651/thumbs-up.png": {
+      "local": "/assets/remote/freight.cargo.site/w/294/i/W2822160299758042282932067075651/thumbs-up.png",
+      "bytes": 13152
+    },
+    "https://freight.cargo.site/w/221/i/U2822161074908675004281135531587/woo.png": {
+      "local": "/assets/remote/freight.cargo.site/w/221/i/U2822161074908675004281135531587/woo.png",
+      "bytes": 9031
+    },
+    "https://freight.cargo.site/w/304/i/D2822161143973284816249696781891/book.png": {
+      "local": "/assets/remote/freight.cargo.site/w/304/i/D2822161143973284816249696781891/book.png",
+      "bytes": 13349
+    },
+    "https://freight.cargo.site/w/2000/i/N2823709888093720020342228092483/Positioning-Matrices.png": {
+      "local": "/assets/remote/freight.cargo.site/w/2000/i/N2823709888093720020342228092483/Positioning-Matrices.png",
+      "bytes": 237731
+    },
+    "https://freight.cargo.site/w/2000/i/F2821403631766758610854014584387/Interaction-Model.png": {
+      "local": "/assets/remote/freight.cargo.site/w/2000/i/F2821403631766758610854014584387/Interaction-Model.png",
+      "bytes": 626759
+    },
+    "https://freight.cargo.site/w/1500/i/D2821421936231095279883858970179/Frame-2087328508.png": {
+      "local": "/assets/remote/freight.cargo.site/w/1500/i/D2821421936231095279883858970179/Frame-2087328508.png",
+      "bytes": 464180
+    },
+    "https://freight.cargo.site/w/2000/i/Y2821413028685763711089284187715/Stickers.png": {
+      "local": "/assets/remote/freight.cargo.site/w/2000/i/Y2821413028685763711089284187715/Stickers.png",
+      "bytes": 357233
+    },
+    "https://freight.cargo.site/w/1750/i/M2821416244248403663843483682371/Frame-2087328491.png": {
+      "local": "/assets/remote/freight.cargo.site/w/1750/i/M2821416244248403663843483682371/Frame-2087328491.png",
+      "bytes": 665310
+    },
+    "https://freight.cargo.site/w/2000/i/N2821427540407285105066768565827/Mood.png": {
+      "local": "/assets/remote/freight.cargo.site/w/2000/i/N2821427540407285105066768565827/Mood.png",
+      "bytes": 153544
+    },
+    "https://freight.cargo.site/w/2000/i/K2304817267328821449520241149507/Hello-ezgif.com-webp-to-png-converter.png": {
+      "local": "/assets/remote/freight.cargo.site/w/2000/i/K2304817267328821449520241149507/Hello-ezgif.com-webp-to-png-converter.png",
+      "bytes": 3456988
+    },
+    "https://freight.cargo.site/w/1920/i/J2572134263434430074979786917443/stickers.png": {
+      "local": "/assets/remote/freight.cargo.site/w/1920/i/J2572134263434430074979786917443/stickers.png",
+      "bytes": 179755
+    },
+    "https://freight.cargo.site/w/1552/i/I2222057165590324283285960885827/IMG_2287.png": {
+      "local": "/assets/remote/freight.cargo.site/w/1552/i/I2222057165590324283285960885827/IMG_2287.png",
+      "bytes": 600500
+    },
+    "https://freight.cargo.site/w/1000/i/W3252911785276066354761451144771/HT53AiJbYAA6ae2.jpeg": {
+      "local": "/assets/remote/freight.cargo.site/w/1000/i/W3252911785276066354761451144771/HT53AiJbYAA6ae2.jpeg",
+      "bytes": 130011
+    },
+    "https://freight.cargo.site/w/1470/i/Y3252914684845980324871031457347/art3.jpeg": {
+      "local": "/assets/remote/freight.cargo.site/w/1470/i/Y3252914684845980324871031457347/art3.jpeg",
+      "bytes": 355081
+    },
+    "https://freight.cargo.site/w/750/i/E2572143114237576873043780929091/ffff.png": {
+      "local": "/assets/remote/freight.cargo.site/w/750/i/E2572143114237576873043780929091/ffff.png",
+      "bytes": 128087
+    },
+    "https://freight.cargo.site/w/750/i/U2967290403878087055302948259395/Fruits-Play.png": {
+      "local": "/assets/remote/freight.cargo.site/w/750/i/U2967290403878087055302948259395/Fruits-Play.png",
+      "bytes": 610751
+    },
+    "https://freight.cargo.site/w/2000/i/D3252914505801882345446123472451/art2.jpeg": {
+      "local": "/assets/remote/freight.cargo.site/w/2000/i/D3252914505801882345446123472451/art2.jpeg",
+      "bytes": 598312
+    },
+    "https://freight.cargo.site/w/1000/i/Y3256156688772187173236169213507/art4.jpeg": {
+      "local": "/assets/remote/freight.cargo.site/w/1000/i/Y3256156688772187173236169213507/art4.jpeg",
+      "bytes": 560593
+    },
+    "https://freight.cargo.site/w/1000/i/F2222057165534984051064832230979/IMG_1447.png": {
+      "local": "/assets/remote/freight.cargo.site/w/1000/i/F2222057165534984051064832230979/IMG_1447.png",
+      "bytes": 1674434
+    },
+    "https://freight.cargo.site/w/1000/i/H3256159671057301569859378972227/Frame-319.png": {
+      "local": "/assets/remote/freight.cargo.site/w/1000/i/H3256159671057301569859378972227/Frame-319.png",
+      "bytes": 957062
+    },
+    "https://freight.cargo.site/w/750/i/I3252924941659960421077049640515/Poster-UWMLC.png": {
+      "local": "/assets/remote/freight.cargo.site/w/750/i/I3252924941659960421077049640515/Poster-UWMLC.png",
+      "bytes": 309559
+    },
+    "https://freight.cargo.site/w/1000/i/A3252917055750655886538572006979/HV07-dJbUAAPxDV.jpeg": {
+      "local": "/assets/remote/freight.cargo.site/w/1000/i/A3252917055750655886538572006979/HV07-dJbUAAPxDV.jpeg",
+      "bytes": 221410
+    },
+    "https://freight.cargo.site/w/1000/i/K3225948367288273261674998498883/ezgif.com-gif-maker.gif": {
+      "local": "/assets/remote/freight.cargo.site/w/1000/i/K3225948367288273261674998498883/ezgif.com-gif-maker.gif",
+      "bytes": 88101
+    },
+    "https://freight.cargo.site/w/1000/i/C3225961271007113750390868510275/image-40.png": {
+      "local": "/assets/remote/freight.cargo.site/w/1000/i/C3225961271007113750390868510275/image-40.png",
+      "bytes": 2577179
+    },
+    "https://freight.cargo.site/w/1000/i/J3233524228791271510279197001283/Instagram-post---32.png": {
+      "local": "/assets/remote/freight.cargo.site/w/1000/i/J3233524228791271510279197001283/Instagram-post---32.png",
+      "bytes": 333807
+    },
+    "https://freight.cargo.site/w/1000/i/C3233556486833994135056622519875/shoes_new_logo_v5.png": {
+      "local": "/assets/remote/freight.cargo.site/w/1000/i/C3233556486833994135056622519875/shoes_new_logo_v5.png",
+      "bytes": 2783238
+    },
+    "https://freight.cargo.site/w/2000/i/D3233556079659012196065689699907/Frame-91.png": {
+      "local": "/assets/remote/freight.cargo.site/w/2000/i/D3233556079659012196065689699907/Frame-91.png",
+      "bytes": 3617400
+    },
+    "https://freight.cargo.site/w/1500/i/B3233592936327458444044656674371/Free-Apple-MacBook-Pro-PSD-Mockup.png": {
+      "local": "/assets/remote/freight.cargo.site/w/1500/i/B3233592936327458444044656674371/Free-Apple-MacBook-Pro-PSD-Mockup.png",
+      "bytes": 2455757
+    },
+    "https://freight.cargo.site/w/1000/i/U3233620499710707797888615024195/ugg-boot-no-logo.png": {
+      "local": "/assets/remote/freight.cargo.site/w/1000/i/U3233620499710707797888615024195/ugg-boot-no-logo.png",
+      "bytes": 2871417
+    },
+    "https://freight.cargo.site/w/2000/i/K3254411482787530010276535699011/wine-hero-1980.png": {
+      "local": "/assets/remote/freight.cargo.site/w/2000/i/K3254411482787530010276535699011/wine-hero-1980.png",
+      "bytes": 4012336
+    },
+    "https://freight.cargo.site/w/2000/i/K3256083046750407266239361812035/Slide-16_9---26.png": {
+      "local": "/assets/remote/freight.cargo.site/w/2000/i/K3256083046750407266239361812035/Slide-16_9---26.png",
+      "bytes": 343517
+    },
+    "https://freight.cargo.site/w/1000/i/P3254513069320738578030347388483/William-Tada.gif": {
+      "local": "/assets/remote/freight.cargo.site/w/1000/i/P3254513069320738578030347388483/William-Tada.gif",
+      "bytes": 441642
+    },
+    "https://freight.cargo.site/w/1000/i/X3254586252627333604091734754883/-2026-11-29-4.31.10.png": {
+      "local": "/assets/remote/freight.cargo.site/w/1000/i/X3254586252627333604091734754883/-2026-11-29-4.31.10.png",
+      "bytes": 126747
+    },
+    "https://freight.cargo.site/w/2000/i/U3254565460176836737559825712707/Slide-16_9---27.png": {
+      "local": "/assets/remote/freight.cargo.site/w/2000/i/U3254565460176836737559825712707/Slide-16_9---27.png",
+      "bytes": 825037
+    },
+    "https://freight.cargo.site/w/2000/i/G3254570021779945004826297075267/Slide-16_9---28.png": {
+      "local": "/assets/remote/freight.cargo.site/w/2000/i/G3254570021779945004826297075267/Slide-16_9---28.png",
+      "bytes": 550844
+    },
+    "https://freight.cargo.site/w/512/i/M3254598665939482893239175054915/Personal-Portfolio-Redesign--Flow-1512px-10fps.gif": {
+      "local": "/assets/remote/freight.cargo.site/w/512/i/M3254598665939482893239175054915/Personal-Portfolio-Redesign--Flow-1512px-10fps.gif",
+      "bytes": 47266
+    },
+    "https://freight.cargo.site/w/1000/i/C3254614552330819404126155408963/art2.png": {
+      "local": "/assets/remote/freight.cargo.site/w/1000/i/C3254614552330819404126155408963/art2.png",
+      "bytes": 363351
+    },
+    "https://freight.cargo.site/w/1024/i/K3254623065337188724420840228419/Label.webp": {
+      "local": "/assets/remote/freight.cargo.site/w/1024/i/K3254623065337188724420840228419/Label.webp",
+      "bytes": 56802
+    },
+    "https://freight.cargo.site/w/2000/i/K3256089922921834694064403088963/Slide-16_9---29.png": {
+      "local": "/assets/remote/freight.cargo.site/w/2000/i/K3256089922921834694064403088963/Slide-16_9---29.png",
+      "bytes": 604643
+    },
+    "https://freight.cargo.site/w/2000/i/Y3256066212583806992229328979523/Slide-16_9---30.png": {
+      "local": "/assets/remote/freight.cargo.site/w/2000/i/Y3256066212583806992229328979523/Slide-16_9---30.png",
+      "bytes": 337580
+    }
+  },
+  "failures": [],
+  "remainingRemoteHosts": {
+    "cargo.site": 8,
+    "shimkusdesign.com": 8,
+    "www.webtype.com": 8,
+    "type.cargo.site": 296,
+    "abcdinamo.com": 16,
+    "creativecommons.org": 8,
+    "www.linkedin.com": 34,
+    "github.com": 1,
+    "www.instagram.com": 2,
+    "online.fliphtml5.com": 2,
+    "winefolly.com": 2
+  }
+}

@@ -2,6 +2,7 @@
 // DOM, merges the two captures and writes static pages to site/.
 //   node tools/capture.mjs                 all routes (auto-discovered)
 //   node tools/capture.mjs --route /about  one route
+//   node tools/capture.mjs --from-snapshots rebuild pages from snapshots/ (no Cargo access)
 import fs from 'node:fs';
 import path from 'node:path';
 import {
@@ -12,6 +13,7 @@ import { mergeCaptures } from './lib/merge.mjs';
 
 const args = process.argv.slice(2);
 const only = args.includes('--route') ? normalizeRoute(args[args.indexOf('--route') + 1]) : null;
+const fromSnapshots = args.includes('--from-snapshots');
 
 const serializer = loadSerializer();
 const portfolioConfig = readJSON(path.join(SITE, 'assets', 'portfolio', 'config.json'), {});
@@ -33,7 +35,7 @@ async function capture(browser, route, vpName) {
   return snap;
 }
 
-const browser = await launch();
+const browser = fromSnapshots ? null : await launch();
 const queue = only ? [only] : [...config.startRoutes, ...config.extraRoutes].map(normalizeRoute);
 const exclude = new Set(config.excludeRoutes.map(normalizeRoute));
 const seen = new Set();
@@ -45,13 +47,25 @@ while (queue.length) {
   seen.add(route);
   process.stdout.write(`capturing ${route} ... `);
   try {
-    const desktop = await capture(browser, route, 'desktop');
-    const mobile = await capture(browser, route, 'mobile');
     const slugDir = path.join(SNAPSHOTS, route === '/' ? '_home' : route.replace(/^\/|\/$/g, ''));
-    writeJSON(path.join(slugDir, 'desktop.json'), desktop);
-    writeJSON(path.join(slugDir, 'mobile.json'), mobile);
+    let desktop, mobile;
+    if (fromSnapshots) {
+      desktop = readJSON(path.join(slugDir, 'desktop.json'));
+      mobile = readJSON(path.join(slugDir, 'mobile.json'));
+      if (!desktop || !mobile) throw new Error(`no snapshot in ${path.relative(ROOT, slugDir)}`);
+    } else {
+      desktop = await capture(browser, route, 'desktop');
+      mobile = await capture(browser, route, 'mobile');
+      writeJSON(path.join(slugDir, 'desktop.json'), desktop);
+      writeJSON(path.join(slugDir, 'mobile.json'), mobile);
+    }
 
-    const { html, stats } = mergeCaptures(desktop, mobile, portfolioConfig, config.features || []);
+    const merged = mergeCaptures(desktop, mobile, portfolioConfig, config.features || []);
+    const { stats } = merged;
+    // Social previews should link to the site's own domain, as Cargo does for custom domains.
+    const html = config.domain
+      ? merged.html.replace(/(<meta property="og:url" content=")[^"]*/, `$1https://${config.domain}${route}`)
+      : merged.html;
     const outDir = routeToDir(route);
     ensureDir(outDir);
     fs.writeFileSync(path.join(outDir, 'index.html'), html);
@@ -82,18 +96,29 @@ while (queue.length) {
 }
 
 // Cargo's own not-found page becomes 404.html.
-if (!only) {
+if (!only && !fromSnapshots) {
   try {
-    const d = await capture(browser, '/__shimkus-404-probe__/', 'desktop');
-    const m = await capture(browser, '/__shimkus-404-probe__/', 'mobile');
+    const ctx = await newContext(browser, config.viewports.desktop);
+    const page = await ctx.newPage();
+    const res = await page.goto(config.source + '/__not-found-probe__', { waitUntil: 'networkidle', timeout: 90_000 });
+    const body = res ? await res.text() : '';
+    await ctx.close();
+    if (!body.includes('__PRELOADED_STATE__')) {
+      // Cargo answers unknown URLs with a fixed static document; keep it as served.
+      fs.writeFileSync(path.join(SITE, '404.html'), body);
+      manifest.notFoundPage = 'static';
+      throw null;
+    }
+    const d = await capture(browser, '/__not-found-probe__/', 'desktop');
+    const m = await capture(browser, '/__not-found-probe__/', 'mobile');
     fs.writeFileSync(path.join(SITE, '404.html'), mergeCaptures(d, m, portfolioConfig, config.features || []).html);
     manifest.notFoundPage = true;
   } catch (err) {
-    manifest.notFoundPage = `failed: ${err.message}`;
+    if (err) manifest.notFoundPage = `failed: ${err.message}`;
   }
 }
 
-await browser.close();
+if (browser) await browser.close();
 
 const manifestPath = path.join(SITE, '_mirror', 'manifest.json');
 if (only) {
@@ -102,6 +127,11 @@ if (only) {
   prev.capturedAt = manifest.capturedAt;
   writeJSON(manifestPath, prev);
 } else {
+  if (fromSnapshots) {
+    const prev = readJSON(manifestPath, {});
+    manifest.capturedAt = prev.capturedAt;
+    manifest.notFoundPage = prev.notFoundPage;
+  }
   writeJSON(manifestPath, manifest);
 }
 const failed = manifest.routes.filter((r) => r.error);
