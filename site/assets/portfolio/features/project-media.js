@@ -46,7 +46,37 @@
     if (bWrap !== b && !bWrap.querySelector('media-item')) bWrap.remove();
   }
 
+  // Images the owner took out: route and the start of the media hash.
+  var REMOVED = [
+    { route: '/download-now-details/', hash: 'P2570939094569356319882551199299' }
+  ];
+
+  function isBlank(n) {
+    return n && ((n.nodeType === 3 && !n.textContent.trim()) || n.nodeName === 'BR' ||
+      (n.nodeType === 1 && !n.textContent.trim() && !n.querySelector('media-item, ' + GALLERY)));
+  }
+
+  // Removes the image, its wrapper, and the line breaks typed above it.
+  function removeImages(bc) {
+    var route = location.pathname.replace(/\/?$/, '/');
+    REMOVED.forEach(function (r) {
+      if (r.route !== route) return;
+      Array.prototype.forEach.call(bc.querySelectorAll('media-item[hash^="' + r.hash + '"]'), function (m) {
+        var host = m;
+        while (host.parentNode !== bc && soleMedia(host.parentNode) === m) host = host.parentNode;
+        var prev = host.previousSibling;
+        host.remove();
+        while (isBlank(prev)) {
+          var p = prev.previousSibling;
+          prev.remove();
+          prev = p;
+        }
+      });
+    });
+  }
+
   function normalize(bc) {
+    removeImages(bc);
     Array.prototype.forEach.call(bc.querySelectorAll(GALLERY), function (g) {
       g.setAttribute('gutter', GUTTER);
       g.setAttribute('mobile-gutter', GUTTER);

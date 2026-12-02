@@ -11,10 +11,11 @@
 }
 
 /* Desktop nav bar: links centered, equal space above and below (Cargo had 0.1rem
-   above and 2.9rem below in a 50px bar). The space is 23% less than in Cargo's bar (5%, then 10% twice);
+   above and 2.9rem below in a 50px bar). The space was cut 23% (5%, then 10% twice), then
+   made 10% larger again, so it is 0.7695 * 1.1 = 84.6% of Cargo's;
    1.32rem is the height of the nav line. */
 .page.pinned-top[id="U2953754916"] {
-  height: calc(50px - 0.2305 * (50px - 1.32rem));
+  height: calc(50px - 0.15355 * (50px - 1.32rem));
 }
 
 .page[id="U2953754916"] .page-layout {
