@@ -1,0 +1,88 @@
+name: Mirror from Cargo
+
+# Re-captures the Cargo site, downloads assets, checks and compares, then opens
+# a pull request with the result. Nothing goes live until the PR is merged.
+on:
+  workflow_dispatch:
+    inputs:
+      route:
+        description: 'Capture only this route (e.g. /about). Leave empty for the whole site.'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+
+      - name: Probe Cargo runtime behavior
+        id: probe
+        continue-on-error: true
+        run: npm run probe
+
+      - name: Capture pages
+        run: |
+          if [ -n "${{ inputs.route }}" ]; then
+            node tools/capture.mjs --route "${{ inputs.route }}"
+          else
+            node tools/capture.mjs
+          fi
+
+      - name: Download assets
+        run: npm run localize
+
+      - name: Offline audit
+        id: check
+        continue-on-error: true
+        run: npm run check
+
+      - name: Visual comparison against Cargo
+        id: compare
+        continue-on-error: true
+        run: npm run compare
+
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mirror-reports
+          path: |
+            reports/
+            snapshots/
+          retention-days: 30
+
+      - name: Build PR summary
+        if: always()
+        run: |
+          node -e "
+          const fs=require('fs');
+          const s=fs.existsSync('reports/compare/summary.json')?JSON.parse(fs.readFileSync('reports/compare/summary.json')):null;
+          let out='## Mirror results\n\n';
+          out+='- Probe: ${{ steps.probe.outcome }}\n- Check: ${{ steps.check.outcome }}\n- Compare: ${{ steps.compare.outcome }}\n\n';
+          if(s){out+='**'+s.passed+'/'+s.total+' page/viewport combinations match.**\n\n| Route | Viewport | Result | Pixel diff |\n|---|---|---|---|\n';
+          for(const r of s.results) out+='| '+r.route+' | '+r.viewport+' | '+(r.pass?'PASS':'FAIL')+' | '+(r.diffPercent??'-')+'% |\n';}
+          out+='\nFull visual report: download the mirror-reports artifact from this workflow run and open reports/compare/index.html.\n';
+          fs.writeFileSync('pr-body.md',out);"
+
+      - name: Open pull request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: mirror/update
+          title: 'Mirror update from Cargo'
+          commit-message: 'Mirror update from Cargo'
+          body-path: pr-body.md
+          add-paths: |
+            site/**
+          delete-branch: true

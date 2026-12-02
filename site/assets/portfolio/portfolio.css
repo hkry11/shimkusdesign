@@ -1,0 +1,5 @@
+/* Shows the desktop or mobile version of a page section, matching Cargo. */
+body:not(.mobile) [data-cargo-screen="mobile"],
+body.mobile [data-cargo-screen="desktop"] {
+  display: none !important;
+}

@@ -1,0 +1,78 @@
+{
+  "source": "https://madisonshimkus.cargo.site",
+  "domain": "shimkusdesign.com",
+  "startRoutes": [
+    "/",
+    "/about",
+    "/playground"
+  ],
+  "extraRoutes": [],
+  "excludeRoutes": [],
+  "viewports": {
+    "desktop": {
+      "width": 1440,
+      "height": 900,
+      "isMobile": false
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "isMobile": true
+    }
+  },
+  "compareViewports": [
+    {
+      "name": "desktop-1440",
+      "width": 1440,
+      "height": 900,
+      "isMobile": false
+    },
+    {
+      "name": "laptop-1024",
+      "width": 1024,
+      "height": 768,
+      "isMobile": false
+    },
+    {
+      "name": "tablet-768",
+      "width": 768,
+      "height": 1024,
+      "isMobile": true
+    },
+    {
+      "name": "mobile-390",
+      "width": 390,
+      "height": 844,
+      "isMobile": true
+    }
+  ],
+  "settleMs": 2500,
+  "compareThresholdPercent": 0.5,
+  "assets": {
+    "localizeHosts": [
+      "freight.cargo.site",
+      "build.cargo.site",
+      "cdn.jsdelivr.net"
+    ],
+    "fonts": {
+      "mode": "remote",
+      "note": "Cargo fonts (Marist, Diatype, Favorit, etc.) are served from type.cargo.site under Cargo's license. 'remote' keeps them loading from Cargo. Switch to 'self-host' only after licensing the fonts, and put the licensed files in site/assets/fonts/."
+    }
+  },
+  "features": [
+    {
+      "id": "theme-toggle",
+      "enabled": false,
+      "css": "/assets/portfolio/features/theme-toggle.css",
+      "js": "/assets/portfolio/features/theme-toggle.js",
+      "status": "queued (see STATUS.md F-1)"
+    },
+    {
+      "id": "scroll-motion",
+      "enabled": false,
+      "css": "/assets/portfolio/features/scroll-motion.css",
+      "js": "/assets/portfolio/features/scroll-motion.js",
+      "status": "queued (see STATUS.md F-2)"
+    }
+  ]
+}

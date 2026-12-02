@@ -1,0 +1,37 @@
+name: Verify live site
+
+# Compares shimkusdesign.com against the Cargo original after every deploy and
+# weekly. While Cargo is still online this is the 1:1 guarantee.
+on:
+  workflow_run:
+    workflows: ['Deploy site']
+    types: [completed]
+  schedule:
+    - cron: '17 9 * * 1'
+  workflow_dispatch:
+
+jobs:
+  verify:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Wait for Pages to update
+        if: github.event_name == 'workflow_run'
+        run: sleep 60
+      - name: Compare live domain against Cargo
+        run: npm run compare:live
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: live-compare-report
+          path: reports/
+          retention-days: 30
