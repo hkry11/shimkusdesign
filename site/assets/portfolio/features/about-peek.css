@@ -5,8 +5,10 @@ media-item.about-photo {
   --about-peek-left: calc(100% - var(--about-peek-width) * 0.24939);
 }
 
+/* Mobile: the photo gives up width so the drawing fits beside it with the same corner
+   alignment. The drawing is 37% of the photo's width and reaches 37% * (1 - 0.24939)
+   = 27.77% past its right edge, so the photo is 1 / 1.2777 = 78.26% of the column. */
 html.mobile media-item.about-photo {
   --about-peek-width: 37%;
-  /* No room beside a full-width photo: the GIF's right edge on the photo's. */
-  --about-peek-left: calc(100% - var(--about-peek-width));
+  max-width: 78.26% !important;
 }
