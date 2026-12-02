@@ -1,0 +1,328 @@
+{
+  "source": "https://madisonshimkus.cargo.site",
+  "capturedAt": "2026-12-02T01:57:58.391Z",
+  "routes": [
+    {
+      "route": "/",
+      "title": "Madison Shimkus",
+      "status": 200,
+      "merge": {
+        "shared": 0,
+        "variants": 7,
+        "desktopOnly": 1,
+        "mobileOnly": 1
+      },
+      "scripts": [
+        {
+          "action": "made-inert",
+          "src": null,
+          "inline": "!function(){function e(e,o,t){!1===e.prototype.hasOwnProperty(name)&&(e.prototype[o]=t)}e(Node,\"saveable\",!1),e(Node,\"setSaveable\",function(e){return this.savea"
+        },
+        {
+          "action": "made-inert",
+          "src": "https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js",
+          "inline": null
+        },
+        {
+          "action": "removed",
+          "what": "Cargo preloaded state"
+        },
+        {
+          "action": "made-inert",
+          "src": "https://build.cargo.site/frontend/6904c8/index.js",
+          "inline": null
+        }
+      ],
+      "videos": [
+        "https://freight.cargo.site/m/N3252930028847700836476065646147/UGG-Main-Logo-Video.mp4",
+        "https://freight.cargo.site/m/Q3252873705422467323175826064963/Ringo-Matsuri-Logo-Animation.mp4",
+        "https://freight.cargo.site/m/H3255889474402623757310134289987/Moment-MP4.mp4"
+      ],
+      "fonts": [
+        "Marist Variable|normal|350 900"
+      ],
+      "warnings": []
+    },
+    {
+      "route": "/about/",
+      "title": "About — Madison Shimkus",
+      "status": 200,
+      "merge": {
+        "shared": 0,
+        "variants": 2,
+        "desktopOnly": 1,
+        "mobileOnly": 1
+      },
+      "scripts": [
+        {
+          "action": "made-inert",
+          "src": null,
+          "inline": "!function(){function e(e,o,t){!1===e.prototype.hasOwnProperty(name)&&(e.prototype[o]=t)}e(Node,\"saveable\",!1),e(Node,\"setSaveable\",function(e){return this.savea"
+        },
+        {
+          "action": "made-inert",
+          "src": "https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js",
+          "inline": null
+        },
+        {
+          "action": "removed",
+          "what": "Cargo preloaded state"
+        },
+        {
+          "action": "made-inert",
+          "src": "https://build.cargo.site/frontend/6904c8/index.js",
+          "inline": null
+        }
+      ],
+      "videos": [],
+      "fonts": [
+        "Marist Variable|normal|350 900"
+      ],
+      "warnings": []
+    },
+    {
+      "route": "/playground/",
+      "title": "Playground — Madison Shimkus",
+      "status": 200,
+      "merge": {
+        "shared": 0,
+        "variants": 2,
+        "desktopOnly": 1,
+        "mobileOnly": 1
+      },
+      "scripts": [
+        {
+          "action": "made-inert",
+          "src": null,
+          "inline": "!function(){function e(e,o,t){!1===e.prototype.hasOwnProperty(name)&&(e.prototype[o]=t)}e(Node,\"saveable\",!1),e(Node,\"setSaveable\",function(e){return this.savea"
+        },
+        {
+          "action": "made-inert",
+          "src": "https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js",
+          "inline": null
+        },
+        {
+          "action": "removed",
+          "what": "Cargo preloaded state"
+        },
+        {
+          "action": "made-inert",
+          "src": "https://build.cargo.site/frontend/6904c8/index.js",
+          "inline": null
+        }
+      ],
+      "videos": [
+        "https://freight.cargo.site/m/A3254398541603352307856566355523/Sheep-Video.mp4",
+        "https://freight.cargo.site/m/B2247817739004387806657040844355/shimkus_madison_posteranim.mp4",
+        "https://freight.cargo.site/m/V3256166237932171113796368303683/gradientlamp.mp4"
+      ],
+      "fonts": [
+        "Marist Variable|normal|350 900"
+      ],
+      "warnings": []
+    },
+    {
+      "route": "/ugg-details/",
+      "title": "UGG Details — Madison Shimkus",
+      "status": 200,
+      "merge": {
+        "shared": 0,
+        "variants": 2,
+        "desktopOnly": 1,
+        "mobileOnly": 1
+      },
+      "scripts": [
+        {
+          "action": "made-inert",
+          "src": null,
+          "inline": "!function(){function e(e,o,t){!1===e.prototype.hasOwnProperty(name)&&(e.prototype[o]=t)}e(Node,\"saveable\",!1),e(Node,\"setSaveable\",function(e){return this.savea"
+        },
+        {
+          "action": "made-inert",
+          "src": "https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js",
+          "inline": null
+        },
+        {
+          "action": "removed",
+          "what": "Cargo preloaded state"
+        },
+        {
+          "action": "made-inert",
+          "src": "https://build.cargo.site/frontend/6904c8/index.js",
+          "inline": null
+        }
+      ],
+      "videos": [
+        "https://freight.cargo.site/m/P3225956408869651034248382219843/Comp-1.mp4",
+        "https://freight.cargo.site/m/C3225953927708786144018851661379/Comp-1.mp4",
+        "https://freight.cargo.site/m/Q3233528858130824016207141897795/Comp-1_1.mp4",
+        "https://freight.cargo.site/m/K3233527869606702594259689899587/Comp-1_1.mp4",
+        "https://freight.cargo.site/m/S3233818133035412157680792602179/Comp-1.mp4"
+      ],
+      "fonts": [
+        "Marist Variable|normal|350 900"
+      ],
+      "warnings": []
+    },
+    {
+      "route": "/apple-festival-details/",
+      "title": "Apple Festival Details — Madison Shimkus",
+      "status": 200,
+      "merge": {
+        "shared": 0,
+        "variants": 2,
+        "desktopOnly": 1,
+        "mobileOnly": 1
+      },
+      "scripts": [
+        {
+          "action": "made-inert",
+          "src": null,
+          "inline": "!function(){function e(e,o,t){!1===e.prototype.hasOwnProperty(name)&&(e.prototype[o]=t)}e(Node,\"saveable\",!1),e(Node,\"setSaveable\",function(e){return this.savea"
+        },
+        {
+          "action": "made-inert",
+          "src": "https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js",
+          "inline": null
+        },
+        {
+          "action": "removed",
+          "what": "Cargo preloaded state"
+        },
+        {
+          "action": "made-inert",
+          "src": "https://build.cargo.site/frontend/6904c8/index.js",
+          "inline": null
+        }
+      ],
+      "videos": [
+        "https://freight.cargo.site/m/Z3252882179948928505712386213443/Ringo-Matsuri-Logo-Animation.mp4"
+      ],
+      "fonts": [
+        "Marist Variable|normal|350 900"
+      ],
+      "warnings": []
+    },
+    {
+      "route": "/moment-details/",
+      "title": "Moment Details — Madison Shimkus",
+      "status": 200,
+      "merge": {
+        "shared": 0,
+        "variants": 2,
+        "desktopOnly": 1,
+        "mobileOnly": 1
+      },
+      "scripts": [
+        {
+          "action": "made-inert",
+          "src": null,
+          "inline": "!function(){function e(e,o,t){!1===e.prototype.hasOwnProperty(name)&&(e.prototype[o]=t)}e(Node,\"saveable\",!1),e(Node,\"setSaveable\",function(e){return this.savea"
+        },
+        {
+          "action": "made-inert",
+          "src": "https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js",
+          "inline": null
+        },
+        {
+          "action": "removed",
+          "what": "Cargo preloaded state"
+        },
+        {
+          "action": "made-inert",
+          "src": "https://build.cargo.site/frontend/6904c8/index.js",
+          "inline": null
+        }
+      ],
+      "videos": [
+        "https://freight.cargo.site/m/F2821381190859871085415444481603/Moment-MP4.mp4",
+        "https://freight.cargo.site/m/M2821387794240847151223636461123/Screen-Recording-2026-03-02-at-9.27.09PM.mov",
+        "https://freight.cargo.site/m/O2821394408099573850898853758531/Screen-Recording-2026-03-02-at-9.33.21PM.mov",
+        "https://freight.cargo.site/m/O2821400449832533104472327685699/mp4.mempories.mp4"
+      ],
+      "fonts": [
+        "Marist Variable|normal|350 900",
+        "Marist Variable|italic|350 900",
+        "Diatype Variable|normal|200 1000"
+      ],
+      "warnings": []
+    },
+    {
+      "route": "/your-first-bottle-of-wine-details/",
+      "title": "Your First Bottle of Wine Details — Madison Shimkus",
+      "status": 200,
+      "merge": {
+        "shared": 0,
+        "variants": 2,
+        "desktopOnly": 1,
+        "mobileOnly": 1
+      },
+      "scripts": [
+        {
+          "action": "made-inert",
+          "src": null,
+          "inline": "!function(){function e(e,o,t){!1===e.prototype.hasOwnProperty(name)&&(e.prototype[o]=t)}e(Node,\"saveable\",!1),e(Node,\"setSaveable\",function(e){return this.savea"
+        },
+        {
+          "action": "made-inert",
+          "src": "https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js",
+          "inline": null
+        },
+        {
+          "action": "removed",
+          "what": "Cargo preloaded state"
+        },
+        {
+          "action": "made-inert",
+          "src": "https://build.cargo.site/frontend/6904c8/index.js",
+          "inline": null
+        }
+      ],
+      "videos": [
+        "https://freight.cargo.site/m/I3256049479025748896231190660675/19201080-mobile-wine-scrollthrough.mp4"
+      ],
+      "fonts": [
+        "Marist Variable|normal|350 900"
+      ],
+      "warnings": []
+    },
+    {
+      "route": "/download-now-details/",
+      "title": "Download Now Details — Madison Shimkus",
+      "status": 200,
+      "merge": {
+        "shared": 0,
+        "variants": 2,
+        "desktopOnly": 1,
+        "mobileOnly": 1
+      },
+      "scripts": [
+        {
+          "action": "made-inert",
+          "src": null,
+          "inline": "!function(){function e(e,o,t){!1===e.prototype.hasOwnProperty(name)&&(e.prototype[o]=t)}e(Node,\"saveable\",!1),e(Node,\"setSaveable\",function(e){return this.savea"
+        },
+        {
+          "action": "made-inert",
+          "src": "https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js",
+          "inline": null
+        },
+        {
+          "action": "removed",
+          "what": "Cargo preloaded state"
+        },
+        {
+          "action": "made-inert",
+          "src": "https://build.cargo.site/frontend/6904c8/index.js",
+          "inline": null
+        }
+      ],
+      "videos": [],
+      "fonts": [
+        "Marist Variable|normal|350 900"
+      ],
+      "warnings": []
+    }
+  ],
+  "notFoundPage": "failed: page.waitForSelector: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.page') to be visible\u001b[22m\n"
+}

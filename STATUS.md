@@ -25,10 +25,11 @@ Update this file in the same commit as any change to the site or tooling.
 
 ## Phase 1: Repo and first mirror
 
-- [ ] Create GitHub repo `shimkusdesign` and push (see `docs/SETUP.md`, step 1)
-- [ ] Enable Pages with source "GitHub Actions"; allow Actions to create pull requests (SETUP step 2)
+- [x] Create GitHub repo `shimkusdesign` and push (see `docs/SETUP.md`, step 1)
+- [x] Enable Pages with source "GitHub Actions"; allow Actions to create pull requests (SETUP step 2)
+- [!] First capture (run locally): 8 routes captured, but `freight.cargo.site` answers the headless capture browser with 403, so images and videos were saved as Cargo's 1x1 placeholder. Needs a decision on how to capture media (see change log)
 - [ ] Run **Mirror from Cargo** workflow
-- [ ] Review probe results: portfolio runtime matches Cargo at all probed sizes
+- [x] Review probe results: portfolio runtime matches Cargo at all probed sizes (base size and mobile class at 1440x900, 1024x768, 768x1024, 390x844, 844x390; marquee 6.0 px/s per speed unit, not scaled by base size)
 - [ ] Review compare report; merge the mirror PR when it is right
 
 ## Phase 2: Parity (1:1 verification)
@@ -67,6 +68,8 @@ The page list is auto-discovered by following links; add any page Cargo has that
 | B-10 | Page-to-page navigation | Cargo router | [ ] | Copy uses normal page loads. Visible difference: no in-place transition |
 | B-11 | Favicon, page titles, social preview (og/twitter tags) | Cargo head | [ ] | |
 | B-12 | Fonts (Marist, Diatype, Favorit) | type.cargo.site | [!] | See decision D-1 |
+| B-13 | `f-f` body class (Cargo adds it when the visitor is not on macOS or iOS) | Cargo runtime | [ ] | Capture bakes it in; must be applied per visitor |
+| B-14 | Live layout for `column-set`, `gallery-columnized`, `marquee-set` and `bodycopy` (`--fit-height`, `--resize-parent-width`) | Cargo runtime | [ ] | Captures freeze pixel values from 1440 and 390; formulas extracted from Cargo's bundle, `--fit-height` verified on Cargo |
 
 ### Intentionally preserved (inactive on Cargo, kept inactive here)
 
@@ -117,3 +120,4 @@ Add new ideas here with the next ID.
 | Date | Change |
 |---|---|
 | 2026-12-01 | Tooling built and tested: capture, merge, localize, probe, compare, check, serve, portfolio runtime, workflows |
+| 2026-12-02 | Repo settings applied. Probe passes at all sizes. First capture of all 8 routes committed as work in progress: media missing because freight.cargo.site returns 403 to the headless capture browser. Found frozen layout values (B-13, B-14) to port into `portfolio.js` |
