@@ -2,7 +2,7 @@
 // drawing, so it reads on dark pages like the home illustration. Gaps in the drawing up
 // to twice the close radius are filled; the bottom edge counts as open (cut-off figure).
 // Usage: node tools/gif-outline.cjs frames.json out.gif preview-prefix [outlinePx] [closePx]
-// The About peek GIF: outline 6, close 16.
+// The About peek GIF: EDGE=1, outline 6, close 16.
 const fs = require('fs');
 const { PNG } = require('pngjs');
 const [,, inp, out, prev, rArg] = process.argv;
@@ -70,6 +70,10 @@ const processed = frames.map((f, k) => {
   const shrunk = dilate(inv, CLOSE);
   const wall = new Uint8Array(W * H);
   for (let i = 0; i < W * H; i++) wall[i] = ink[i] || !shrunk[i] ? 1 : 0;
+  // EDGE=1: the column of the tip is the edge of whatever the drawing is placed
+  // against, so pockets between that edge and the drawing are filled in.
+  const edgeCol = process.env.EDGE ? ref[0] : -1;
+  if (edgeCol >= 0) for (let y = 0; y < H; y++) wall[y * W + edgeCol] = 1;
   const outside = new Uint8Array(W * H);
   const stack = [];
   const seed = (x, y) => { const i = y * W + x; if (!wall[i] && !outside[i]) { outside[i] = 1; stack.push(i); } };
@@ -80,6 +84,7 @@ const processed = frames.map((f, k) => {
     if (x > 0) seed(x - 1, y); if (x < W - 1) seed(x + 1, y);
     if (y > 0) seed(x, y - 1); if (y < H - 1) seed(x, y + 1);
   }
+  if (edgeCol > 0) for (let y = 0; y < H; y++) { const i = y * W + edgeCol; if (!ink[i] && outside[i - 1]) outside[i] = 1; }
   const ring = dilate(ink, R);
   const idx = new Uint8Array(W * H); // 0 transparent, 1 black, 2 white
   for (let i = 0; i < W * H; i++) idx[i] = ink[i] ? 1 : (outside[i] && !ring[i]) ? 0 : 2;
