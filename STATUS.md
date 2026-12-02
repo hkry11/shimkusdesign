@@ -16,7 +16,7 @@ what "done" means. Move an item to the change log when it is done.
 
 | # | Item | Gate | Done when |
 |---|---|---|---|
-| N-1 | Domain: owner names their registrar, then follow `docs/DNS.md` (DNS records, custom domain in Settings > Pages, verify domain in account settings, enforce HTTPS) | Owner must say which registrar | The domain in `mirror.config.json` serves the site over HTTPS |
+| N-1 | Domain (registered with Cargo): add the GitHub records from `docs/DNS.md` in Cargo's domain DNS settings (or move the domain out of Cargo if Cargo has no DNS editing), set the custom domain in Settings > Pages, verify it in account settings, enforce HTTPS | Owner makes the DNS change at Cargo | The domain in `mirror.config.json` serves the site over HTTPS |
 | N-2 | Run the `Verify live site` workflow and report its result | N-1 | Live compare matches the local results (24/32, rest is D-3) |
 | N-3 | Owner confirms the live site works | N-2 | Owner says so in chat; tick Phase 3's last box |
 | N-4 | F-3 Nav bar changes | N-3. Ask the owner exactly what to change first | Changes live in their own feature files; compare shows no other differences |
@@ -152,3 +152,4 @@ Add new ideas here with the next ID.
 | 2026-12-02 | Media captured (standard Chrome user agent, lazy media restored). Ported Cargo layout (columns, columnized/justify/grid galleries, marquee, bodycopy, pin padding, `f-f`) and quick-view (B-7); B-9 confirmed static. Probe checks all of it on 8 pages x 5 sizes: all match. Element positions match Cargo on 8 pages x 4 sizes. Merge takes mobile-only document styles; Cargo's static 404 saved verbatim; `og:url` points to the domain. Compare: tiled screenshots (Cargo unloads off-screen media) and animated images masked. Quick-view image variants localized (one per image, see D-3); site is about 330 MB |
 | 2026-12-02 | Fonts replaced with self-hosted Marist (D-1); D-3 kept as is. Fresh capture with Cargo's 404. Compare: 24/32 pass, remaining 8 are image resampling at 1024/768 (accepted) |
 | 2026-12-02 | Merged to `main` (Pages deploy). Added the work queue ("Next up"), session notes, and `/status` and `/next` commands in `.claude/commands/`. Queued F-3 nav bar changes |
+| 2026-12-02 | First deploy failed (deploy step could not find the upload in the same job); split upload and deploy into separate jobs, redeployed successfully. Domain is registered with Cargo |
