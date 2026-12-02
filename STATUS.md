@@ -38,17 +38,19 @@ Every item must match Cargo exactly before the domain switch. Verified with `npm
 
 ### Pages (desktop 1440 / laptop 1024 / tablet 768 / mobile 390)
 
+Last `npm run compare` (2026-12-02, Cargo shown with the same Marist fonts, D-1): 24/32 under the 0.5% threshold. Element positions, page heights and text are identical on all 32; the 8 over-threshold results are image resampling at 1024 and 768 (D-3).
+
 | Page | Visual | Text | Links | Notes |
 |---|---|---|---|---|
-| `/` Home | [ ] | [ ] | [ ] | |
-| `/about/` | [ ] | [ ] | [ ] | Contains marquee |
-| `/playground/` | [ ] | [ ] | [ ] | |
-| `/ugg-details/` | [ ] | [ ] | [ ] | |
-| `/apple-festival-details/` | [ ] | [ ] | [ ] | |
-| `/moment-details/` | [ ] | [ ] | [ ] | |
-| `/your-first-bottle-of-wine-details/` | [ ] | [ ] | [ ] | |
-| `/download-now-details/` | [ ] | [ ] | [ ] | |
-| `404.html` | [ ] | [ ] | [ ] | Cargo's not-found page |
+| `/` Home | [x] | [x] | [x] | 0.07 / 0.02 / 0.13 / 0.00 % |
+| `/about/` | [x] | [x] | [x] | 0.00 % at all sizes. Contains marquee |
+| `/playground/` | [~] | [x] | [x] | 0.01 / 0.78 / 1.11 / 0.00 %. Over threshold at 1024 and 768 only from image resampling (D-3, accepted) |
+| `/ugg-details/` | [x] | [x] | [x] | 0.00 / 0.17 / 0.41 / 0.00 % |
+| `/apple-festival-details/` | [~] | [x] | [x] | 0.00 / 0.68 / 1.12 / 0.00 %. 1024 and 768: image resampling (D-3) |
+| `/moment-details/` | [x] | [x] | [x] | 0.00 / 0.34 / 0.50 / 0.00 % |
+| `/your-first-bottle-of-wine-details/` | [~] | [x] | [x] | 0.00 / 0.72 / 1.11 / 0.00 %. 1024 and 768: image resampling (D-3) |
+| `/download-now-details/` | [~] | [x] | [x] | 0.00 / 2.04 / 3.45 / 0.00 %. 1024 and 768: resampling of a dense halftone image (D-3) |
+| `404.html` | [x] | [x] | [x] | Cargo's static not-found document, saved as served |
 
 The page list is auto-discovered by following links; add any page Cargo has that isn't linked to `extraRoutes` in `mirror.config.json`.
 
@@ -123,3 +125,4 @@ Add new ideas here with the next ID.
 | 2026-12-01 | Tooling built and tested: capture, merge, localize, probe, compare, check, serve, portfolio runtime, workflows |
 | 2026-12-02 | Repo settings applied. Probe passes at all sizes. First capture of all 8 routes committed as work in progress: media missing because freight.cargo.site returns 403 to the headless capture browser. Found frozen layout values (B-13, B-14) to port into `portfolio.js` |
 | 2026-12-02 | Media captured (standard Chrome user agent, lazy media restored). Ported Cargo layout (columns, columnized/justify/grid galleries, marquee, bodycopy, pin padding, `f-f`) and quick-view (B-7); B-9 confirmed static. Probe checks all of it on 8 pages x 5 sizes: all match. Element positions match Cargo on 8 pages x 4 sizes. Merge takes mobile-only document styles; Cargo's static 404 saved verbatim; `og:url` points to the domain. Compare: tiled screenshots (Cargo unloads off-screen media) and animated images masked. Quick-view image variants localized (one per image, see D-3); site is about 330 MB |
+| 2026-12-02 | Fonts replaced with self-hosted Marist (D-1); D-3 kept as is. Fresh capture with Cargo's 404. Compare: 24/32 pass, remaining 8 are image resampling at 1024/768 (accepted) |
