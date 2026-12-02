@@ -62,7 +62,8 @@ for (const f of files.filter((f) => f.endsWith('.html'))) {
       if (!fs.existsSync(path.join(SITE, f))) problems.push(`replacement font missing: ${f}`);
     }
   }
-  if (!raw.includes('/assets/portfolio/portfolio.js')) problems.push(`${rel}: portfolio runtime not included`);
+  // Cargo's static not-found page has no Cargo components and needs no runtime.
+  if (raw.includes('class="page') && !raw.includes('/assets/portfolio/portfolio.js')) problems.push(`${rel}: portfolio runtime not included`);
 }
 
 for (const f of files) {

@@ -1,0 +1,63 @@
+@font-face {
+  font-display: block;
+  font-family: "Georgia";
+  src: url("/assets/fonts/Marist-Variable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 1 1000;
+}
+
+@font-face {
+  font-display: block;
+  font-family: "Georgia";
+  src: url("/assets/fonts/Marist-Variable-Italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 1 1000;
+}
+
+@font-face {
+  font-display: block;
+  font-family: "Times";
+  src: url("/assets/fonts/Marist-Variable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 1 1000;
+}
+
+@font-face {
+  font-display: block;
+  font-family: "Times";
+  src: url("/assets/fonts/Marist-Variable-Italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 1 1000;
+}
+
+@font-face {
+  font-display: block;
+  font-family: "Times New Roman";
+  src: url("/assets/fonts/Marist-Variable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 1 1000;
+}
+
+@font-face {
+  font-display: block;
+  font-family: "Times New Roman";
+  src: url("/assets/fonts/Marist-Variable-Italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 1 1000;
+}
+
+@font-face {
+  font-display: block;
+  font-family: "Inter";
+  src: url("/assets/fonts/Marist-Variable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 1 1000;
+}
+
+@font-face {
+  font-display: block;
+  font-family: "Inter";
+  src: url("/assets/fonts/Marist-Variable-Italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 1 1000;
+}

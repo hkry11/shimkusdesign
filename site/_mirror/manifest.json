@@ -1,6 +1,6 @@
 {
   "source": "https://madisonshimkus.cargo.site",
-  "capturedAt": "2026-12-02T02:06:20.479Z",
+  "capturedAt": "2026-12-02T03:36:21.515Z",
   "routes": [
     {
       "route": "/",
@@ -332,5 +332,5 @@
       "warnings": []
     }
   ],
-  "notFoundPage": "failed: page.waitForSelector: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.page') to be visible\u001b[22m\n"
+  "notFoundPage": "static"
 }
