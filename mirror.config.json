@@ -138,6 +138,13 @@
       "status": "F-11: MOMENT: grey section titles, equal persona images, two-column pillars, text under images (taskflows on mobile)"
     },
     {
+      "id": "about-peek",
+      "enabled": true,
+      "css": "/assets/portfolio/features/about-peek.css",
+      "js": "/assets/portfolio/features/about-peek.js",
+      "status": "F-13: About: the \"That's me!\" drawing sits on the photo's bottom border, straddling its right edge on desktop, white outline for dark mode"
+    },
+    {
       "id": "intro-motion",
       "enabled": true,
       "css": "/assets/portfolio/features/intro-motion.css",
