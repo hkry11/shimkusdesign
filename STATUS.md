@@ -118,7 +118,7 @@ These are kept in the markup but inactive, so the copy behaves exactly like Carg
 ## Phase 4: Cutover
 
 - [ ] Final mirror run right before cutover (captures any last Cargo edits)
-- [ ] Decide what happens to the Cargo site (keep as backup or let lapse)
+- [ ] Cargo site: owner plans to cancel it but keep the domain. Before cancelling, confirm the domain registration does not depend on the Cargo site plan, or transfer the domain out of Cargo first
 - [ ] From here on `site/` is the source of truth; stop running the mirror workflow
 
 ---
