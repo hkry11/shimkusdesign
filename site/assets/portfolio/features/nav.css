@@ -10,8 +10,13 @@
   opacity: 0.5;
 }
 
-/* Desktop nav bar: links centered in the 50px bar, equal space above and below
-   (Cargo had 0.1rem above and 2.9rem below). */
+/* Desktop nav bar: links centered, equal space above and below (Cargo had 0.1rem
+   above and 2.9rem below in a 50px bar). The space is 5% less than in Cargo's bar;
+   1.32rem is the height of the nav line. */
+.page.pinned-top[id="U2953754916"] {
+  height: calc(50px - 0.05 * (50px - 1.32rem));
+}
+
 .page[id="U2953754916"] .page-layout {
   height: 100%;
   padding-top: 0;
@@ -31,4 +36,10 @@
   background-color: rgba(154, 154, 154, 0);
   -webkit-backdrop-filter: blur(20px);
   backdrop-filter: blur(20px);
+}
+
+/* Mobile nav bar: 5% less space above and below the links. */
+.mobile .page.pinned-top[id="R2465521769"] .page-layout {
+  padding-top: calc(2rem * var(--mobile-padding-offset) * 0.95);
+  padding-bottom: calc(2rem * var(--mobile-padding-offset) * 0.95);
 }

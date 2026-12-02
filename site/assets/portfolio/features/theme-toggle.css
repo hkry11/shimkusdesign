@@ -23,18 +23,14 @@ html[data-theme="dark"] .mobile bodycopy {
   color: var(--theme-text);
 }
 
+/* Footer: same small step from the page color as in light mode (250 vs 246). */
+html[data-theme="dark"] .page.pinned-bottom[id="I1924134507"] {
+  background-color: var(--theme-footer-bg, #161616);
+}
+
 html[data-theme="dark"] h1,
 html[data-theme="dark"] .page [style*="color: rgb(0, 0, 0)"] {
   color: var(--theme-strong) !important;
-}
-
-/* Added for half a second on each switch, so both directions fade the same way. */
-html.theme-switching,
-html.theme-switching body,
-html.theme-switching .page,
-html.theme-switching .page *,
-html.theme-switching .theme-toggle {
-  transition: background-color 0.45s ease, color 0.45s ease !important;
 }
 
 .theme-toggle {
