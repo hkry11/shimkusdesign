@@ -1,9 +1,38 @@
-// About: a wider text block (about 11 words a line). The Email / LinkedIn links sit
-// under the text, and move to their own column to its right whenever they would touch
-// the drawing on the photo (about-peek). The photo keeps its quarter width.
+// About: the text block at about 8 words a line, with a Currently / Previously column
+// to its right. The Email / LinkedIn links sit under the text, and move to the bottom
+// of that column whenever they would touch the drawing on the photo (about-peek).
+// The photo keeps its quarter width.
 // Runs before portfolio.js lays out the page.
 (function () {
   if (!/^\/about\/?$/.test(location.pathname)) return;
+
+  var EXPERIENCE = [
+    ['Currently', ['Co-Founder and Creative Director, Studio Mana']],
+    ['Previously', [
+      'Multimedia Designer, Datefix',
+      'Graphic Design Intern, IEH Laboratories & Consulting Group',
+      'Designer, University of Washington School of Art + Art History + Design',
+      'Founder + Graphic Designer, University of Washington Music Listening Club'
+    ]]
+  ];
+
+  function experience() {
+    var box = document.createElement('div');
+    box.className = 'about-experience';
+    EXPERIENCE.forEach(function (group) {
+      var sec = document.createElement('p');
+      var head = document.createElement('span');
+      head.className = 'about-experience-head';
+      head.textContent = group[0];
+      sec.appendChild(head);
+      group[1].forEach(function (line) {
+        sec.appendChild(document.createElement('br'));
+        sec.appendChild(document.createTextNode(line));
+      });
+      box.appendChild(sec);
+    });
+    return box;
+  }
 
   function isGap(n) {
     return n && ((n.nodeType === 3 && !n.textContent.trim()) || n.nodeName === 'BR');
@@ -21,6 +50,7 @@
     var col = units[2];
     while (col.firstChild) col.removeChild(col.firstChild);
     col.classList.add('about-links');
+    col.appendChild(experience());
     while (isGap(prev)) { var p = prev.previousSibling; prev.remove(); prev = p; }
     while (isGap(next)) { var n = next.nextSibling; next.remove(); next = n; }
     links.classList.add('about-links-block');
@@ -29,7 +59,7 @@
     units[0].setAttribute('span', '3');
     text.setAttribute('span', '4');
     text.classList.add('about-text');
-    col.setAttribute('span', '2');
+    col.setAttribute('span', '4');
     watch(set, units[0], text, col, links);
   }
 
@@ -37,7 +67,7 @@
     return a.right + pad > b.left && a.left - pad < b.right && a.bottom + pad > b.top && a.top - pad < b.bottom;
   }
 
-  // Under the text unless that touches the drawing; then the next column.
+  // Under the text unless that touches the drawing; then under the next column.
   function watch(set, photoUnit, text, col, links) {
     function place() {
       if (!set.getClientRects().length) return;

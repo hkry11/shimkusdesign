@@ -1,13 +1,15 @@
-/* About text block: about 11 words a line at every desktop size (about-layout.js). */
+/* About text block: about 8 words a line at every desktop size (about-layout.js). */
 html:not(.mobile) column-unit.about-text {
-  width: var(--about-text-measure, 31.5em) !important;
-  flex-basis: var(--about-text-measure, 31.5em) !important;
+  width: var(--about-text-measure, 22.5em) !important;
+  flex-basis: var(--about-text-measure, 22.5em) !important;
   max-width: none !important;
 }
 
-/* Stacked layout (phones, portrait tablets): same measure as a maximum. */
-html.mobile column-unit.about-text {
-  max-width: var(--about-text-measure, 31.5em) !important;
+/* Stacked layout on tablets: same measure as a maximum. Phones use the full width. */
+@media (min-width: 600px) {
+  html.mobile column-unit.about-text {
+    max-width: var(--about-text-measure, 22.5em) !important;
+  }
 }
 
 /* Links under the text: two blank lines above, as in Cargo. */
@@ -18,4 +20,23 @@ html.mobile column-unit.about-text {
 
 .about-links .about-links-block {
   display: block;
+  margin-top: 2.6em;
+}
+
+/* Currently / Previously: same text style as the blurb, headings in the home grey. */
+.about-experience p {
+  margin: 0;
+}
+
+.about-experience p + p {
+  margin-top: 1.3em;
+}
+
+.about-experience-head {
+  color: rgb(136, 136, 136);
+}
+
+/* Stacked layout: a line of space between the blurb and this list. */
+html.mobile .about-experience {
+  margin-top: 1.3em;
 }
