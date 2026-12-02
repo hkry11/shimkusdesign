@@ -5,7 +5,7 @@ Update this file in the same commit as any change to the site or tooling.
 
 **Legend:** `[x]` done, `[~]` in progress, `[ ]` not started, `[!]` blocked
 
-**Current phase:** 3. Hosting and domain (site deployed to GitHub Pages; custom domain next)
+**Current phase:** 3. Hosting and domain: live at https://shimkusdesign.com over HTTPS; waiting for the owner to confirm it
 
 ---
 
@@ -16,8 +16,6 @@ what "done" means. Move an item to the change log when it is done.
 
 | # | Item | Gate | Done when |
 |---|---|---|---|
-| N-1 | Domain (registered with Cargo, Cargo nameservers): add the GitHub records from `docs/DNS.md` in Cargo's domain DNS settings. Since the Cargo site will be cancelled, first confirm DNS stays active without a site plan, or move DNS off Cargo (nameservers to another DNS host, or transfer the domain) and add the records there. Check: the domain's HTTP response no longer says `Server: Cargo`. Then set the custom domain in Settings > Pages, verify it in account settings, enforce HTTPS | Owner makes the DNS change (2026-12-02: not done yet, owner could not log in to Cargo) | The domain in `mirror.config.json` serves the site over HTTPS |
-| N-2 | Run the `Verify live site` workflow and report its result | N-1 | Live compare matches the local results (24/32, rest is D-3) |
 | N-3 | Owner confirms the live site works | N-2 | Owner says so in chat; tick Phase 3's last box |
 | N-4 | F-3 Nav bar changes | N-3. Ask the owner exactly what to change first | Changes live in their own feature files; compare shows no other differences |
 | N-5 | F-2 Scroll animations and smooth scrolling | N-3. Agree on the approach with the owner first | Feature files; respects `prefers-reduced-motion` |
@@ -107,12 +105,12 @@ These are kept in the markup but inactive, so the copy behaves exactly like Carg
 
 ## Phase 3: Hosting and domain
 
-- [ ] Site live at `https://<username>.github.io/shimkusdesign/` preview (assets use root paths, so the preview only looks right on the custom domain or a user site; use `npm run serve` locally instead)
+- [x] Deployed to GitHub Pages (the github.io address looks broken because assets use root paths; the custom domain is the real address)
 - [x] Add custom domain `shimkusdesign.com` in repo Settings > Pages
 - [x] DNS records at registrar (see `docs/DNS.md`): set in Cargo's DNS settings, domain now answers from GitHub (2026-12-02)
 - [x] Verify domain in GitHub account settings: skipped by owner's choice (Cargo DNS offers no TXT records)
-- [ ] HTTPS certificate issued; "Enforce HTTPS" turned on
-- [ ] `Verify live site` workflow passes: shimkusdesign.com matches Cargo
+- [x] HTTPS certificate issued; "Enforce HTTPS" turned on
+- [x] Live site checked against Cargo (`npm run compare:live`, 2026-12-02): same as local, 24/32 under threshold, the other 8 are image resampling at 1024/768 (D-3). Video `ERR_ABORTED` entries are streams cancelled by the tool; the files serve fine
 - [ ] **Confirmed by Madison:** site working and hosted on the domain
 
 ## Phase 4: Cutover
@@ -154,3 +152,4 @@ Add new ideas here with the next ID.
 | 2026-12-02 | Merged to `main` (Pages deploy). Added the work queue ("Next up"), session notes, and `/status` and `/next` commands (later moved to the owner's machine as `/site-status` and `/next`, out of git). Queued F-3 nav bar changes |
 | 2026-12-02 | First deploy failed (deploy step could not find the upload in the same job); split upload and deploy into separate jobs, redeployed successfully. Domain is registered with Cargo |
 | 2026-12-02 | DNS switched to GitHub in Cargo's DNS settings, custom domain set in Pages. Waiting for GitHub's HTTPS certificate. Domain verification skipped by owner |
+| 2026-12-02 | Site live at https://shimkusdesign.com with HTTPS. Live compare matches local results (N-1, N-2 done). Next: owner confirms the live site (N-3) |
