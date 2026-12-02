@@ -96,10 +96,11 @@
       "status": "F-2: smooth scrolling"
     },
     {
-      "id": "nav-hover",
+      "id": "nav",
       "enabled": true,
-      "css": "/assets/portfolio/features/nav-hover.css",
-      "status": "F-3: nav items fade to 50% opacity on hover"
+      "css": "/assets/portfolio/features/nav.css",
+      "js": "/assets/portfolio/features/nav.js",
+      "status": "F-3: nav items fade to 50% on hover; Work before About on mobile; links centered in the bar; mobile bar matches desktop"
     },
     {
       "id": "project-hover",

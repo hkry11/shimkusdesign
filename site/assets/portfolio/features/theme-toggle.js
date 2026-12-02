@@ -4,6 +4,7 @@
   var KEY = 'theme';
   var root = document.documentElement;
   var mq = window.matchMedia('(prefers-color-scheme: dark)');
+  var switching;
 
   function stored() {
     try { return localStorage.getItem(KEY); } catch (e) { return null; }
@@ -32,13 +33,35 @@
     var btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'theme-toggle';
-    btn.innerHTML = SUN + MOON;
+    btn.innerHTML = '<span class="theme-toggle-icons">' + SUN + MOON + '</span>';
     btn.addEventListener('click', function () {
       var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       try { localStorage.setItem(KEY, next); } catch (e) {}
+      root.classList.add('theme-switching');
+      clearTimeout(switching);
+      switching = setTimeout(function () { root.classList.remove('theme-switching'); }, 500);
       apply(next);
     });
     document.body.appendChild(btn);
     apply(current());
+    place();
+    window.addEventListener('resize', place, { passive: true });
+    if (window.ResizeObserver) {
+      var ro = new ResizeObserver(place);
+      Array.prototype.forEach.call(document.querySelectorAll('.page.pinned-top'), function (p) { ro.observe(p); });
+    }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
   });
+
+  // Centers the button vertically in whichever nav bar is showing.
+  function place() {
+    var btn = document.querySelector('.theme-toggle');
+    if (!btn) return;
+    var bar = Array.prototype.filter.call(document.querySelectorAll('.page.pinned-top'), function (p) {
+      return p.getClientRects().length && p.getBoundingClientRect().height > 0;
+    })[0];
+    if (!bar) return;
+    var r = bar.getBoundingClientRect();
+    btn.style.setProperty('--theme-toggle-top', Math.max(0, r.top + (r.height - btn.offsetHeight) / 2) + 'px');
+  }
 })();

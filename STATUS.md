@@ -16,7 +16,7 @@ what "done" means. Move an item to the change log when it is done.
 
 | # | Item | Gate | Done when |
 |---|---|---|---|
-| N-3 | Owner reviews the new features locally (`npm run serve`): home hover, light/dark mode, smooth scrolling, typo fixes, project page consistency, load fade-ins, nav hover | None | Owner approves or asks for changes in chat |
+| N-3 | Owner reviews the new features locally (`npm run serve`): home hover, light/dark mode, nav bar, smooth scrolling, typo fixes, project page consistency, load fade-ins, nav hover | None | Owner approves or asks for changes in chat |
 | N-4 | Owner decides on the open design questions in D-4 (MOMENT pillars and the two pull quotes) | N-3 | Decisions recorded in D-4 |
 | N-5 | Push to `main` (deploys), run `Verify live site`, owner confirms the live site; tick Phase 3's last box | N-3 | Live site shows the features; compare differs from Cargo only where D-4 says |
 
@@ -127,10 +127,10 @@ Each feature is built in its own files under `site/assets/portfolio/features/`, 
 
 | ID | Feature | Status | Notes |
 |---|---|---|---|
-| F-1 | Dark / light mode toggle | Built (local) | `theme-toggle`: follows `prefers-color-scheme`, sun/moon button top right, choice kept in `localStorage`. Runs in `<head>` (new `head: true` option in `apply-features`) so there is no flash. Overrides a leftover Cargo `button { left: 1540px }` rule |
+| F-1 | Dark / light mode toggle | Built (local) | `theme-toggle`: follows `prefers-color-scheme`, sun/moon button top right, choice kept in `localStorage`. Runs in `<head>` (new `head: true` option in `apply-features`) so there is no flash. Switching fades colors over 0.45s in both directions and crossfades the sun and moon; the button is centered in whichever nav bar shows. Overrides a leftover Cargo `button { left: 1540px }` rule |
 | F-2 | Smooth scrolling | Built (local) | `scroll-motion`: `scroll-behavior: smooth`, off with `prefers-reduced-motion` |
-| F-3 | Nav hover | Built (local) | `nav-hover`: links fade to 50% opacity; Cargo's grow-on-hover (19.5px) removed |
-| F-4 | Home project hover | Built (local) | `project-hover`: blur 14px plus 10% darken over the media, "See Project Details↗" in white Marist 400 at 20px (15pt). Overlay sits inside the media link, so image and text both open the project. Hover-capable devices only |
+| F-3 | Nav bar | Built (local) | `nav`: links fade to 50% opacity (Cargo's grow-on-hover removed); Work before About on mobile; desktop links centered in the 50px bar (Cargo had 0.1rem above, 2.9rem below); mobile bar uses the desktop treatment (see-through, 20px blur) instead of a solid light bar, so it follows the theme |
+| F-4 | Home project hover | Built (local) | `project-hover`: blur 11.2px (owner asked for 20% less than the first 14px) plus 10% darken over the media, "See Project Details↗" in white Marist 400 at 20px (15pt). Overlay sits inside the media link, so image and text both open the project. Hover-capable devices only |
 | F-5 | Project page consistency | Built (local) | `project-layout`: reference is Your First Bottle of Wine. Same title size and spacing (title at 161px, info at 247px on 1440x900; 131 / 200 or 241 on 390), info block as categories + team / year, section labels and body in Wine's text style (18px at 1440) |
 | F-6 | Load fade-ins | Built (local) | `intro-motion`: project pages title (0.1s), info (0.6s), rest (1.1s); home portrait, intro text, rest. Home rows keep their fade-up after the intro. Off with `prefers-reduced-motion`; content shows after 2.5s if the script fails |
 | F-7 | Typo fixes | Built (local) | `mirror.config.json` > `copyFixes`, applied by `npm run features`. UGG: perception, surprisingly, its inception, it's through, representing. MOMENT: essential, usability, two closing quotes. Wine: barrage, "is a print", "and lead them". Download Now: "origins, consequences", "Flip". About: '80s. Team lines unified to "Team—Name". Names untouched |
@@ -159,3 +159,4 @@ Add new ideas here with the next ID.
 | 2026-12-02 | DNS switched to GitHub in Cargo's DNS settings, custom domain set in Pages. Waiting for GitHub's HTTPS certificate. Domain verification skipped by owner |
 | 2026-12-02 | N-1 done: certificate approved (domain and `www`, expires 2027-03-02), HTTPS enforced, domain served by GitHub. N-2 done: `Verify live site` on shimkusdesign.com 25/32 (laptop and tablet image resampling, D-3); `/apple-festival-details/` at 1024 passes live (0.32%) |
 | 2026-12-02 | Built owner-requested features F-1 to F-7 locally (D-4): light/dark mode, smooth scrolling, nav hover, home project hover, project page consistency, load fade-ins, typo fixes. `apply-features` gained `head` scripts and `copyFixes`. Check: 0 problems. Compare: `/` 4/4 pass (0.03 / 0.01 / 0.14 / 0.01 %); `/about/` 0.02 to 0.03 % (toggle icon) plus the '80s text fix; `/ugg-details/` 10 to 17 % from the intended header spacing (page 20 to 46px taller) and the typo fixes. No missing fonts or console errors |
+| 2026-12-02 | Owner feedback: theme switch now fades the same both ways, icon crossfade, button centered in the nav bar; nav feature renamed `nav`: Work before About on mobile, desktop links centered in the bar, mobile bar see-through like desktop (no white bar in dark mode); home hover blur 11.2px. Check: 0 problems. Compare: `/` 0.09 / 0.16 / 1.42 / 2.67 % (tablet and phone: nav order and the see-through mobile bar; same words, new order); `/about/` 0.07 to 0.14 %, text differs only by the '80s fix. No missing fonts or console errors |

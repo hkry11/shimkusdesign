@@ -11,8 +11,8 @@
     '.portfolio-hover span{color:#fff;font-family:"Marist Variable",Georgia,serif;font-weight:400;' +
     'font-size:var(--project-hover-size,20px);line-height:1.2;letter-spacing:0;}' +
     '@media (hover:hover){a:hover .portfolio-hover,a:focus-visible .portfolio-hover{opacity:1;' +
-    '-webkit-backdrop-filter:blur(var(--project-hover-blur,14px)) brightness(.9);' +
-    'backdrop-filter:blur(var(--project-hover-blur,14px)) brightness(.9);}}';
+    '-webkit-backdrop-filter:blur(var(--project-hover-blur,11.2px)) brightness(.9);' +
+    'backdrop-filter:blur(var(--project-hover-blur,11.2px)) brightness(.9);}}';
 
   function enhance(item) {
     var root = item.shadowRoot;
