@@ -5,7 +5,7 @@ Update this file in the same commit as any change to the site or tooling.
 
 **Legend:** `[x]` done, `[~]` in progress, `[ ]` not started, `[!]` blocked
 
-**Current phase:** 3. Hosting and domain (site live on shimkusdesign.com over HTTPS and verified). The owner asked for the first features before confirming Phase 3 (D-4); they are built locally and not yet deployed
+**Current phase:** 3. Hosting and domain (site live on shimkusdesign.com over HTTPS and verified). The owner-requested features (D-4, F-1 to F-12) are pushed to `main`; waiting for the owner to confirm the live site
 
 ---
 
@@ -16,9 +16,8 @@ what "done" means. Move an item to the change log when it is done.
 
 | # | Item | Gate | Done when |
 |---|---|---|---|
-| N-3 | Owner reviews the new features locally (`npm run serve`): home hover, light/dark mode, nav bar, smooth scrolling, typo fixes, project page consistency, load fade-ins, nav hover | None | Owner approves or asks for changes in chat |
+| N-3 | Owner checks the live site (features pushed 2026-12-02) and confirms it works; tick Phase 3's last box | None | Owner says so in chat |
 | N-4 | Owner decides on the open design questions in D-4 (MOMENT pillars and the two pull quotes) | N-3 | Decisions recorded in D-4 |
-| N-5 | Push to `main` (deploys), run `Verify live site`, owner confirms the live site; tick Phase 3's last box | N-3 | Live site shows the features; compare differs from Cargo only where D-4 says |
 
 ### Notes for new sessions
 
@@ -178,3 +177,4 @@ Add new ideas here with the next ID.
 | 2026-12-02 | F-11: MOMENT layout (`moment-layout`): grey section titles, equal persona images, two-column pillars, text under images, taskflow text under videos on mobile. Check: 0 problems. Compare `/moment-details/`: 18.50 / 19.30 / 15.05 / 15.72 % (owner-requested layout), text differences unchanged and intended (UI/UX Design, Team—, typo fixes, mobile Playground); no missing fonts or console errors |
 | 2026-12-02 | F-12: project page images line up on the content edges (`project-media`). Check: 0 problems. Compare (desktop / laptop / tablet / phone): UGG 8.38 / 8.36 / 16.58 / 8.77 %, Apple Festival 44.08 / 44.22 / 44.01 / 40.69 % (same with the feature off, so not from this change), MOMENT 19.60 / 19.55 / 15.05 / 15.72 %, Wine 11.51 / 13.68 / 15.34 / 14.96 %, Download Now 41.10 / 48.76 / 50.26 / 46.13 % (25.11 / 28.81 / 37.82 / 39.14 % without it; pair and full-width images); text differences unchanged; no missing fonts or console errors |
 | 2026-12-02 | Home intro: illustration and text centered on one line on desktop (equal centers at 1024, 1280, 1440, 1920 and 2560 wide), illustration centered over the text on mobile (`home-layout.css`). Check: 0 problems. Compare `/`: 2.64 / 6.31 / 6.57 / 8.37 % (desktop 8px and laptop 32px shorter, since the text no longer sits below the illustration); no missing fonts or console errors |
+| 2026-12-02 | Owner approved pushing: features F-1 to F-12 merged with the remote STATUS update and pushed to `main` (Pages deploy). Next: owner confirms the live site (N-3) |
