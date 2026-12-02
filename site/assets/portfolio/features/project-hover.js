@@ -26,7 +26,7 @@
     var overlay = document.createElement('div');
     overlay.className = 'portfolio-hover';
     overlay.setAttribute('aria-hidden', 'true');
-    overlay.innerHTML = '<span>See Project Details↗</span>';
+    overlay.innerHTML = '<span>See Project Details ↗</span>';
     link.appendChild(overlay);
   }
 
