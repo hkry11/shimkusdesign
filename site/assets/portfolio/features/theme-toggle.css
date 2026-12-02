@@ -23,6 +23,13 @@ html[data-theme="dark"] .mobile bodycopy {
   color: var(--theme-text);
 }
 
+/* Only the background fades when switching; text changes at once. */
+html.theme-switching,
+html.theme-switching body,
+html.theme-switching .page {
+  transition: background-color 0.45s ease !important;
+}
+
 /* Footer: same small step from the page color as in light mode (250 vs 246). */
 html[data-theme="dark"] .page.pinned-bottom[id="I1924134507"] {
   background-color: var(--theme-footer-bg, #161616);

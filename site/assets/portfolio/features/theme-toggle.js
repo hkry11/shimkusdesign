@@ -4,6 +4,7 @@
   var KEY = 'theme';
   var root = document.documentElement;
   var mq = window.matchMedia('(prefers-color-scheme: dark)');
+  var switching;
 
   function stored() {
     try { return localStorage.getItem(KEY); } catch (e) { return null; }
@@ -36,6 +37,9 @@
     btn.addEventListener('click', function () {
       var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       try { localStorage.setItem(KEY, next); } catch (e) {}
+      root.classList.add('theme-switching');
+      clearTimeout(switching);
+      switching = setTimeout(function () { root.classList.remove('theme-switching'); }, 500);
       apply(next);
     });
     document.body.appendChild(btn);
