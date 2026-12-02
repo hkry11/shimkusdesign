@@ -1,0 +1,27 @@
+/* Project pages: images share the content edges. See project-media.js. */
+html.project-page {
+  --project-media-gutter: 1rem;
+}
+
+html.project-page.mobile {
+  --project-media-gutter: calc(var(--mobile-padding-offset, 1) * 1rem);
+}
+
+html.project-page media-item.project-media-full {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+html.project-page .project-media-pair {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--project-media-gutter);
+  width: 100%;
+}
+
+html.project-page .project-media-pair media-item {
+  flex: var(--project-media-ratio, 1) 1 0;
+  min-width: 0;
+  width: auto !important;
+  max-width: none !important;
+}

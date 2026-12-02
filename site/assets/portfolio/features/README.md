@@ -8,6 +8,7 @@ Feature files live here. See STATUS.md "Feature queue" and CLAUDE.md rule 3.
 | project-hover | `project-hover.css`, `project-hover.js` | Home: blurred, darkened overlay with "See Project Details ↗" on project media. Blur and text size are CSS variables in `project-hover.css` |
 | home-layout | `home-layout.css` | Mobile home: 23% more space between projects; the intro illustration wiggles on hover |
 | project-layout | `project-layout.css`, `project-layout.js` | Project pages: same title, info block, spacing and text styles on every page, using "Your First Bottle of Wine" as the reference |
+| project-media | `project-media.css`, `project-media.js` | Project pages: single images fill the content width, two adjacent images become an even-height pair, all galleries use a 1rem gap, so every image row shares the same left and right edges |
 | moment-layout | `moment-layout.css`, `moment-layout.js` | MOMENT only: grey section titles and pillar names, equal persona images, pillars in two columns, text under its image; taskflow text under each video on mobile |
 | intro-motion | `intro-motion.css`, `intro-motion.js` | Load fade-ins. Project pages: title, info, then the rest. Home: portrait, intro text, then the rest |
 

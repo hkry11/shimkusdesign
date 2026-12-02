@@ -124,6 +124,13 @@
       "status": "F-5: consistent title, info and section spacing and type on project pages (reference: Your First Bottle of Wine)"
     },
     {
+      "id": "project-media",
+      "enabled": true,
+      "css": "/assets/portfolio/features/project-media.css",
+      "js": "/assets/portfolio/features/project-media.js",
+      "status": "F-12: project page images share the content edges: full-width single images, even-height side-by-side pairs, one gallery gap"
+    },
+    {
       "id": "moment-layout",
       "enabled": true,
       "css": "/assets/portfolio/features/moment-layout.css",
