@@ -1,6 +1,8 @@
 // MOMENT project page: grey section titles, persona images at one size, the
 // experience pillars as a two-column grid, and each section's text under its image.
-// On mobile the taskflow descriptions sit right under their videos.
+// On mobile the taskflow descriptions sit right under their videos. Some images show
+// smaller inside a frame of their full size: Time-based Arrangement and Customizable
+// Widgets at 65% on black, Stickers and Color-Mood at 80% on their own background color.
 // Runs after project-layout.js and before portfolio.js lays out the page.
 (function () {
   if (!/^\/moment-details\/?$/.test(location.pathname)) return;
@@ -192,6 +194,30 @@
     });
   }
 
+  // Media shown smaller inside a frame of their full size: hash, image scale, frame color
+  // (the image's own background for Stickers and Color-Mood).
+  var FRAMED = [
+    ['D2821421936231095279883858970179', 0.65, '#000'],
+    ['M2821416244248403663843483682371', 0.65, '#000'],
+    ['Y2821413028685763711089284187715', 0.8, 'rgb(244, 243, 237)'],
+    ['N2821427540407285105066768565827', 0.8, 'rgb(255, 253, 243)']
+  ];
+
+  function framed(bc) {
+    FRAMED.forEach(function (f) {
+      Array.prototype.forEach.call(bc.querySelectorAll('media-item[hash="' + f[0] + '"]'), function (m) {
+        var img = m.shadowRoot && m.shadowRoot.querySelector('img, video');
+        var w = img && parseFloat(img.getAttribute('width'));
+        var h = img && parseFloat(img.getAttribute('height'));
+        if (!w || !h) return;
+        m.classList.add('moment-framed');
+        m.style.setProperty('--moment-framed-ratio', String(w / h));
+        m.style.setProperty('--moment-framed-scale', String(f[1]));
+        m.style.setProperty('--moment-framed-color', f[2]);
+      });
+    });
+  }
+
   function normalize(bc) {
     if (!/Experience Pillars/.test(bc.textContent)) return;
     titles(bc);
@@ -199,6 +225,7 @@
     pillars(bc);
     taskflows(bc);
     textUnderImages(bc);
+    framed(bc);
   }
 
   function run() {

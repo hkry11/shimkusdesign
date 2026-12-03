@@ -49,3 +49,23 @@ html.moment-page body.mobile .moment-mobile-hide {
 html.moment-page body.mobile column-unit.moment-persona-first {
   margin-bottom: var(--moment-persona-gap) !important;
 }
+
+/* Framed images: the image at --moment-framed-scale of its width, centered on a frame
+   the size the image had, in --moment-framed-color (both set per image in
+   moment-layout.js). Vertical padding is a share of the width, so it is divided by the
+   image's ratio. */
+html.moment-page media-item.moment-framed {
+  box-sizing: border-box;
+  background-color: var(--moment-framed-color, #000);
+  padding: calc((1 - var(--moment-framed-scale)) / 2 * 100% / var(--moment-framed-ratio))
+    calc((1 - var(--moment-framed-scale)) / 2 * 100%);
+}
+
+/* Desktop: the two pillar columns take 4 of the 12 grid columns each (not 6), so the
+   second starts a third of the way across, closer to the first. Overrides the
+   column-set's ::slotted width. */
+html.moment-page:not(.mobile) column-set.moment-pillars column-unit.moment-pillar {
+  flex-grow: 0;
+  flex-basis: calc((100% + var(--columns-gutter, 0px)) / 3 - var(--columns-gutter, 0px));
+  width: calc((100% + var(--columns-gutter, 0px)) / 3 - var(--columns-gutter, 0px));
+}
