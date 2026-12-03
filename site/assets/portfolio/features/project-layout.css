@@ -51,9 +51,9 @@
   display: inline;
 }
 
-/* Paragraphs next to a section label wrap at 8 to 12 words a line (about 10 on
-   average) at every screen size: the measure is in text sizes, so it scales with the
-   text. On phones the column is narrower than the measure and the text fills it. */
+/* Paragraphs next to a section label wrap at 14 to 18 words a line (about 16 on
+   average): the measure is in text sizes, so it scales with the text. Below about
+   1300px wide the 9-column paragraph is narrower than the measure and the text fills it. */
 .project-page column-unit.project-paragraph {
-  max-width: calc(1.4rem * var(--project-measure, 27));
+  max-width: calc(1.4rem * var(--project-measure, 43));
 }

@@ -89,7 +89,7 @@
       if (!labelText || labelText.length > 40 || !body.length) return;
       label.classList.add('project-text');
       body.forEach(function (u) { u.classList.add('project-text'); });
-      // Every paragraph starts at the same point and wraps at the same measure, 8 to 12
+      // Every paragraph starts at the same point and wraps at the same measure, 14 to 18
       // words a line (project-layout.css): label 2 columns, paragraph up to 9, one empty
       // column after it.
       var rest = units.slice(2);
