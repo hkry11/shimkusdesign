@@ -157,6 +157,13 @@
       "css": "/assets/portfolio/features/intro-motion.css",
       "js": "/assets/portfolio/features/intro-motion.js",
       "status": "F-6: load fade-ins (project pages: title, info, then content; home: portrait, intro text, then the rest)"
+    },
+    {
+      "id": "playground-reveal",
+      "enabled": true,
+      "css": "/assets/portfolio/features/playground-reveal.css",
+      "js": "/assets/portfolio/features/playground-reveal.js",
+      "status": "F-15: Playground images fade up as they scroll into view, like the home page projects"
     }
   ],
   "copyFixes": [

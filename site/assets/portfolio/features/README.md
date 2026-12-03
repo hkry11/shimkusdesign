@@ -13,6 +13,7 @@ Feature files live here. See STATUS.md "Feature queue" and CLAUDE.md rule 3.
 | about-layout | `about-layout.css`, `about-layout.js` | About: text block about 8 words a line; Currently / Previously column to its right (list in `EXPERIENCE`); Email / LinkedIn under the text, or under that column if they would touch the drawing |
 | about-peek | `about-peek.css`, `about-peek.js`, `about-peek.gif` | About: the "That's me!" drawing (cropped to the drawing) on the photo's bottom border, across its right edge on desktop and in the corner on mobile. The GIF is made from `source-art/Madison-About-Point.gif` with `tools/gif-decode.mjs` and `tools/gif-outline.cjs` |
 | intro-motion | `intro-motion.css`, `intro-motion.js` | Load fade-ins. Project pages: title, info, then the rest. Home: portrait, intro text, then the rest |
+| playground-reveal | `playground-reveal.css`, `playground-reveal.js` | Playground: Context fades up after the title; each image fades up as it scrolls into view, left to right when several appear together |
 
 Text corrections are not a feature file: they are listed in `mirror.config.json` > `copyFixes`
 and applied to page text by `npm run features`.

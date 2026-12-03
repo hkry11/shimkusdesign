@@ -1,0 +1,30 @@
+/* Playground: the Context block fades up after the PLAYGROUND title, and the images fade
+   up as they scroll into view, like the home page projects (same distance and easing;
+   the images about twice as fast as the home page). See playground-reveal.js. */
+.playground-wait {
+  opacity: 0;
+}
+
+.playground-in {
+  animation: playground-reveal var(--playground-duration, 0.36s) var(--reveal-ease, cubic-bezier(.2, .7, .2, 1)) both;
+  animation-delay: var(--playground-delay, 0s);
+}
+
+@keyframes playground-reveal {
+  from {
+    opacity: 0;
+    translate: 0 var(--reveal-offset, 18px);
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .playground-wait,
+  .playground-in {
+    opacity: 1;
+    animation: none;
+  }
+}
