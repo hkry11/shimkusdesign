@@ -50,3 +50,10 @@
 .project-page h1.project-text .project-text {
   display: inline;
 }
+
+/* Paragraphs next to a section label wrap at 8 to 12 words a line (about 10 on
+   average) at every screen size: the measure is in text sizes, so it scales with the
+   text. On phones the column is narrower than the measure and the text fills it. */
+.project-page column-unit.project-paragraph {
+  max-width: calc(1.4rem * var(--project-measure, 27));
+}

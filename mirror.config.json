@@ -271,6 +271,96 @@
       "route": "/about/",
       "from": "80’s music",
       "to": "’80s music"
+    },
+    {
+      "route": "/ugg-details/",
+      "from": "broaden their relevance",
+      "to": "broaden its relevance"
+    },
+    {
+      "route": "/ugg-details/",
+      "from": "has stood strong since 1978, surprisingly with a logo that has been rarely updated since its inception.",
+      "to": "has stood strong since 1978, yet its logo has rarely been updated since its inception."
+    },
+    {
+      "route": "/ugg-details/",
+      "from": "UGG is a brand that has commonly been seen being revived by young people as more than just a seasonal boot; and rather as a personality-defining, statement-making brand, whether it’s through slippers, earmuffs, or jackets.",
+      "to": "Young people have revived UGG as more than just a seasonal boot: a personality-defining, statement-making brand, whether through slippers, earmuffs, or jackets."
+    },
+    {
+      "route": "/ugg-details/",
+      "from": "feel of their signature fleece lined apparel",
+      "to": "feel of its signature fleece-lined apparel"
+    },
+    {
+      "route": "/moment-details/",
+      "from": "We found a gap in the market that MOMENT fits into, being reflective while maintaining simplicity that is essential to improve user retention and usability.",
+      "to": "MOMENT fills this gap in the market: it is reflective while keeping the simplicity that is essential for user retention and usability."
+    },
+    {
+      "route": "/moment-details/",
+      "from": "The daily view allows them to relive what they were doing each day through seeing their reflection answers, or key events from their calendar.",
+      "to": "The daily view lets them relive each day by seeing their reflection answers and key events from their calendar."
+    },
+    {
+      "route": "/moment-details/",
+      "from": "Widgets allow users to see their day at a glance, ranging from the weather, to their mood, to-do list, and even tonight’s constellation to look out for.",
+      "to": "Widgets let users see their day at a glance, from the weather to their mood, to-do list, and even tonight’s constellation."
+    },
+    {
+      "route": "/moment-details/",
+      "from": "Widgets allow for self-curation of aspects in a user’s life that they want to emphasize and take time to be mindful of each day.",
+      "to": "Users can choose which parts of their life to highlight and take time each day to be mindful of them."
+    },
+    {
+      "route": "/moment-details/",
+      "from": "the user's past",
+      "to": "the user’s past"
+    },
+    {
+      "route": "/download-now-details/",
+      "from": "dives into the ethics and history of digital piracy in the digital age.",
+      "to": "dives into the history and ethics of piracy in the digital age."
+    },
+    {
+      "route": "/download-now-details/",
+      "from": "the question is no longer can we stop piracy? but rather, should we?",
+      "to": "the question is no longer “Can we stop piracy?” but rather, “Should we?”"
+    },
+    {
+      "route": "/your-first-bottle-of-wine-details/",
+      "from": "getting into it is unexpectedly not even close to being simple.",
+      "to": "getting into it is far from simple."
+    },
+    {
+      "route": "/your-first-bottle-of-wine-details/",
+      "from": "The possibilities are endless, and can be incredibly confusing to a newcomer.",
+      "to": "The possibilities are endless and can be incredibly confusing to a newcomer."
+    },
+    {
+      "route": "/your-first-bottle-of-wine-details/",
+      "from": "for an audience where the concept of wine might be alien to them?",
+      "to": "for an audience to whom wine might be completely unfamiliar?"
+    },
+    {
+      "route": "/your-first-bottle-of-wine-details/",
+      "from": "designed to guide wine newcomers around the unexpectedly information dense and confusing world of wine consumption",
+      "to": "designed to guide wine newcomers through the unexpectedly information-dense and confusing world of wine"
+    },
+    {
+      "route": "/your-first-bottle-of-wine-details/",
+      "from": "makes it easier to understand through main concepts such as understanding wine types, label distinctions, grape varieties, and pairing guides.",
+      "to": "makes it easier to understand by covering the main concepts: wine types, label distinctions, grape varieties, and food pairings."
+    },
+    {
+      "route": "/your-first-bottle-of-wine-details/",
+      "from": "the end of the article points viewers to buy the companion broadsheet for the full experience.",
+      "to": "the end of the article points viewers to the companion broadsheet for the full experience."
+    },
+    {
+      "route": "/your-first-bottle-of-wine-details/",
+      "from": "William is an original character my project partner and I created that adds a personal touch to the concept as a whole — William is an experienced wine sommelier (i.e. wine expert) that guides the viewer through each section of the broadsheet, adding personal quips and his own opinions on the subject matter, and his smug yet posh personality on full display builds a sense of a handcrafted experience that connects to readers on an individual level.",
+      "to": "William is an original character my project partner and I created to add a personal touch. An experienced sommelier (a wine expert), he guides the viewer through each section of the broadsheet with his own quips and opinions, and his smug yet posh personality makes the experience feel handcrafted and connects with readers on an individual level."
     }
   ]
 }
