@@ -1,6 +1,7 @@
 // MOMENT project page: grey section titles, persona images at one size, the
 // experience pillars as a two-column grid, and each section's text under its image.
-// On mobile the taskflow descriptions sit right under their videos. Some images show
+// Taskflow titles line up with the top of their videos; on mobile the descriptions
+// sit right under the videos. Some images show
 // smaller inside a frame of their full size: Time-based Arrangement and Customizable
 // Widgets at 65% on black, Stickers and Color-Mood at 80% on their own background color.
 // Runs after project-layout.js and before portfolio.js lays out the page.
@@ -57,6 +58,18 @@
       return (br.compareDocumentPosition(first) & Node.DOCUMENT_POSITION_FOLLOWING) ||
         (br.compareDocumentPosition(last) & Node.DOCUMENT_POSITION_PRECEDING && !last.contains(br));
     });
+  }
+
+  // True when br comes before the unit's first text or media.
+  function leads(unit, br) {
+    var walker = document.createTreeWalker(unit, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT, {
+      acceptNode: function (n) {
+        if (n.nodeType === 3) return n.textContent.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP;
+        return n.matches(MEDIA) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP;
+      }
+    });
+    var first = walker.nextNode();
+    return !!first && !!(br.compareDocumentPosition(first) & Node.DOCUMENT_POSITION_FOLLOWING);
   }
 
   function titles(bc) {
@@ -175,7 +188,12 @@
       u.forEach(function (x) {
         if (x !== media[0] && x !== copy[0]) x.classList.add('moment-mobile-hide');
       });
-      edgeBreaks(media[0]).concat(edgeBreaks(copy[0])).forEach(function (br) { br.classList.add('moment-mobile-hide'); });
+      [media[0], copy[0]].forEach(function (unit) {
+        edgeBreaks(unit).forEach(function (br) {
+          br.classList.add('moment-mobile-hide');
+          if (leads(unit, br)) br.classList.add('moment-flow-lead');
+        });
+      });
     });
   }
 

@@ -69,3 +69,15 @@ html.moment-page:not(.mobile) column-set.moment-pillars column-unit.moment-pilla
   flex-basis: calc((100% + var(--columns-gutter, 0px)) / 3 - var(--columns-gutter, 0px));
   width: calc((100% + var(--columns-gutter, 0px)) / 3 - var(--columns-gutter, 0px));
 }
+
+/* Taskflows: no typed blank line above the video or the text, so both start at the top
+   of the row. */
+html.moment-page column-set.moment-flow br.moment-flow-lead {
+  display: none;
+}
+
+/* Desktop: the text moves up by the space above the title's capitals (0.249 of the
+   1.4rem title size), so the top of the letters meets the top of the video. */
+html.moment-page:not(.mobile) column-set.moment-flow column-unit.moment-flow-text {
+  margin-top: calc(-0.249 * 1.4rem);
+}
