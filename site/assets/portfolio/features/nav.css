@@ -32,12 +32,29 @@
   padding-bottom: 0;
 }
 
-/* Mobile nav bar: same treatment as the desktop bar (see-through with a blur)
-   instead of a solid light bar, so it follows the theme. */
+/* Nav bar, desktop and mobile: solid page color (white in light mode, black in dark)
+   with no blur or blend, and every item in the theme's strong text color (black /
+   white), "Madison Shimkus" included, so the text is always readable. Replaces Cargo's
+   see-through bar with difference-blended text. */
+.page.pinned-top[id="U2953754916"],
 .page.pinned-top[id="R2465521769"] {
-  background-color: rgba(154, 154, 154, 0);
-  -webkit-backdrop-filter: blur(20px);
-  backdrop-filter: blur(20px);
+  background-color: var(--theme-bg) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  mix-blend-mode: normal !important;
+}
+
+.page.pinned-top[id="U2953754916"] .page-content,
+.page.pinned-top[id="R2465521769"] .page-content {
+  mix-blend-mode: normal !important;
+}
+
+.page.pinned-top[id="U2953754916"] a,
+.page.pinned-top[id="U2953754916"] column-unit,
+.page.pinned-top[id="R2465521769"] a,
+.page.pinned-top[id="R2465521769"] column-unit,
+.page.pinned-top[id="R2465521769"] column-unit span {
+  color: var(--theme-strong) !important;
 }
 
 /* Mobile nav bar: 23% less space above and below the links (5%, then 10% twice). */
