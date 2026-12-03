@@ -8,6 +8,7 @@
   document.documentElement.classList.add('project-page');
 
   var TITLE_SCALE = '1.7';
+  var SECTION_SPANS = ['2', '9', '1'];
 
   function isGap(n) {
     if (!n) return false;
@@ -88,6 +89,15 @@
       if (!labelText || labelText.length > 40 || !body.length) return;
       label.classList.add('project-text');
       body.forEach(function (u) { u.classList.add('project-text'); });
+      // Every paragraph wraps at the same width, Apple Festival's: label 2 columns,
+      // paragraph 9, one empty column after it.
+      var rest = units.slice(2);
+      var empty = rest.every(function (u) { return !textOf(u) && !u.querySelector('media-item'); });
+      if (units[1] === body[0] && rest.length === 1 && empty) {
+        label.setAttribute('span', SECTION_SPANS[0]);
+        units[1].setAttribute('span', SECTION_SPANS[1]);
+        rest[0].setAttribute('span', SECTION_SPANS[2]);
+      }
     });
     // Scaled headings in column layouts (MOMENT's pillars) all use the scale of
     // their wrapper, not a mix of wrapper and text-style sizes.
