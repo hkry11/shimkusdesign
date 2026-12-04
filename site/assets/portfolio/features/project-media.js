@@ -2,11 +2,9 @@
 // Standalone images fill the content width (like the galleries do), two images
 // placed side by side become an even-height pair, and all galleries use the same gap.
 // Images inside column layouts (personas, pillars, taskflows) keep their columns.
-// Also takes out images the owner removed, on project pages and Playground.
 // Runs before portfolio.js lays out the page.
 (function () {
-  var playground = /^\/playground\/?$/.test(location.pathname);
-  if (!/-details\/?$/.test(location.pathname) && !playground) return;
+  if (!/-details\/?$/.test(location.pathname)) return;
 
   var GALLERY = 'gallery-justify, gallery-columnized, gallery-grid, gallery-freeform, gallery-slideshow';
   var GUTTER = '1rem';
@@ -50,8 +48,7 @@
 
   // Images the owner took out: route and the start of the media hash.
   var REMOVED = [
-    { route: '/download-now-details/', hash: 'P2570939094569356319882551199299' },
-    { route: '/playground/', hash: 'Y3252914684845980324871031457347' }
+    { route: '/download-now-details/', hash: 'P2570939094569356319882551199299' }
   ];
 
   function isBlank(n) {
@@ -102,7 +99,7 @@
   }
 
   function run() {
-    Array.prototype.forEach.call(document.querySelectorAll('.page:not(.pinned) bodycopy'), playground ? removeImages : normalize);
+    Array.prototype.forEach.call(document.querySelectorAll('.page:not(.pinned) bodycopy'), normalize);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
   else run();

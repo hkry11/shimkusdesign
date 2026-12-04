@@ -131,6 +131,12 @@
       "status": "F-12: project page images share the content edges: full-width single images, even-height side-by-side pairs, one gallery gap"
     },
     {
+      "id": "playground-gallery",
+      "enabled": true,
+      "js": "/assets/portfolio/features/playground-gallery.js",
+      "status": "F-16: Playground: images the owner removed are taken out and the rest placed in the shortest column, keeping their proportions"
+    },
+    {
       "id": "moment-layout",
       "enabled": true,
       "css": "/assets/portfolio/features/moment-layout.css",

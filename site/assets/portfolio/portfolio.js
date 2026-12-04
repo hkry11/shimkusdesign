@@ -301,7 +301,8 @@
       .replace(/max-width:\s*[\d.]+px;/, 'max-width: ' + Math.ceil(f / S) + 'px;')
       .replace(/::slotted\(media-item\[slot="column-(\d+)-slot-(\d+)"\]\)\{([^}]*)\}/g, function (all, col, idx, body) {
         var K = +col;
-        var item = items[+idx];
+        // By slot, not position, so the right item is found when one was removed or moved.
+        var item = items.filter(function (c) { return c.getAttribute('slot') === 'column-' + col + '-slot-' + idx; })[0] || items[+idx];
         var B = Math.min(parseInt(item && item.getAttribute('columnized-span'), 10) || 1, S, items.length);
         if (K + B > S) B = S - K;
         var Pe = Math.max(0, P[K + B - 1].right - P[K].left);
