@@ -134,7 +134,7 @@
       "id": "playground-gallery",
       "enabled": true,
       "js": "/assets/portfolio/features/playground-gallery.js",
-      "status": "F-16: Playground: images the owner removed are taken out and the rest placed in the shortest column, keeping their proportions"
+      "status": "F-16: Playground: images the owner removed are taken out, the ones they added (ADDED) put in, and all placed so the columns end evenly, keeping their proportions"
     },
     {
       "id": "moment-layout",

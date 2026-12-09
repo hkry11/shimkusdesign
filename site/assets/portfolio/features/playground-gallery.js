@@ -1,6 +1,6 @@
-// Playground: takes out the images the owner removed, then places the rest in the
-// gallery's three columns again so the columns end as evenly as possible, each image
-// sized by its own proportions (nothing cropped). Rewrites the gallery's slots and slot
+// Playground: takes out the images the owner removed and adds the ones they added, then
+// places them all in the gallery's three columns again so the columns end as evenly as
+// possible, each image sized by its own proportions (nothing cropped). Rewrites the gallery's slots and slot
 // rules, so portfolio.js lays it out like a captured gallery.
 // Runs before portfolio.js lays out the page.
 (function () {
@@ -11,6 +11,12 @@
     'Y3252914684845980324871031457347', // painting of a girl by a torii gate (art3.jpeg)
     'H3256159671057301569859378972227', // portrait with animal ears (Frame-319.png)
     'A3252917055750655886538572006979'  // pony drawing (HV07-dJbUAAPxDV.jpeg)
+  ];
+
+  // Images added to the end of the gallery: the owner's files from their Cargo site.
+  var ADDED = [
+    // Stinger mark animation, from the retired Stinger page (ezgif.com-animated-gif-maker.gif)
+    { hash: 'I2118228961998060176678980912707', src: '/assets/portfolio/features/media/stinger.gif', width: 1920, height: 1080 }
   ];
 
   var RULE = /::slotted\(media-item\[slot="column-\d+-slot-\d+"\]\)\{[^}]*\}\s*/g;
@@ -24,7 +30,7 @@
 
   // The column for each image so the columns end as evenly as possible. The first row
   // keeps one image per column, left to right, and every column keeps the gallery's
-  // order. Tries every placement (3^10 for Playground's 13 images); falls back to the
+  // order. Tries every placement (3^11 for Playground's 14 images); falls back to the
   // shortest column so far for much larger galleries.
   function balance(sizes, count, gap) {
     var n = sizes.length;
@@ -58,10 +64,34 @@
     return best.a;
   }
 
+  // A gallery image built from one of the captured ones, so it has the same markup.
+  function addImage(gallery, add) {
+    if (gallery.querySelector(':scope > media-item[hash="' + add.hash + '"]')) return;
+    var model = Array.prototype.filter.call(gallery.children, function (c) {
+      return c.nodeName === 'MEDIA-ITEM' && c.shadowRoot && c.shadowRoot.querySelector('img[part~="media"]');
+    })[0];
+    if (!model) return;
+    var item = document.createElement('media-item');
+    ['class', 'image-fit'].forEach(function (a) { if (model.hasAttribute(a)) item.setAttribute(a, model.getAttribute(a)); });
+    item.setAttribute('hash', add.hash);
+    var ratio = add.height / add.width;
+    item.attachShadow({ mode: 'open' }).innerHTML = model.shadowRoot.innerHTML
+      .replace(/\( 1 \/ [\d.]+ \)/, '( 1 / ' + ratio + ' )')
+      .replace(/--frame-padding, [\d.]+%/, '--frame-padding, ' + ratio * 100 + '%');
+    var img = item.shadowRoot.querySelector('img[part~="media"]');
+    img.src = add.src;
+    img.removeAttribute('srcset');
+    img.setAttribute('width', add.width);
+    img.setAttribute('height', add.height);
+    var last = Array.prototype.filter.call(gallery.children, function (c) { return c.nodeName === 'MEDIA-ITEM'; }).pop();
+    gallery.insertBefore(item, last ? last.nextSibling : null);
+  }
+
   function rebuild(gallery) {
     REMOVED.forEach(function (hash) {
       Array.prototype.forEach.call(gallery.querySelectorAll(':scope > media-item[hash^="' + hash + '"]'), function (m) { m.remove(); });
     });
+    ADDED.forEach(function (add) { addImage(gallery, add); });
     var root = gallery.shadowRoot;
     var columns = root && root.querySelectorAll('.columns-column');
     var style = root && Array.prototype.filter.call(root.querySelectorAll('style'), function (s) { return /::slotted\(media-item\[slot="column-/.test(s.textContent); })[0];
