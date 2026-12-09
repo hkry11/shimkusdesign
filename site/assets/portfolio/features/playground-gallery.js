@@ -13,10 +13,11 @@
     'A3252917055750655886538572006979'  // pony drawing (HV07-dJbUAAPxDV.jpeg)
   ];
 
-  // Images added to the end of the gallery: the owner's files from their Cargo site.
+  // Images added to the gallery (at the start with first: true, else at the end): the
+  // owner's files from their Cargo site.
   var ADDED = [
     // Stinger mark animation, from the retired Stinger page (ezgif.com-animated-gif-maker.gif)
-    { hash: 'I2118228961998060176678980912707', src: '/assets/portfolio/features/media/stinger.gif', width: 1920, height: 1080 }
+    { hash: 'I2118228961998060176678980912707', src: '/assets/portfolio/features/media/stinger.gif', width: 1920, height: 1080, first: true }
   ];
 
   var RULE = /::slotted\(media-item\[slot="column-\d+-slot-\d+"\]\)\{[^}]*\}\s*/g;
@@ -83,8 +84,9 @@
     img.removeAttribute('srcset');
     img.setAttribute('width', add.width);
     img.setAttribute('height', add.height);
-    var last = Array.prototype.filter.call(gallery.children, function (c) { return c.nodeName === 'MEDIA-ITEM'; }).pop();
-    gallery.insertBefore(item, last ? last.nextSibling : null);
+    var all = Array.prototype.filter.call(gallery.children, function (c) { return c.nodeName === 'MEDIA-ITEM'; });
+    if (add.first) gallery.insertBefore(item, all[0]);
+    else gallery.insertBefore(item, all[all.length - 1].nextSibling);
   }
 
   function rebuild(gallery) {
