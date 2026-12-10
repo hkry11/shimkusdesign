@@ -19,8 +19,8 @@
   var ADDED = [
     // Stinger mark animation, from the retired Stinger page (ezgif.com-animated-gif-maker.gif)
     { hash: 'I2118228961998060176678980912707', src: '/assets/portfolio/features/media/stinger.gif', width: 1920, height: 1080, first: true },
-    // 34 to 46 seconds of the Discogs product video on the owner's Vimeo, from the retired discogs-inner page
-    { hash: 'vimeo-894014491', vimeo: 'https://player.vimeo.com/video/894014491?h=86debd7b55&muted=1&controls=0&autopause=0&dnt=1&title=0&byline=0&portrait=0', clip: [34, 46], title: 'Discogs product video', width: 1920, height: 1080, under: 'I2222057165590324283285960885827' } // the house with the blue sky
+    // 34.6 to 45.5 seconds of the Discogs product video on the owner's Vimeo, from the retired discogs-inner page
+    { hash: 'vimeo-894014491', vimeo: 'https://player.vimeo.com/video/894014491?h=86debd7b55&muted=1&controls=0&autopause=0&dnt=1&title=0&byline=0&portrait=0', clip: [34.6, 45.5], title: 'Discogs product video', width: 1920, height: 1080, under: 'I2222057165590324283285960885827' } // the house with the blue sky
   ];
 
   // The images that move. An added image with under: stays clear of them.
