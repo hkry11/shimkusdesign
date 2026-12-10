@@ -13,17 +13,28 @@
     'A3252917055750655886538572006979'  // pony drawing (HV07-dJbUAAPxDV.jpeg)
   ];
 
-  // Images added to the gallery (at the start with first: true, else at the end): the
+  // Images added to the gallery (at the start with first: true, directly
+  // below another image with under: its hash, else at the end): the
   // owner's files from their Cargo site.
   var ADDED = [
     // Stinger mark animation, from the retired Stinger page (ezgif.com-animated-gif-maker.gif)
-    { hash: 'I2118228961998060176678980912707', src: '/assets/portfolio/features/media/stinger.gif', width: 1920, height: 1080, first: true }
+    { hash: 'I2118228961998060176678980912707', src: '/assets/portfolio/features/media/stinger.gif', width: 1920, height: 1080, first: true },
+    // 34 to 46 seconds of the Discogs product video on the owner's Vimeo, from the retired discogs-inner page
+    { hash: 'vimeo-894014491', vimeo: 'https://player.vimeo.com/video/894014491?h=86debd7b55&muted=1&controls=0&autopause=0&dnt=1&title=0&byline=0&portrait=0', clip: [34, 46], title: 'Discogs product video', width: 1920, height: 1080, under: 'I2222057165590324283285960885827' } // the house with the blue sky
+  ];
+
+  // The images that move. An added image with under: stays clear of them.
+  var MOTION = [
+    'I2118228961998060176678980912707', // Stinger mark
+    'A3254398541603352307856566355523', // sheep stop motion
+    'B2247817739004387806657040844355', // poster animation
+    'V3256166237932171113796368303683'  // gradient lamp
   ];
 
   var RULE = /::slotted\(media-item\[slot="column-\d+-slot-\d+"\]\)\{[^}]*\}\s*/g;
 
   function ratio(item) {
-    var m = item.shadowRoot && item.shadowRoot.querySelector('img[width][height], video[width][height]');
+    var m = item.shadowRoot && item.shadowRoot.querySelector('img[width][height], video[width][height], iframe[width][height]');
     var w = m ? parseFloat(m.getAttribute('width')) : NaN;
     var h = m ? parseFloat(m.getAttribute('height')) : NaN;
     return w > 0 && h > 0 ? h / w : 1;
@@ -31,21 +42,17 @@
 
   // The column for each image so the columns end as evenly as possible. The first row
   // keeps one image per column, left to right, and every column keeps the gallery's
-  // order. Tries every placement (3^11 for Playground's 14 images); falls back to the
+  // order. Tries every placement (3^12 for Playground's 15 images); falls back to the
   // shortest column so far for much larger galleries.
-  function balance(sizes, count, gap) {
+  // under[i] keeps image i directly below the one before it, with nothing in motion
+  // above, below or beside it.
+  function balance(sizes, count, gap, under, motion) {
     var n = sizes.length;
     var head = Math.min(count, n);
     var best = null;
-    function spread(a) {
-      var h = [], c = [];
-      for (var k = 0; k < count; k++) { h.push(0); c.push(0); }
-      a.forEach(function (col, i) { h[col] += (c[col] ? gap : 0) + sizes[i]; c[col]++; });
-      return Math.max.apply(null, h) - Math.min.apply(null, h);
-    }
     var a = [];
     for (var i = 0; i < head; i++) a.push(i);
-    if (Math.pow(count, n - head) > 2e5) {
+    if (Math.pow(count, n - head) > 2e6) {
       var h = a.map(function (i) { return sizes[i]; });
       for (i = head; i < n; i++) {
         var col = h.indexOf(Math.min.apply(null, h));
@@ -54,15 +61,59 @@
       }
       return a;
     }
+    function clear() {
+      var h = [], at = [];
+      for (var k = 0; k < n; k++) {
+        var top = h[a[k]] === undefined ? 0 : h[a[k]] + gap;
+        at.push({ col: a[k], top: top, end: h[a[k]] = top + sizes[k] });
+      }
+      return at.every(function (u, j) {
+        return !under[j] || at.every(function (m, k) {
+          return !motion[k] || Math.abs(m.col - u.col) > 1 || m.top > u.end + gap || m.end < u.top - gap;
+        });
+      });
+    }
+    var heights = a.map(function (i) { return sizes[i]; });
     (function walk(i) {
       if (i === n) {
-        var s = spread(a);
-        if (!best || s < best.s) best = { s: s, a: a.slice() };
+        var d = Math.max.apply(null, heights) - Math.min.apply(null, heights);
+        if ((!best || d < best.s) && clear()) best = { s: d, a: a.slice() };
         return;
       }
-      for (var col = 0; col < count; col++) { a.push(col); walk(i + 1); a.pop(); }
+      for (var col = 0; col < head; col++) {
+        if (under[i] && col !== a[i - 1]) continue;
+        heights[col] += gap + sizes[i];
+        a.push(col);
+        walk(i + 1);
+        a.pop();
+        heights[col] -= gap + sizes[i];
+      }
     })(head);
-    return best.a;
+    return best ? best.a : balance(sizes, count, gap, [], []);
+  }
+
+  // Loops one part of a Vimeo video, through the player's message API. The player stays
+  // hidden until it reaches that part. Started here rather than with autoplay=1, which
+  // puts an unmute button over the video.
+  function playClip(frame, clip) {
+    var origin = 'https://player.vimeo.com';
+    function send(method, value) {
+      frame.contentWindow.postMessage(JSON.stringify({ method: method, value: value }), origin);
+    }
+    window.addEventListener('message', function (e) {
+      if (e.origin !== origin || e.source !== frame.contentWindow) return;
+      var d = e.data;
+      try { if (typeof d === 'string') d = JSON.parse(d); } catch (err) { return; }
+      if (d.event === 'ready') {
+        send('addEventListener', 'timeupdate');
+        send('setMuted', true);
+        send('setCurrentTime', clip[0]);
+        send('play');
+      } else if ((d.event === 'timeupdate' || d.event === 'playProgress') && d.data) {
+        if (d.data.seconds >= clip[1]) send('setCurrentTime', clip[0]);
+        else if (d.data.seconds >= clip[0] - 0.5) frame.classList.add('loaded');
+      }
+    });
   }
 
   // A gallery image built from one of the captured ones, so it has the same markup.
@@ -79,13 +130,31 @@
     item.attachShadow({ mode: 'open' }).innerHTML = model.shadowRoot.innerHTML
       .replace(/\( 1 \/ [\d.]+ \)/, '( 1 / ' + ratio + ' )')
       .replace(/--frame-padding, [\d.]+%/, '--frame-padding, ' + ratio * 100 + '%');
-    var img = item.shadowRoot.querySelector('img[part~="media"]');
-    img.src = add.src;
-    img.removeAttribute('srcset');
-    img.setAttribute('width', add.width);
-    img.setAttribute('height', add.height);
+    var media = item.shadowRoot.querySelector('img[part~="media"]');
+    if (add.vimeo) {
+      // Plays like a gif: no controls, clicks or zoom.
+      // Lazy, so the hidden desktop or mobile copy of the page never loads it.
+      item.classList.remove('zoomable');
+      var frame = document.createElement('iframe');
+      frame.setAttribute('loading', 'lazy');
+      frame.setAttribute('part', 'media');
+      frame.title = add.title;
+      frame.allow = 'autoplay';
+      frame.style.cssText = 'border:0;pointer-events:none;transition:opacity 0.4s';
+      playClip(frame, add.clip);
+      frame.src = add.vimeo;
+      media.replaceWith(frame);
+      media = frame;
+    } else {
+      media.src = add.src;
+      media.removeAttribute('srcset');
+    }
+    media.setAttribute('width', add.width);
+    media.setAttribute('height', add.height);
     var all = Array.prototype.filter.call(gallery.children, function (c) { return c.nodeName === 'MEDIA-ITEM'; });
-    if (add.first) gallery.insertBefore(item, all[0]);
+    var before = add.under && all.filter(function (m) { return m.getAttribute('hash') === add.under; })[0];
+    if (before) gallery.insertBefore(item, before.nextSibling);
+    else if (add.first) gallery.insertBefore(item, all[0]);
     else gallery.insertBefore(item, all[all.length - 1].nextSibling);
   }
 
@@ -108,7 +177,11 @@
 
     var items = Array.prototype.filter.call(gallery.children, function (c) { return c.nodeName === 'MEDIA-ITEM'; });
     var sizes = items.map(function (item) { return Math.round(width * ratio(item)); });
-    var assign = balance(sizes, columns.length, gh);
+    function has(hashes) {
+      return items.map(function (m) { return hashes.indexOf(m.getAttribute('hash')) >= 0; });
+    }
+    var under = has(ADDED.filter(function (d) { return d.under; }).map(function (d) { return d.hash; }));
+    var assign = balance(sizes, columns.length, gh, under, has(MOTION));
     var placed = Array.prototype.map.call(columns, function () { return []; });
     items.forEach(function (item, i) { placed[assign[i]].push({ item: item, height: sizes[i] }); });
 
