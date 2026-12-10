@@ -339,7 +339,7 @@
   // Cargo sizes gallery items by their frame ("W:H" on the item or its gallery,
   // "original" for the media's own ratio), using the media's width.
   function mediaSize(item) {
-    var m = item.shadowRoot && item.shadowRoot.querySelector('img[width][height], video[width][height], iframe[width][height]');
+    var m = item.shadowRoot && item.shadowRoot.querySelector('img[width][height], video[width][height]');
     var w = m ? parseFloat(m.getAttribute('width')) : NaN;
     var h = m ? parseFloat(m.getAttribute('height')) : NaN;
     if (isNaN(w)) w = 300;
