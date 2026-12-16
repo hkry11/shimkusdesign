@@ -13,14 +13,17 @@
     'A3252917055750655886538572006979'  // pony drawing (HV07-dJbUAAPxDV.jpeg)
   ];
 
-  // Images added to the gallery (at the start with first: true, directly
-  // below another image with under: its hash, else at the end): the
+  // Images added to the gallery (at the start with first: true, at a
+  // position in the gallery with at:, directly below another image with under: its
+  // hash, else at the end): the
   // owner's files from their Cargo site.
   var ADDED = [
     // Stinger mark animation, from the retired Stinger page (ezgif.com-animated-gif-maker.gif)
     { hash: 'I2118228961998060176678980912707', src: '/assets/portfolio/features/media/stinger.gif', width: 1920, height: 1080, first: true },
     // 34.6 to 45.5 seconds of the Discogs product video on the owner's Vimeo, from the retired discogs-inner page
-    { hash: 'vimeo-894014491', vimeo: 'https://player.vimeo.com/video/894014491?h=86debd7b55&muted=1&controls=0&autopause=0&dnt=1&title=0&byline=0&portrait=0', clip: [34.6, 45.5], title: 'Discogs product video', width: 1920, height: 1080, under: 'I2222057165590324283285960885827' } // the house with the blue sky
+    { hash: 'vimeo-894014491', vimeo: 'https://player.vimeo.com/video/894014491?h=86debd7b55&muted=1&controls=0&autopause=0&dnt=1&title=0&byline=0&portrait=0', clip: [34.6, 45.5], title: 'Discogs product video', width: 1920, height: 1080, under: 'I2222057165590324283285960885827' }, // the house with the blue sky
+    // Painting of a coastal dune with a sea arch, sent by the owner (2000x1545)
+    { hash: 'coast-painting', src: '/assets/portfolio/features/media/coast-painting.webp', width: 2000, height: 1545, at: 1 }
   ];
 
   // The images that move. An added image with under: stays clear of them.
@@ -42,7 +45,7 @@
 
   // The column for each image so the columns end as evenly as possible. The first row
   // keeps one image per column, left to right, and every column keeps the gallery's
-  // order. Tries every placement (3^12 for Playground's 15 images); falls back to the
+  // order. Tries every placement (3^13 for Playground's 16 images); falls back to the
   // shortest column so far for much larger galleries.
   // under[i] keeps image i directly below the one before it, with nothing in motion
   // above, below or beside it.
@@ -154,6 +157,7 @@
     var all = Array.prototype.filter.call(gallery.children, function (c) { return c.nodeName === 'MEDIA-ITEM'; });
     var before = add.under && all.filter(function (m) { return m.getAttribute('hash') === add.under; })[0];
     if (before) gallery.insertBefore(item, before.nextSibling);
+    else if (add.at != null && all[add.at]) gallery.insertBefore(item, all[add.at]);
     else if (add.first) gallery.insertBefore(item, all[0]);
     else gallery.insertBefore(item, all[all.length - 1].nextSibling);
   }
