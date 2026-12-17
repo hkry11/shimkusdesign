@@ -111,6 +111,12 @@
       "status": "F-4: home project media show a blurred, darkened overlay with \"See Project Details\" on hover"
     },
     {
+      "id": "replaced-media",
+      "enabled": true,
+      "js": "/assets/portfolio/features/replaced-media.js",
+      "status": "F-17: videos the owner replaced (REPLACED): the Ringo Matsuri logo animation on the home page and the Apple Festival page"
+    },
+    {
       "id": "home-layout",
       "enabled": true,
       "css": "/assets/portfolio/features/home-layout.css",
