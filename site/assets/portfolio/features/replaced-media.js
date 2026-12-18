@@ -21,8 +21,6 @@
         video.muted = true;
         video.src = r.video;
         video.load();
-        var p = video.play();
-        if (p && p.catch) p.catch(function () {});
       });
     });
   });

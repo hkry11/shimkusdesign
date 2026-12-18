@@ -117,6 +117,12 @@
       "status": "F-17: videos the owner replaced (REPLACED): the Ringo Matsuri logo animation on the home page and the Apple Festival page"
     },
     {
+      "id": "video-pause",
+      "enabled": true,
+      "js": "/assets/portfolio/features/video-pause.js",
+      "status": "F-18: videos play only while on screen (hidden desktop or mobile copies and off-screen videos are paused)"
+    },
+    {
       "id": "home-layout",
       "enabled": true,
       "css": "/assets/portfolio/features/home-layout.css",
