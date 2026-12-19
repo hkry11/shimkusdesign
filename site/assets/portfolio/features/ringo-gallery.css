@@ -1,0 +1,47 @@
+/* Apple Festival end gallery. See ringo-gallery.js. All photos are 3:2, so with
+   gap g the small column is (W - 2.5g) / 3 wide and two small photos plus the gap
+   between them are exactly as tall as the large one. */
+.ringo-gallery {
+  --ringo-gap: var(--project-media-gutter, 1rem);
+  display: flex;
+  flex-direction: column;
+  gap: var(--ringo-gap);
+  width: 100%;
+}
+
+.ringo-gallery-row {
+  display: grid;
+  grid-template-columns: calc((100% - 2.5 * var(--ringo-gap)) * 2 / 3 + 1.5 * var(--ringo-gap)) 1fr;
+  gap: var(--ringo-gap);
+  align-items: start;
+}
+
+.ringo-gallery-row.ringo-gallery-flip {
+  grid-template-columns: 1fr calc((100% - 2.5 * var(--ringo-gap)) * 2 / 3 + 1.5 * var(--ringo-gap));
+}
+
+.ringo-gallery-flip .ringo-gallery-stack {
+  order: -1;
+}
+
+.ringo-gallery-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ringo-gap);
+  min-width: 0;
+}
+
+.ringo-gallery media-item {
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+}
+
+html.mobile .ringo-gallery-row,
+html.mobile .ringo-gallery-row.ringo-gallery-flip {
+  grid-template-columns: 1fr;
+}
+
+html.mobile .ringo-gallery-flip .ringo-gallery-stack {
+  order: 0;
+}

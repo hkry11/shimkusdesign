@@ -143,6 +143,13 @@
       "status": "F-12: project page images share the content edges: full-width single images, even-height side-by-side pairs, one gallery gap"
     },
     {
+      "id": "ringo-gallery",
+      "enabled": true,
+      "css": "/assets/portfolio/features/ringo-gallery.css",
+      "js": "/assets/portfolio/features/ringo-gallery.js",
+      "status": "F-19: Apple Festival end gallery as a mix of sizes: dancers full width, then a large photo with two small ones stacked beside it, mirrored; one photo per row on phones"
+    },
+    {
       "id": "playground-gallery",
       "enabled": true,
       "js": "/assets/portfolio/features/playground-gallery.js",
