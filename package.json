@@ -13,7 +13,8 @@
     "compare": "node tools/compare.mjs",
     "compare:live": "node tools/compare.mjs --target live",
     "verify": "node tools/check.mjs && node tools/compare.mjs",
-    "features": "node tools/apply-features.mjs"
+    "features": "node tools/apply-features.mjs",
+    "sharpen": "node tools/sharpen.mjs"
   },
   "engines": {
     "node": ">=20"

@@ -193,6 +193,10 @@
   ],
   "copyFixes": [
     {
+      "from": "Last updated November 2026",
+      "to": "Last updated December 2026"
+    },
+    {
       "route": "/ugg-details/",
       "from": "Visual Identity, Logo Design",
       "to": "Visual Identity, Motion Design"

@@ -2,7 +2,9 @@
 // without re-capturing from Cargo. Removes tags of disabled features and adds
 // tags for enabled ones. A feature with "head": true gets a blocking script in
 // <head> (for things that must run before first paint, such as the theme).
-// Also applies mirror.config.json > copyFixes (text corrections) to page text.
+// Also applies mirror.config.json > copyFixes (text corrections) to page text, and
+// points images at the sharp copies listed in features/media/sharp/index.json
+// (made by tools/sharpen.mjs).
 //   node tools/apply-features.mjs
 import fs from 'node:fs';
 import path from 'node:path';
@@ -48,6 +50,15 @@ function applyCopyFixes($, file) {
   })($('body')[0]);
 }
 
+const SHARP_INDEX = path.join(SITE, 'assets/portfolio/features/media/sharp/index.json');
+const sharp = fs.existsSync(SHARP_INDEX) ? JSON.parse(fs.readFileSync(SHARP_INDEX, 'utf8')) : {};
+
+// Captured image paths look like /assets/remote/freight.cargo.site/w/<width>/[q/<quality>/]i/<hash>/<name>.
+function applySharp(html) {
+  return html.replace(/(<img\b[^>]*?\ssrc=")(\/assets\/remote\/freight\.cargo\.site\/w\/\d+\/(?:q\/\d+\/)?i\/([A-Za-z0-9]+)\/[^"]*)"/g,
+    (all, pre, src, hash) => (sharp[hash] ? `${pre}/assets/portfolio/features/media/sharp/${sharp[hash].file}"` : all));
+}
+
 for (const file of files) {
   const raw = fs.readFileSync(file, 'utf8');
   const $ = cheerio.load(raw);
@@ -58,7 +69,7 @@ for (const file of files) {
     else if (f.js) $('body').append(`<script src="${f.js}" defer data-feature="${f.id}"></script>`);
   }
   applyCopyFixes($, file);
-  fs.writeFileSync(file, '<!DOCTYPE html>\n' + $.html().replace(/^<!DOCTYPE html>\s*/i, ''));
+  fs.writeFileSync(file, '<!DOCTYPE html>\n' + applySharp($.html().replace(/^<!DOCTYPE html>\s*/i, '')));
 }
 const on = features.filter((f) => f.enabled).map((f) => f.id);
 console.log(`${files.length} pages updated. Enabled features: ${on.length ? on.join(', ') : 'none'}`);

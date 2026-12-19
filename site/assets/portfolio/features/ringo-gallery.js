@@ -16,28 +16,6 @@
     ]
   };
 
-  // The captured images were sized for the old two-column grid and look blurry at
-  // the new sizes, so each photo gets a copy about twice its displayed width.
-  var DIR = '/assets/portfolio/features/media/ringo-gallery/';
-  var SHARP = {
-    U2849233893396679312192626198083: 'dancers.jpg',
-    P2849231812954435935155685393987: 'kids.jpg',
-    O2849231697274903848923087210051: 'menu.jpg',
-    D2849231849884817570722207729219: 'poster.jpg',
-    U2849233972422530923964345321027: 'crowd.jpg',
-    P2849231639167660016737999619651: 'cutout.jpg',
-    T2849234473214739037031252592195: 'flag.jpg'
-  };
-
-  function sharpen(m) {
-    var img = m.shadowRoot && m.shadowRoot.querySelector('img');
-    var file = SHARP[m.getAttribute('hash')];
-    if (img && file) {
-      img.removeAttribute('srcset');
-      img.src = DIR + file;
-    }
-  }
-
   function el(cls) {
     var d = document.createElement('div');
     d.className = cls;
@@ -58,7 +36,6 @@
       var wrap = m.parentNode;
       m.removeAttribute('slot');
       m.classList.remove('project-media-full');
-      sharpen(m);
       // A photo that stood on its own line: drop its wrapper and the break above it.
       if (wrap !== gallery && wrap !== bc && !wrap.textContent.trim() && wrap.querySelectorAll('media-item').length === 1) {
         var prev = wrap.previousSibling;

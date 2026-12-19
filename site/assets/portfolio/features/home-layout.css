@@ -41,3 +41,22 @@ html.mobile body.home .page[id="J3249115785"] column-unit[slot="0"] > div {
   display: flex;
   justify-content: center;
 }
+
+/* Desktop intro: the illustration keeps the same size relative to the intro text
+   at every window size. Its column was 2 of 12 grid columns, which follows the
+   window width, while the text follows the base size, so on smaller windows the
+   illustration shrank against the text. Now its column is a multiple of the text
+   size (the ratio it has at 1440 x 900: 221px next to 29.8px text), and the empty
+   column on the right gives up the difference. */
+html:not(.mobile) body.home .page[id="J3249115785"] column-unit[slot="0"] {
+  --intro-art-width: calc(2.3rem * 7.42);
+  --column-width: var(--intro-art-width);
+  --resize-parent-width: var(--intro-art-width);
+  flex-basis: var(--intro-art-width);
+  width: var(--intro-art-width);
+}
+
+html:not(.mobile) body.home .page[id="J3249115785"] column-unit[slot="2"] {
+  flex-shrink: 1;
+  min-width: 0;
+}
