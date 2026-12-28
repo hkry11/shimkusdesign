@@ -26,7 +26,7 @@
 
   function watch() {
     document.querySelectorAll('media-item').forEach(function (m) {
-      var v = m.shadowRoot && m.shadowRoot.querySelector('video[autoplay]');
+      var v = m.shadowRoot && m.shadowRoot.querySelector('video[autoplay], video[data-play-on-screen]');
       if (v && !seen.has(v)) { seen.add(v); v.addEventListener('playing', hold); io.observe(v); }
     });
   }

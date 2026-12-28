@@ -136,6 +136,12 @@
       "status": "F-5: consistent title, info and section spacing and type on project pages (reference: Your First Bottle of Wine)"
     },
     {
+      "id": "ringo-media",
+      "enabled": true,
+      "js": "/assets/portfolio/features/ringo-media.js",
+      "status": "F-22: Apple Festival: the owner's added flyer (front and back) above the stickers and festival video above the banner photo"
+    },
+    {
       "id": "project-media",
       "enabled": true,
       "css": "/assets/portfolio/features/project-media.css",
