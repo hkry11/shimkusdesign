@@ -14,3 +14,27 @@ html .page .body-copy .fancy,
 html .page .body-copy [style*="color: rgb(0, 0, 0)"] {
   color: var(--body-copy) !important;
 }
+
+/* Body copy is 15% smaller than the titles (1.4rem). Text that was already smaller
+   (About, the ages under MOMENT's quotes) keeps its size. */
+:root {
+  --body-copy-size: calc(1.4rem * 0.85);
+}
+
+html .page .body-copy.project-text,
+html .page .body-copy.project-text span:not(.moment-title),
+html .page .body-copy.sssss,
+html .page .body-copy .sssss:not(.moment-title) {
+  font-size: var(--body-copy-size) !important;
+}
+
+/* Same number of words a line as before. */
+html.project-page column-unit.project-paragraph {
+  max-width: calc(var(--body-copy-size) * var(--project-measure, 43));
+}
+
+/* Label and paragraph side by side: the first lines share a baseline. */
+html:not(.mobile) .page column-unit.project-paragraph,
+html:not(.mobile) .page column-unit.body-copy-beside {
+  padding-top: var(--body-copy-drop, 0.2rem);
+}

@@ -11,7 +11,12 @@
       // Home descriptions and the Playground introduction.
       if (document.documentElement.classList.contains('project-page')) return;
       bc.querySelectorAll('column-unit span.sssss').forEach(function (s) {
-        if (s.textContent.trim().length > 40) mark(s);
+        if (s.textContent.trim().length <= 40) return;
+        mark(s);
+        // The Playground introduction sits beside its label, like project paragraphs.
+        var unit = s.closest('column-unit');
+        var label = unit.previousElementSibling;
+        if (label && label.querySelector('span.sssss') && !label.querySelector('media-item')) unit.classList.add('body-copy-beside');
       });
     });
   }
