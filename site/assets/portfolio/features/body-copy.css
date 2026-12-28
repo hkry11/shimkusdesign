@@ -1,0 +1,16 @@
+/* Body copy: a little greyer than the titles, in both themes. See body-copy.js.
+   Links and grey headings inside it keep their own color. */
+:root {
+  --body-copy: #545456;
+}
+
+html[data-theme="dark"] {
+  --body-copy: #b4b4b2;
+}
+
+html .page .body-copy,
+html .page .body-copy .sssss:not(.moment-title),
+html .page .body-copy .fancy,
+html .page .body-copy [style*="color: rgb(0, 0, 0)"] {
+  color: var(--body-copy) !important;
+}

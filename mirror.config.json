@@ -183,6 +183,13 @@
       "status": "F-14: About: wider text block (10 to 12 words a line), Email and LinkedIn in their own column to the right"
     },
     {
+      "id": "body-copy",
+      "enabled": true,
+      "css": "/assets/portfolio/features/body-copy.css",
+      "js": "/assets/portfolio/features/body-copy.js",
+      "status": "F-24: body copy slightly greyer than titles, in light and dark mode"
+    },
+    {
       "id": "about-peek",
       "enabled": true,
       "css": "/assets/portfolio/features/about-peek.css",
