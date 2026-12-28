@@ -75,6 +75,26 @@
     });
   }
 
+  // Pages whose images are one gallery: rows as far apart as the images in a row,
+  // instead of a different number of typed line breaks between them.
+  var ONE_GALLERY = ['/download-now-details/'];
+
+  function joinRows(bc) {
+    if (ONE_GALLERY.indexOf(location.pathname.replace(/\/?$/, '/')) < 0) return;
+    var rows = Array.prototype.filter.call(bc.children, function (c) {
+      return c.nodeName !== 'COLUMN-SET' && !c.textContent.trim() &&
+        (c.matches('media-item, ' + GALLERY) || c.querySelector('media-item'));
+    });
+    if (rows.length < 2) return;
+    var box = document.createElement('div');
+    box.className = 'project-media-rows';
+    bc.insertBefore(box, rows[0]);
+    rows.forEach(function (row) {
+      while (box.nextSibling !== row && isBlank(box.nextSibling)) box.nextSibling.remove();
+      box.appendChild(row);
+    });
+  }
+
   function normalize(bc) {
     removeImages(bc);
     Array.prototype.forEach.call(bc.querySelectorAll(GALLERY), function (g) {
@@ -96,6 +116,8 @@
     Array.prototype.forEach.call(bc.querySelectorAll('media-item'), function (m) {
       if (standalone(m) && !m.parentNode.classList.contains('project-media-pair')) m.classList.add('project-media-full');
     });
+
+    joinRows(bc);
   }
 
   function run() {
