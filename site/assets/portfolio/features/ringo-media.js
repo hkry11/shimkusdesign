@@ -1,7 +1,7 @@
 // Apple Festival (Ringo Matsuri): media the owner added. Each entry is built from a
 // captured media item on the page, so the markup and sizing match, and goes in
-// above the item with the `before` hash, or below the gallery holding the `after`
-// hash. Runs before project-media.js, which gives it the full content width.
+// above the item with the `before` hash. Runs before project-media.js, which gives
+// it the full content width.
 (function () {
   if (!/^\/apple-festival-details\/?$/.test(location.pathname)) return;
 
@@ -9,12 +9,12 @@
   var ADDED = [
     { hash: 'ringo-flyer', before: 'Z2848092526471391635037019670083', model: 'Z2848092526471391635037019670083', // stickers
       src: DIR + 'ringo-flyer.webp', width: 2000, height: 1125, label: 'Front and back of the Apple Festival flyer' },
-    { hash: 'ringo-broll', after: 'K2848086087598479218570609002051', model: 'Z3252882179948928505712386213443', // the two photos above "The Solution"; hero video
+    { hash: 'ringo-broll', before: 'ringo-flyer', model: 'Z3252882179948928505712386213443', // right after "The Solution"; hero video
       src: DIR + 'ringo-broll.mp4', poster: DIR + 'ringo-broll.jpg', width: 1920, height: 1080, label: 'Scenes from the Apple Festival' }
   ];
 
   function add(bc, a) {
-    var anchor = bc.querySelector('media-item[hash="' + (a.before || a.after) + '"]');
+    var anchor = bc.querySelector('media-item[hash="' + a.before + '"]');
     var model = bc.querySelector('media-item[hash="' + a.model + '"]');
     if (!anchor || !model || !model.shadowRoot || bc.querySelector('media-item[hash="' + a.hash + '"]')) return;
     var item = document.createElement('media-item');
@@ -53,12 +53,8 @@
     var line = document.createElement('div');
     line.appendChild(item);
     var br = document.createElement('br');
-    if (a.after) {
-      anchor.closest('gallery-justify').after(br, line);
-    } else {
-      var host = anchor.parentNode === bc ? anchor : anchor.parentNode;
-      host.before(line, br);
-    }
+    var host = anchor.parentNode === bc ? anchor : anchor.parentNode;
+    host.before(line, br);
   }
 
   function run() {
