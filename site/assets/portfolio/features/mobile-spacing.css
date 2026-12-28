@@ -1,0 +1,54 @@
+/* Project pages in mobile mode: the gaps after text. See mobile-spacing.js. */
+html.project-page {
+  --mobile-gap-label: 0.6rem;
+  --mobile-gap-heading: 1.5rem;
+  --mobile-gap-section: 3.5rem;
+  --mobile-gap-chapter: 6rem;
+}
+
+.mobile-spacing {
+  display: none;
+}
+
+html.project-page.mobile .mobile-spacing {
+  display: block;
+}
+
+html.project-page.mobile .mobile-spacing-off {
+  display: none !important;
+}
+
+html.project-page.mobile .mobile-spacing-heading {
+  height: var(--mobile-gap-heading);
+}
+
+html.project-page.mobile .mobile-spacing-section {
+  height: var(--mobile-gap-section);
+}
+
+html.project-page.mobile .mobile-spacing-chapter {
+  height: var(--mobile-gap-chapter);
+}
+
+html.project-page.mobile .mobile-spacing-label {
+  display: block;
+  margin-bottom: var(--mobile-gap-label);
+}
+
+/* Stacked columns: no leftover column margin at the end of a row, or between a
+   taskflow video and its text (the text has its own margin). */
+html.project-page.mobile column-unit:has(+ column-unit.mobile-spacing-off:last-child),
+html.project-page.mobile column-set.moment-flow column-unit.moment-flow-text,
+html.project-page.mobile column-set.moment-flow column-unit.moment-flow-media {
+  margin-bottom: 0 !important;
+}
+
+/* The two personas: the same gap between portrait and quote. */
+html.project-page.mobile column-unit.moment-persona-first > br:first-child {
+  display: none;
+}
+
+html.project-page.mobile column-unit.moment-persona-first,
+html.project-page.mobile column-unit.moment-persona-first ~ column-unit:last-child {
+  margin-top: 0.4rem;
+}

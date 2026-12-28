@@ -169,6 +169,13 @@
       "status": "F-11: MOMENT: grey section titles, equal persona images, two-column pillars, text under images (taskflows on mobile)"
     },
     {
+      "id": "mobile-spacing",
+      "enabled": true,
+      "css": "/assets/portfolio/features/mobile-spacing.css",
+      "js": "/assets/portfolio/features/mobile-spacing.js",
+      "status": "F-23: project pages on phones and tablets: even gaps between labels, text and the next image"
+    },
+    {
       "id": "about-layout",
       "enabled": true,
       "css": "/assets/portfolio/features/about-layout.css",
