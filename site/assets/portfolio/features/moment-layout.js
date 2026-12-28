@@ -1,4 +1,4 @@
-// MOMENT project page: grey section titles, persona images at one size, the
+// MOMENT project page: section title color, persona images at one size, the
 // experience pillars as a two-column grid, and each section's text under its image.
 // Taskflow titles line up with the top of their videos; on mobile the descriptions
 // sit right under the videos. Some images show

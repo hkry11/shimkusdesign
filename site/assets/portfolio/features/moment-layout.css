@@ -1,12 +1,18 @@
 /* MOMENT project page. See moment-layout.js. */
 html.moment-page {
-  --moment-title-color: rgb(136, 136, 136);
+  --moment-title-color: var(--theme-text);
   --moment-caption-gap: 1rem;
   --moment-persona-gap: 3.5rem;
   --moment-pillar-row-gap: 3rem;
 }
 
-/* Section titles and pillar names use the home page's grey, in both themes. */
+/* Light mobile mode sets text in black on every page. */
+html.moment-page.mobile:not([data-theme="dark"]) {
+  --moment-title-color: var(--theme-strong);
+}
+
+/* Section titles and pillar names use the same color as the labels on the other
+   project pages, in both themes. */
 html.moment-page .moment-title,
 html.moment-page .moment-title * {
   color: var(--moment-title-color) !important;
