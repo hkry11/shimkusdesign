@@ -410,6 +410,12 @@
       "route": "/your-first-bottle-of-wine-details/",
       "from": "William is an original character my project partner and I created that adds a personal touch to the concept as a whole — William is an experienced wine sommelier (i.e. wine expert) that guides the viewer through each section of the broadsheet, adding personal quips and his own opinions on the subject matter, and his smug yet posh personality on full display builds a sense of a handcrafted experience that connects to readers on an individual level.",
       "to": "William is an original character my project partner and I created to add a personal touch. An experienced sommelier (a wine expert), he guides the viewer through each section of the broadsheet with his own quips and opinions, and his smug yet posh personality makes the experience feel handcrafted and connects with readers on an individual level."
+    },
+    {
+      "route": "/apple-festival-details/",
+      "from": "みんなが集まり、特別な思い出を一緒に作れる場所。",
+      "to": "",
+      "line": true
     }
   ]
 }

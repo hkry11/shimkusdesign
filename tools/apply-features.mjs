@@ -40,9 +40,14 @@ function applyCopyFixes($, file) {
   const fixes = (config.copyFixes || []).filter((f) => !f.route || f.route === route);
   if (!fixes.length) return;
   (function walk(node) {
-    for (const child of node.children || []) {
+    for (const child of [...(node.children || [])]) {
       if (child.type === 'text') {
-        for (const f of fixes) child.data = child.data.split(f.from).join(f.to);
+        for (const f of fixes) {
+          if (!child.data.includes(f.from)) continue;
+          child.data = child.data.split(f.from).join(f.to);
+          // "line": the text was a line of its own, so its line break goes too.
+          if (f.line && $(child.next).is('br')) $(child.next).remove();
+        }
       } else if (child.type === 'tag' && !['script', 'style', 'template'].includes(child.name)) {
         walk(child);
       }
